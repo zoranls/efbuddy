@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>EF Buddy</title>
-    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <style>
         :root {
             --u: 2.1s; /* splash starts to lift: title fades, blur and tint ease away */
@@ -163,7 +163,7 @@
             .container > .footer { animation: none; }
         }
         /* Logo: white tile with the icon cut out, so the glass shows through the mark. */
-        .container > .logo { display: block; width: 56px; height: 56px; margin: 0 auto 18px; }
+        .container > .logo { display: block; width: 186px; height: 56px; margin: 0 auto 18px; }
         /* Lead line: the old welcome heading's look, scaled down to an H2. */
         .lead {
             color: #ffffff;
@@ -985,9 +985,11 @@
         .button-group > .btn:nth-child(7) { animation-delay: calc(var(--o) + 1.08s); }
 
         /* Heading subject swaps with a soft blur. */
-        .lead-sub { display: inline-block; transition: opacity .13s ease, filter .13s ease, transform .13s ease; }
+        .lead-sub { display: block; white-space: nowrap; min-height: 1.25em; transition: opacity .13s ease, filter .13s ease, transform .13s ease; }
         .lead-sub.swap { opacity: 0; filter: blur(6px); transform: translateY(3px); }
         @media (prefers-reduced-motion: reduce) { .lead-sub { transition: none; } }
+        /* Fixed two line heading: the course name always sits on its own line, so a long name never re-wraps and moves the page. */
+        .lead { white-space: nowrap; font-size: clamp(0.9rem, 4.6vw, 1.4rem); }
     </style>
 </head>
 <body>
@@ -996,7 +998,7 @@
     <div class="splash" aria-hidden="true"><h1 class="splash-title">EF Buddy</h1></div>
 
     <div class="container">
-        <img class="logo" src="logo.svg" alt="EF Buddy" width="56" height="56" decoding="async">
+        <img class="logo" src="logo.svg" alt="EF Buddy" width="186" height="56" decoding="async">
         <h2 class="lead" id="lead">Looking to learn &amp; practice some <span class="lead-sub" id="lead-sub"></span></h2>
         
         <div class="button-group">
