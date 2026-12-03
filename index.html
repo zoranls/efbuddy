@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>EF Buddy</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
     <style>
         :root {
             --u: 2.1s; /* splash starts to lift: title fades, blur and tint ease away */
@@ -118,6 +119,7 @@
                 filter: blur(0);
             }
         }
+        .container > .logo,
         .container > .lead,
         .button-group > .btn,
         .container > .status,
@@ -125,6 +127,7 @@
         .container > .footer {
             animation: intro-item 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
         }
+        .container > .logo { animation-delay: calc(var(--o) + 0.3s); }
         .container > .lead { animation-delay: calc(var(--o) + 0.4s); }
         .button-group > .btn:nth-child(1) { animation-delay: calc(var(--o) + 0.65s); }
         .button-group > .btn:nth-child(2) { animation-delay: calc(var(--o) + 0.75s); }
@@ -153,11 +156,14 @@
             .container,
             .container > h1,
             .container > p,
+            .container > .logo,
             .button-group > .btn,
             .container > .status,
             .container > .schedule,
             .container > .footer { animation: none; }
         }
+        /* Logo: white tile with the icon cut out, so the glass shows through the mark. */
+        .container > .logo { display: block; width: 56px; height: 56px; margin: 0 auto 18px; }
         /* Lead line: the old welcome heading's look, scaled down to an H2. */
         .lead {
             color: #ffffff;
@@ -990,6 +996,7 @@
     <div class="splash" aria-hidden="true"><h1 class="splash-title">EF Buddy</h1></div>
 
     <div class="container">
+        <img class="logo" src="logo.svg" alt="EF Buddy" width="56" height="56" decoding="async">
         <h2 class="lead" id="lead">Looking to learn &amp; practice some <span class="lead-sub" id="lead-sub"></span></h2>
         
         <div class="button-group">
