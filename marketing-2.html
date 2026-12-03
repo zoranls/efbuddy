@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Midterm 2 Study Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Solarized palette, light default, dark on toggle ================= */
+:root{
+  color-scheme:light;
+  --base03:#002b36; --base02:#073642; --base01:#586e75; --base00:#657b83;
+  --base0:#839496;  --base1:#93a1a1;  --base2:#eee8d5;  --base3:#fdf6e3;
+  --yellow:#b58900; --orange:#cb4b16; --red:#dc322f; --magenta:#d33682;
+  --violet:#6c71c4; --blue:#268bd2;   --cyan:#2aa198; --green:#859900;
+
+  --bg:var(--base3);
+  --panel:#fffdf6;
+  --panel2:var(--base2);
+  --text:var(--base00);
+  --head:var(--base01);
+  --strong:var(--base02);
+  --line:#e6ddc4;
+  --shadow:0 1px 2px rgba(0,43,54,.06),0 6px 18px rgba(0,43,54,.05);
+  --tint:14%;
+}
+body.dark{
+  color-scheme:dark;
+  --bg:var(--base03);
+  --panel:#06303a;
+  --panel2:var(--base02);
+  --text:var(--base0);
+  --head:var(--base1);
+  --strong:var(--base2);
+  --line:#0f4454;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+  --tint:22%;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+h1,h2,h3,h4{color:var(--strong);font-weight:700;line-height:1.25;margin:0;}
+p{margin:0 0 10px;}
+ul{margin:0;padding-left:0;list-style:none;}
+button{font-family:inherit;font-size:1rem;color:inherit;-webkit-appearance:none;appearance:none;border:none;background:none;cursor:pointer;}
+.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== shared layout =================================================== */
+.wrap{max-width:940px;margin:0 auto;padding:22px 18px 80px;}
+.wrap.narrow{max-width:780px;}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;}
+.brand{font-family:'JetBrains Mono',monospace;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--base1);}
+.themebtn{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--head);background:var(--panel);}
+.themebtn:hover{border-color:var(--cyan);color:var(--cyan);}
+
+/* ===== buttons, defined once, globally ================================= */
+.btn{display:inline-block;border-radius:8px;padding:11px 18px;font-size:.92rem;font-weight:600;
+  letter-spacing:.01em;transition:transform .08s,filter .15s;}
+.btn:active{transform:translateY(1px);}
+.btn.primary{background:var(--cyan);color:#fdf6e3!important;}
+.btn.primary:hover{filter:brightness(1.08);}
+.btn.accent{background:var(--violet);color:#fdf6e3!important;}
+.btn.warn{background:var(--orange);color:#fdf6e3!important;}
+.btn.ghost{background:transparent;color:var(--head)!important;border:1px solid var(--line);}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)!important;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.btn.block{display:block;width:100%;text-align:center;margin-top:8px;}
+.linkbtn{font-size:.82rem;color:var(--base1);text-decoration:underline;}
+.linkbtn:hover{color:var(--cyan);}
+.exitbar{text-align:center;margin-top:20px;}
+
+/* ===== colour coding, one hue per concept family ======================= */
+.c-blue{--c:var(--blue);}
+.c-orange{--c:var(--orange);}
+.c-violet{--c:var(--violet);}
+.c-green{--c:var(--green);}
+.c-cyan{--c:var(--cyan);}
+.c-magenta{--c:var(--magenta);}
+.c-yellow{--c:var(--yellow);}
+.c-red{--c:var(--red);}
+.chip{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:5px;
+  background:color-mix(in srgb,var(--c) var(--tint),transparent);color:var(--c);}
+.kw{background:color-mix(in srgb,var(--c,var(--cyan)) var(--tint),transparent);
+  color:var(--c,var(--cyan));font-weight:600;font-style:normal;border-radius:4px;padding:1px 5px;}
+strong{color:var(--strong);font-weight:700;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================================
+   MARKETING MIDTERM 2 STUDY ENGINE
+
+   HOW TO ADD A LECTURE
+   Copy the TEMPLATE at the bottom of BANK, rename the key to L6, L7 or L8,
+   fill in recap, mcq and recall. Nothing else in the file needs editing.
+
+   TEXT MARKUP inside any string
+     *term*      renders as a colour highlighted keyword in that block's hue
+     **term**    renders as bold
+
+   RECAP ITEM TYPES
+     {t:'def',   term:'', text:''}            definition line
+     {t:'list',  label:'', points:[]}         labelled bullet list
+     {t:'flow',  steps:[], note:''}           process chips with arrows
+     {t:'key',   text:''}                     memory hook callout
+     {t:'trap',  text:''}                     exam trap callout
+     {t:'matrix'}                             value proposition grid, L5 only
+   ========================================================================= */
+
+const TAGS = {
+  segmentation:{label:"Segmentation", c:"c-blue"},
+  targeting:   {label:"Targeting",    c:"c-orange"},
+  positioning: {label:"Positioning",  c:"c-violet"},
+  evaluation:  {label:"Criteria",     c:"c-green"},
+  casework:    {label:"Case",         c:"c-magenta"}
+};
+
+const BANK = {
+  L5: {
+    title:"Segmentation, Targeting and Positioning",
+    lecture:"Lecture 5",
+    chapter:"Chapter 7, Customer Value Driven Marketing Strategy",
+    caseName:"Virgin America",
+    unlocked:true,
+
+    recap:[
+      {
+        heading:"The big picture",
+        c:"c-cyan",
+        items:[
+          {t:'def', term:'The two questions', text:'Marketing boils down to *which customers will we serve* and *how will we serve them*. The first is segmentation plus targeting, the second is differentiation plus positioning.'},
+          {t:'flow', steps:["Segmentation","Targeting","Differentiation","Positioning"], note:'Left half selects customers to serve. Right half decides the value proposition. Both exist to **create value for targeted customers**.'},
+          {t:'key', text:'Memory hook. **Select** them, then **serve** them. Steps 1 and 2 pick the people, steps 3 and 4 pick the promise.'}
+        ]
+      },
+      {
+        heading:"Segmentation, the four consumer bases",
+        c:"c-blue",
+        items:[
+          {t:'def', term:'Market segmentation', text:'Dividing a market into smaller segments with *distinct needs, characteristics or behaviors* that might require separate marketing strategies or mixes.'},
+          {t:'list', label:'Geographic', points:['Nation, region, state, county, city, neighborhood','Also time zone, climate and season, population density','Example, Oddbox launching city by city, retail discounts tied to temperature']},
+          {t:'list', label:'Demographic', points:['*Age, life cycle stage, gender, income, occupation, education, religion, ethnicity, generation*','Most common base because these variables are easy to measure','Example, Topshop and Topman, Nivea Men, gender marketing']},
+          {t:'list', label:'Psychographic', points:['*Social class, lifestyle, personality characteristics*','Example, healthy lifestyle split into Casual Dieter, Fitness Fanatic, Wellness Guru, Organic Consumer']},
+          {t:'list', label:'Behavioral', points:['*Occasions, benefits sought, user status, usage rate, loyalty status*','Based on consumer knowledge, attitudes, uses of or responses to a product','Example, Olay Skin Advisor recommending by skin need, DAVIDsTEA anniversary emails by purchase history']},
+          {t:'key', text:'Memory hook for the four bases, **Geo, Demo, Psycho, Behavio**. Where they are, who they are, how they think, what they do.'},
+          {t:'def', term:'Multiple segmentation', text:'Combining several bases to identify *smaller, better defined target groups*. The PRIZM clusters used by Walmart are the classic example.'},
+          {t:'def', term:'Intermarket segmentation', text:'Forming segments of consumers who have *similar needs and buying behaviors even though they are located in different countries*.'},
+          {t:'list', label:'Segmenting international markets', points:['Geographic location','Economic factors','Political and legal factors','Cultural factors']}
+        ]
+      },
+      {
+        heading:"Requirements for effective segmentation",
+        c:"c-green",
+        items:[
+          {t:'key', text:'Memory hook, **M A S D A**. Measurable, Accessible, Substantial, Differentiable, Actionable.'},
+          {t:'list', label:'What each one means', points:['*Measurable*, the size, purchasing power and profile of the segment can be measured','*Accessible*, the segment can be effectively reached and served','*Substantial*, the segment is large or profitable enough to serve','*Differentiable*, segments are conceptually distinguishable and respond differently to different marketing mixes','*Actionable*, effective programs can actually be designed to attract and serve the segment']},
+          {t:'trap', text:'**Profitable** is not on this list. It belongs to the criteria for choosing a competitive advantage in positioning. Exam questions love to swap these two lists.'}
+        ]
+      },
+      {
+        heading:"Targeting, evaluating and selecting segments",
+        c:"c-orange",
+        items:[
+          {t:'list', label:'Evaluating market segments, three checks', points:['*Segment size and growth*','*Segment structural attractiveness*','*Company objectives and resources*']},
+          {t:'def', term:'Target market', text:'A set of buyers who share *common needs or characteristics* that the company decides to serve.'},
+          {t:'flow', steps:["Undifferentiated","Differentiated","Concentrated","Micromarketing"], note:'Left is **targeting broadly**, right is **targeting narrowly**. Learn the order, it is a favourite exam question.'},
+          {t:'list', label:'Undifferentiated, mass marketing', points:['One offer for the *whole market*','Focuses on *what is common* rather than what is different','Example, salt and other commodities']},
+          {t:'list', label:'Differentiated, segmented marketing', points:['Targets *several segments* and designs a *separate offer for each*','Goal is higher sales and a stronger position within each segment','*More expensive* than undifferentiated marketing, example Lexus model range']},
+          {t:'list', label:'Concentrated, niche marketing', points:['Goes after a *large share of one or a few small segments*','Fits *limited company resources* and deep knowledge of the market','More effective and more efficient, example Lefty\'s the Left Hand Store']},
+          {t:'list', label:'Micromarketing', points:['*Local marketing*, tailoring brands and promotion to cities, neighborhoods, even single stores','*Individual marketing*, also called *one to one marketing* or *mass customization*, example personalised M and M bags']},
+          {t:'list', label:'Choosing a targeting strategy depends on', points:['Company resources','Product variability','Product life cycle stage','Market variability','Competitors marketing strategies']},
+          {t:'list', label:'Socially responsible targeting', points:['Watch for *vulnerable or disadvantaged consumers*','Watch for *controversial or potentially harmful products*']},
+          {t:'key', text:'Memory hook for the four strategies, **one offer, some offers, one niche, one person**.'}
+        ]
+      },
+      {
+        heading:"Differentiation and positioning",
+        c:"c-violet",
+        items:[
+          {t:'def', term:'Product position', text:'The way the product is *defined by consumers on important attributes*, the place it occupies in their minds relative to competitors.'},
+          {t:'def', term:'Positioning', text:'The act of *designing the company\'s offering and image to occupy a distinctive place in the mind of the target market*.'},
+          {t:'def', term:'Positioning map', text:'Shows *consumer perceptions* of a marketer\'s brand versus competing products on important buying dimensions, for example price against quality in the car market.'},
+          {t:'flow', steps:["Identify advantages","Choose the right ones","Select positioning strategy","Communicate and deliver"], note:'The four steps of choosing a differentiation and positioning strategy, in this exact order.'},
+          {t:'list', label:'Step 1, possible competitive advantages come from', points:['*Product*','*Services*','*Channels*','*People*','*Image*']},
+          {t:'list', label:'Step 2, a competitive advantage should be', points:['*Important*, delivers a highly valued benefit','*Distinctive*, competitors do not offer it the same way','*Superior*, better than other ways of getting the benefit','*Communicable*, visible and easy to explain to buyers','*Preemptive*, hard for competitors to copy','*Affordable*, buyers can pay for it','*Profitable*, the company can introduce it profitably']},
+          {t:'key', text:'Memory hook for step 2, **I D S C P A P**. Important, Distinctive, Superior, Communicable, Preemptive, Affordable, Profitable.'},
+          {t:'def', term:'Value proposition', text:'The *full mix of benefits upon which a brand is positioned*. Step 3 is choosing which one of these you are.'},
+          {t:'matrix'},
+          {t:'def', term:'Positioning statement', text:'Summarises company or brand positioning in one sentence. Form, **To** (target segment and need) our (**brand**) **is** (concept) **that** (point of difference).'},
+          {t:'list', label:'Evernote example from the slides', points:['To busy multitaskers who need help remembering things, Evernote is a digital content management application that makes it easy to capture and remember moments and ideas from everyday life using your computer, phone, tablet and the Web']},
+          {t:'list', label:'Step 4, communicating and delivering', points:['Choosing a position is *easier than implementing* it','Establishing or changing a position usually takes a *long time*','Maintaining it requires *consistent performance and communication*']}
+        ]
+      },
+      {
+        heading:"Case link, Virgin America",
+        c:"c-magenta",
+        items:[
+          {t:'def', term:'Targeting strategy', text:'*Concentrated, niche marketing*. It chased one well defined segment, young, tech savvy, influential Silicon Valley fliers willing to pay slightly more, rather than the whole market.'},
+          {t:'def', term:'Why not low price', text:'Southwest already owned the low price, customer first position and most rivals were fighting there. Copying it would not have been *distinctive* or *preemptive*.'},
+          {t:'list', label:'How the position was delivered', points:['Product, new Airbus fleet, custom leather seats, mood lighting in twelve shades','Services, fleetwide Wi Fi, the Red entertainment and ordering system, seat to seat chat','Image, the viral safety videos and the Virgin culture','People, the VX Next frequent flier panel feeding ideas back into the airline']},
+          {t:'key', text:'Exam angle. The case is the live test of the whole chapter, segmentation bases to describe its customers, one targeting strategy to name, one positioning statement to write.'}
+        ]
+      }
+    ],
+
+    mcq:[
+      {id:"L5q01", tag:"segmentation", q:"What does market segmentation mean?",
+       options:["Dividing a market into smaller segments with distinct needs, characteristics or behaviors","Choosing which single segment the company will serve","Designing a brand image in the mind of the customer","Offering one standard product to every customer"],
+       correct:0,
+       explain:"Segmentation means *dividing* the total market into smaller segments with distinct needs, characteristics or behaviors that might require separate strategies or mixes. Choosing which one to serve is **targeting**, building the image is **positioning**."},
+
+      {id:"L5q02", tag:"segmentation", q:"A company divides its market by region, climate and population density. Which segmentation base is this?",
+       options:["Demographic","Geographic","Psychographic","Behavioral"],
+       correct:1,
+       explain:"*Geographic* segmentation covers nations, regions, cities and neighborhoods, and also time zone, climate or season, and population density."},
+
+      {id:"L5q03", tag:"segmentation", q:"Age, life cycle stage, income, occupation and generation belong to which base?",
+       options:["Geographic","Demographic","Behavioral","Psychographic"],
+       correct:1,
+       explain:"*Demographic* segmentation uses age, life cycle stage, gender, income, occupation, education, religion, ethnicity and generation. It is the most used base because these variables are the easiest to measure."},
+
+      {id:"L5q04", tag:"segmentation", q:"Splitting a market by social class, lifestyle and personality characteristics is which base?",
+       options:["Behavioral","Psychographic","Geographic","Demographic"],
+       correct:1,
+       explain:"*Psychographic* segmentation uses social class, lifestyle and personality. The healthy lifestyle split into Casual Dieter, Fitness Fanatic, Wellness Guru and Organic Consumer is the slide example."},
+
+      {id:"L5q05", tag:"segmentation", q:"Which of these is a behavioral segmentation variable?",
+       options:["Climate","Social class","Usage rate","Nation"],
+       correct:2,
+       explain:"Behavioral variables are *occasions, benefits sought, user status, usage rate and loyalty status*. Climate and nation are geographic, social class is psychographic."},
+
+      {id:"L5q06", tag:"segmentation", q:"A brand combines income, age, housing and lifestyle into clusters such as City Startups and Kid Country USA to find sharper target groups. This is",
+       options:["Intermarket segmentation","Multiple segmentation","Undifferentiated marketing","Micromarketing"],
+       correct:1,
+       explain:"*Multiple segmentation* combines several bases to identify smaller, better defined target groups. PRIZM clusters used by Walmart are the slide example."},
+
+      {id:"L5q07", tag:"segmentation", q:"A brand serves upper middle class urban professionals the same way in Paris, Tokyo and New York because their needs match. This is",
+       options:["Geographic segmentation","Intermarket segmentation","Concentrated marketing","Local marketing"],
+       correct:1,
+       explain:"*Intermarket segmentation* forms segments of consumers with similar needs and buying behaviors even though they sit in different countries."},
+
+      {id:"L5q08", tag:"evaluation", q:"Which of these is NOT one of the five requirements for effective segmentation?",
+       options:["Measurable","Accessible","Profitable","Differentiable"],
+       correct:2,
+       explain:"The five are *Measurable, Accessible, Substantial, Differentiable, Actionable*, the **MASDA** hook. **Profitable** belongs to the seven criteria for choosing a competitive advantage in positioning. This swap is the classic exam trap."},
+
+      {id:"L5q09", tag:"evaluation", q:"A segment is large or profitable enough to be worth serving. Which requirement is this?",
+       options:["Substantial","Accessible","Actionable","Measurable"],
+       correct:0,
+       explain:"*Substantial* means the segment is large or profitable enough to serve. *Accessible* is about being able to reach it, *Actionable* is about being able to design programs for it."},
+
+      {id:"L5q10", tag:"evaluation", q:"When evaluating market segments, a company looks at segment size and growth, segment structural attractiveness, and",
+       options:["Company objectives and resources","The number of competitors advertisements","The size of the sales force","The cost of raw materials"],
+       correct:0,
+       explain:"The three checks are *segment size and growth*, *segment structural attractiveness* and *company objectives and resources*. An attractive segment is still wrong if it does not fit the company."},
+
+      {id:"L5q11", tag:"targeting", q:"What is a target market?",
+       options:["A set of buyers who share common needs or characteristics that the company decides to serve","Every buyer in the industry","The image a brand holds in consumers minds","The group of competitors a company tracks"],
+       correct:0,
+       explain:"A *target market* is a set of buyers who share common needs or characteristics that the company decides to serve."},
+
+      {id:"L5q12", tag:"targeting", q:"Put the four targeting strategies in order from the broadest to the narrowest.",
+       options:["Undifferentiated, differentiated, concentrated, micromarketing","Concentrated, differentiated, undifferentiated, micromarketing","Micromarketing, concentrated, differentiated, undifferentiated","Differentiated, undifferentiated, micromarketing, concentrated"],
+       correct:0,
+       explain:"Broad to narrow, *undifferentiated* or mass, then *differentiated* or segmented, then *concentrated* or niche, then *micromarketing* at local or individual level. Hook, **one offer, some offers, one niche, one person**."},
+
+      {id:"L5q13", tag:"targeting", q:"A company sells one standard offer to the whole market, focusing on what buyers have in common. This is",
+       options:["Concentrated marketing","Undifferentiated marketing","Differentiated marketing","Local marketing"],
+       correct:1,
+       explain:"*Undifferentiated*, or mass, marketing targets the whole market with one offer and focuses on common needs rather than differences."},
+
+      {id:"L5q14", tag:"targeting", q:"A carmaker designs a separate model and campaign for several different segments at once, accepting higher costs for higher total sales. This is",
+       options:["Differentiated marketing","Undifferentiated marketing","Micromarketing","Concentrated marketing"],
+       correct:0,
+       explain:"*Differentiated* marketing targets several segments with separate offers, aiming at higher sales and a stronger position in each, and it costs *more* than undifferentiated marketing."},
+
+      {id:"L5q15", tag:"targeting", q:"A small firm with limited resources takes a large share of one or two small niches instead of a small share of a big market. This is",
+       options:["Concentrated marketing","Undifferentiated marketing","Micromarketing","Differentiated marketing"],
+       correct:0,
+       explain:"*Concentrated*, or niche, marketing. It suits *limited company resources*, deep knowledge of the market, and is more effective and efficient for a small player."},
+
+      {id:"L5q16", tag:"targeting", q:"Tailoring brands and promotions to particular cities, neighborhoods or single stores is",
+       options:["Local marketing","Individual marketing","Intermarket segmentation","Differentiated marketing"],
+       correct:0,
+       explain:"*Local marketing* is the form of micromarketing aimed at cities, neighborhoods and stores. *Individual marketing* goes one step further, down to the single customer."},
+
+      {id:"L5q17", tag:"targeting", q:"Personalising an M and M bag with a customer's own message and colours is an example of",
+       options:["Local marketing","Concentrated marketing","Individual marketing","Undifferentiated marketing"],
+       correct:2,
+       explain:"*Individual marketing*, also called *one to one marketing* or *mass customization*, tailors products and programs to individual customers."},
+
+      {id:"L5q18", tag:"targeting", q:"Which of these is NOT a factor in choosing a targeting strategy?",
+       options:["Product life cycle stage","Company resources","Competitors marketing strategies","Number of retail employees"],
+       correct:3,
+       explain:"The factors are *company resources, product variability, product life cycle stage, market variability and competitors marketing strategies*."},
+
+      {id:"L5q19", tag:"targeting", q:"Socially responsible market targeting is mainly concerned with",
+       options:["Vulnerable or disadvantaged consumers and controversial or potentially harmful products","Reducing the advertising budget","Avoiding international markets","Setting the lowest possible price"],
+       correct:0,
+       explain:"The two issues raised in the lecture are targeting *vulnerable or disadvantaged consumers* and marketing *controversial or potentially harmful products*."},
+
+      {id:"L5q20", tag:"positioning", q:"What is product position?",
+       options:["The way the product is defined by consumers on important attributes","The shelf location of the product in a store","The price tier the product sits in","The legal classification of the product"],
+       correct:0,
+       explain:"*Product position* is how the product is defined **by consumers** on important attributes, relative to competing products. It lives in the customer's head, not in the company's plan."},
+
+      {id:"L5q21", tag:"positioning", q:"What is positioning?",
+       options:["Dividing the total market into smaller groups","Designing the company's offering and image to occupy a distinctive place in the mind of the target market","Picking the most profitable segment","Measuring satisfaction after purchase"],
+       correct:1,
+       explain:"*Positioning* is the act of designing the offering and image so it occupies a *distinctive place in the mind* of the target market."},
+
+      {id:"L5q22", tag:"positioning", q:"A chart plotting BMW, Toyota and Dacia against price and quality is called a",
+       options:["Value proposition grid","Positioning map","Segmentation matrix","Perceptual funnel"],
+       correct:1,
+       explain:"A *positioning map* shows consumer perceptions of brands versus competitors on important buying dimensions. The *value proposition grid* is the separate benefits against price table."},
+
+      {id:"L5q23", tag:"positioning", q:"Put the four steps of choosing a differentiation and positioning strategy in order.",
+       options:["Identify possible competitive advantages, choose the right ones, select an overall positioning strategy, communicate and deliver the position","Select a positioning strategy, identify advantages, communicate the position, choose the right advantages","Choose the right advantages, communicate the position, identify advantages, select a strategy","Communicate the position, select a strategy, identify advantages, choose the right advantages"],
+       correct:0,
+       explain:"Order, *identify* possible competitive advantages, *choose* the right ones, *select* an overall positioning strategy, then *communicate and deliver* the chosen position."},
+
+      {id:"L5q24", tag:"positioning", q:"Competitive advantages can be built along which lines?",
+       options:["Product, services, channels, people, image","Price only","Product features only","Advertising spend only"],
+       correct:0,
+       explain:"The five differentiation lines are *product, services, channels, people and image*. Miele differentiating on product durability is the slide example."},
+
+      {id:"L5q25", tag:"positioning", q:"Which of these is NOT one of the criteria for choosing the right competitive advantage?",
+       options:["Distinctive","Preemptive","Profitable","Measurable"],
+       correct:3,
+       explain:"The seven are *important, distinctive, superior, communicable, preemptive, affordable, profitable*. **Measurable** belongs to the segmentation requirements, the MASDA list. This is the mirror image of the earlier trap."},
+
+      {id:"L5q26", tag:"positioning", q:"A competitive advantage that competitors cannot easily copy is described as",
+       options:["Preemptive","Communicable","Affordable","Important"],
+       correct:0,
+       explain:"*Preemptive* means competitors cannot easily copy the advantage. *Communicable* means buyers can see and understand it, *Important* means it delivers a highly valued benefit."},
+
+      {id:"L5q27", tag:"positioning", q:"A premium brand offers clearly better benefits at a higher price. On the value proposition grid this is",
+       options:["The same for less","More for more","Less for much less","More for the same"],
+       correct:1,
+       explain:"*More for more* is the premium position, more benefits at a higher price. It is a winning cell, along with more for the same, more for less, the same for less, and less for much less."},
+
+      {id:"L5q28", tag:"positioning", q:"Why is 'the same for more' a losing value proposition?",
+       options:["Customers pay a higher price for no extra benefit over competitors","It always wins the largest market share","It is identical to more for more","It only applies to luxury brands"],
+       correct:0,
+       explain:"Same benefits at a higher price gives the buyer *no reason to pay the difference*, so it sits in the losing red zone of the grid. Only *less for much less* survives with fewer benefits, because the price drop is large enough to justify it."},
+
+      {id:"L5q29", tag:"positioning", q:"Which form does a positioning statement follow?",
+       options:["To (target segment and need) our (brand) is (concept) that (point of difference)","Our (brand) beats (competitor) on (price)","Because (feature) therefore (benefit) for (anyone)","We (mission) so that (profit) by (date)"],
+       correct:0,
+       explain:"The form is **To** target segment and need, our **brand** **is** concept **that** point of difference. The Evernote statement on the slides follows it exactly."},
+
+      {id:"L5q30", tag:"positioning", q:"According to the lecture, implementing a chosen position is",
+       options:["Usually harder and slower than choosing it, and it needs consistent performance and communication","Instant once the advertising runs","Easier than choosing the position","Only a pricing decision"],
+       correct:0,
+       explain:"Choosing a position is *easier than implementing* it. Establishing or changing a position takes a *long time*, and holding it requires *consistent performance and communication*."},
+
+      {id:"L5q31", tag:"casework", q:"Virgin America aimed at young, tech savvy, influential fliers willing to pay slightly more, rather than the whole flying public. Which targeting strategy is that?",
+       options:["Undifferentiated marketing","Differentiated marketing","Concentrated marketing","Local marketing"],
+       correct:2,
+       explain:"*Concentrated*, niche marketing. The test is **how many segments get their own separate offer**, not how large or profitable the company is. *Differentiated* marketing would mean several segments each receiving a different product and programme. Virgin America built **one** offer around **one** segment, so it is concentrated. The profit comes from the niche rather than despite it, a slightly higher fare that this segment will pay, fierce loyalty, and no budget wasted on segments it never tried to win. The case notes it reached profitability faster than any airline before it."},
+
+      {id:"L5q32", tag:"casework", q:"Why did Virgin America avoid competing on low price?",
+       options:["Southwest already owned the low price position and most rivals were fighting there, so the position was neither distinctive nor preemptive","Low prices are illegal in the airline industry","It had no interest in profit","Its costs were the lowest in the industry"],
+       correct:0,
+       explain:"Southwest was the reigning champion on value and the rest of the field was already beating each other up over price. A *distinctive* and *preemptive* advantage had to come from somewhere else, so Virgin differentiated on service, technology and image."}
+    ],
+
+    recall:[
+      {prompt:"Name the four steps of customer value driven marketing strategy in order, and say which two answer *which customers will we serve* and which two answer *how will we serve them*.",
+       answer:"Segmentation, Targeting, Differentiation, Positioning. Segmentation and targeting select the customers to serve. Differentiation and positioning decide the value proposition, how to serve them. Both halves exist to create value for targeted customers."},
+      {prompt:"List the five requirements for effective segmentation and give a one line meaning for each. Then say which commonly confused word does not belong on the list.",
+       answer:"Measurable, size and purchasing power can be measured. Accessible, the segment can be reached and served. Substantial, large or profitable enough to serve. Differentiable, segments are distinguishable and respond differently. Actionable, programs can realistically be designed for it. Profitable does not belong here, it is one of the seven criteria for choosing a competitive advantage."},
+      {prompt:"From the Virgin America case, which market targeting strategy is it following, and what evidence in the case supports that answer?",
+       answer:"Concentrated, or niche, marketing. Evidence, it deliberately skipped the mass low price fight, picked the Silicon Valley faction of young, savvy, influential frequent fliers, located its headquarters in Burlingame near that community, built the product around their tastes with fleetwide Wi Fi and the Red system, involved them through the VX Next panel, and accepted a smaller share of a large market at a slightly higher fare."},
+      {prompt:"Write a positioning statement for Virgin America using the template, To (target segment and need) our (brand) is (concept) that (point of difference).",
+       answer:"Model answer. To tech savvy frequent fliers who want a connected, comfortable and enjoyable flight, Virgin America is a boutique domestic airline that delivers fleetwide Wi Fi, the Red on demand entertainment and ordering system and designed cabins, so the flight feels like a third place built for them rather than a commodity seat."},
+      {prompt:"Using all four segmentation bases, describe Virgin America's target customers. Name at least one variable from each base before revealing.",
+       answer:"Geographic, Silicon Valley and the San Francisco Bay area, West Coast routes. Demographic, younger adults, higher income, professional occupations. Psychographic, tech oriented lifestyle, innovative and design conscious, values the experience. Behavioral, frequent flier user status, high usage rate, benefits sought are connectivity, control and comfort, loyalty driven by experience rather than price."},
+      {prompt:"Reconstruct the value proposition grid from memory. Which five cells are winning propositions, which one is the neutral middle, and which three lose?",
+       answer:"Winning, more for more, more for the same, more for less, the same for less, less for much less. Neutral middle, the same for the same, no advantage either way. Losing, the same for more, less for more, less for the same, because the buyer pays as much or more for fewer benefits."}
+    ]
+  }
+
+  /* ========================= TEMPLATE, COPY FOR L6 =========================
+  ,L6:{
+    title:"New Product Development and the Product Life Cycle",
+    lecture:"Lecture 6",
+    chapter:"Chapter 9",
+    caseName:"BOSE",
+    unlocked:true,
+    recap:[ {heading:"", c:"c-blue", items:[ {t:'def', term:'', text:''} ]} ],
+    mcq:[ {id:"L6q01", tag:"segmentation", q:"", options:["","","",""], correct:0, explain:""} ],
+    recall:[ {prompt:"", answer:""} ]
+  }
+  ========================================================================= */
+};
+
+const ORDER = ["L5","L6","L7","L8"];
+const PLANNED = {
+  L6:{lecture:"Lecture 6", title:"New Products and the Product Life Cycle", chapter:"Chapter 9"},
+  L7:{lecture:"Lecture 7", title:"Products, Services and Brands",            chapter:"Chapter 8"},
+  L8:{lecture:"Lecture 8", title:"Pricing",                                  chapter:"Chapter 10"}
+};
+
+/* ===================== storage, progress and mistakes ==================== */
+const PKEY = "pm_mid2_progress_v1";
+const TKEY = "pm_mid2_theme";
+const RKEY = "pm_mid2_run_v1";
+
+/* An unfinished round is written to storage after every answer, so closing the
+   tab, reloading, or the page being republished mid quiz never costs the run. */
+function saveRun(){
+  try{
+    if(S.view === "quiz" || S.view === "roundend"){
+      localStorage.setItem(RKEY, JSON.stringify({
+        view:S.view, key:S.key, mode:S.mode, queue:S.queue, i:S.i, score:S.score,
+        missed:S.missed, reviewRound:!!S.reviewRound, at:Date.now()
+      }));
+    } else {
+      localStorage.removeItem(RKEY);
+    }
+  }catch(e){}
+}
+function loadRun(){
+  try{
+    const r = JSON.parse(localStorage.getItem(RKEY));
+    if(!r || !BANK[r.key] || !Array.isArray(r.queue) || !r.queue.length) return null;
+    const ids = BANK[r.key].mcq.map(q=>q.id);
+    if(!r.queue.every(id=>ids.includes(id))) return null;
+    if(r.view === "quiz" && r.i >= r.queue.length) return null;
+    return r;
+  }catch(e){ return null; }
+}
+function clearRun(){ try{ localStorage.removeItem(RKEY); }catch(e){} }
+function resumeRun(){
+  const r = loadRun();
+  if(!r){ render(); return; }
+  S = {...S, view:r.view, key:r.key, mode:r.mode, queue:r.queue, i:r.i, score:r.score,
+       missed:r.missed||[], reviewRound:r.reviewRound, answered:false, choice:null};
+  render(); window.scrollTo(0,0);
+}
+
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem(PKEY)) || {}; }catch(e){ return {}; }
+}
+function saveProgress(p){
+  try{ localStorage.setItem(PKEY, JSON.stringify(p)); }catch(e){}
+}
+let PROG = loadProgress();
+
+function modProg(key){
+  if(!PROG[key]) PROG[key] = {attempts:0, best:0, last:null, lastDate:null, q:{}};
+  if(!PROG[key].q) PROG[key].q = {};
+  return PROG[key];
+}
+function qStat(key, id){
+  const m = modProg(key);
+  if(!m.q[id]) m.q[id] = {seen:0, right:0, wrong:0, streak:0};
+  return m.q[id];
+}
+function recordAnswer(key, id, correct){
+  const s = qStat(key, id);
+  s.seen++;
+  if(correct){ s.right++; s.streak++; }
+  else { s.wrong++; s.streak = 0; }
+  saveProgress(PROG);
+}
+function weakIds(key){
+  const mod = BANK[key]; if(!mod) return [];
+  const m = modProg(key);
+  return mod.mcq.filter(q=>{
+    const s = m.q[q.id];
+    return s && s.wrong > 0 && s.streak < 2;
+  }).map(q=>q.id);
+}
+function masteredCount(key){
+  const mod = BANK[key]; if(!mod) return 0;
+  const m = modProg(key);
+  return mod.mcq.filter(q=>{ const s=m.q[q.id]; return s && s.streak >= 2; }).length;
+}
+function resetModule(key){
+  delete PROG[key];
+  saveProgress(PROG);
+}
+
+function getTheme(){
+  try{ return localStorage.getItem(TKEY) || "light"; }catch(e){ return "light"; }
+}
+function setTheme(t){
+  try{ localStorage.setItem(TKEY, t); }catch(e){}
+  document.body.classList.toggle("dark", t === "dark");
+}
+function toggleTheme(){
+  setTheme(document.body.classList.contains("dark") ? "light" : "dark");
+  render();
+}
+
+/* ============================== helpers ================================= */
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function fmt(s){
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<span class="kw">$1</span>');
+}
+function shuffle(a){
+  const r = a.slice();
+  for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; }
+  return r;
+}
+function dateLabel(iso){
+  if(!iso) return "not practised yet";
+  const d = new Date(iso), n = new Date();
+  const days = Math.floor((n - d)/86400000);
+  if(days <= 0) return "practised today";
+  if(days === 1) return "practised yesterday";
+  return "practised " + days + " days ago";
+}
+
+/* =============================== state ================================== */
+let S = { view:"home", key:null, queue:[], i:0, score:0, answered:false, choice:null,
+          missed:[], mode:"full", recallI:0, revealed:false, confirmReset:null };
+
+/* ============================== actions ================================= */
+function go(view){ S.view = view; render(); window.scrollTo(0,0); }
+
+function startQuiz(key, mode){
+  const mod = BANK[key]; if(!mod || !mod.unlocked) return;
+  let pool = mod.mcq.map(q=>q.id);
+  if(mode === "weak"){
+    const w = weakIds(key);
+    if(w.length) pool = w;
+  }
+  S = {...S, view:"quiz", key, mode:mode||"full", queue:shuffle(pool), i:0, score:0,
+       answered:false, choice:null, missed:[], reviewRound:false};
+  saveRun();
+  render(); window.scrollTo(0,0);
+}
+function currentQ(){
+  const mod = BANK[S.key];
+  return mod.mcq.find(q=>q.id === S.queue[S.i]);
+}
+function answer(idx){
+  if(S.answered) return;
+  const q = currentQ();
+  S.answered = true;
+  S.choice = idx;
+  S.correct = (idx === q.correct);
+  if(S.correct) S.score++;
+  else if(!S.missed.includes(q.id)) S.missed.push(q.id);
+  recordAnswer(S.key, q.id, S.correct);
+  saveRun();
+  render();
+}
+function next(){
+  S.i++; S.answered = false; S.choice = null;
+  if(S.i >= S.queue.length){
+    if(S.missed.length && !S.reviewRound){
+      S.view = "roundend";
+    } else {
+      finishRun();
+      S.view = "end";
+    }
+  }
+  saveRun();
+  render(); window.scrollTo(0,0);
+}
+function reviewMissed(){
+  S.queue = shuffle(S.missed.slice());
+  S.firstPassMissed = S.missed.slice();
+  S.missed = [];
+  S.i = 0; S.answered = false; S.choice = null; S.reviewRound = true;
+  S.view = "quiz"; saveRun();
+  go("quiz");
+}
+function finishRun(){
+  const m = modProg(S.key);
+  m.attempts++;
+  m.last = S.score;
+  m.lastDate = new Date().toISOString();
+  if(S.mode === "full" && S.score > (m.best||0)) m.best = S.score;
+  saveProgress(PROG);
+  clearRun();
+}
+function openRecap(key){ S.key = key; go("recap"); }
+function openRecall(key){ S.key = key; S.recallI = 0; S.revealed = false; go("recall"); }
+
+/* ============================== rendering =============================== */
+function render(){
+  const app = document.getElementById("app");
+  const views = {home:viewHome, recap:viewRecap, quiz:viewQuiz, roundend:viewRoundEnd,
+                 end:viewEnd, recall:viewRecall};
+  app.innerHTML = (views[S.view] || viewHome)();
+  wire();
+}
+
+function header(sub){
+  const t = document.body.classList.contains("dark") ? "Solarized dark" : "Solarized light";
+  return `<div class="topline">
+    <span class="brand">${sub}</span>
+    <button class="themebtn" id="themeBtn">${t}</button>
+  </div>`;
+}
+
+/* ------------------------------- home ----------------------------------- */
+function viewHome(){
+  const cards = ORDER.map(key=>{
+    const mod = BANK[key];
+    if(!mod){
+      const p = PLANNED[key] || {lecture:key, title:"To be added", chapter:""};
+      return `<article class="card soon">
+        <div class="cardtop"><span class="chip c-yellow">${p.lecture}</span></div>
+        <h3>${p.title}</h3>
+        <p class="sub mono">${p.chapter}</p>
+        <p class="sub">Not built yet. Ask Claude to add this lecture after you have read the slides and it drops into this same page.</p>
+      </article>`;
+    }
+    const m = modProg(key);
+    const total = mod.mcq.length;
+    const mast = masteredCount(key);
+    const weak = weakIds(key).length;
+    const pct = Math.round((mast/total)*100);
+    return `<article class="card c-cyan">
+      <div class="cardtop">
+        <span class="chip c-cyan">${mod.lecture}</span>
+        <span class="mono tiny">${m.attempts||0} run${(m.attempts===1)?'':'s'}</span>
+      </div>
+      <h3>${mod.title}</h3>
+      <p class="sub mono">${mod.chapter}</p>
+
+      <div class="meter"><div class="meterfill" style="width:${pct}%"></div></div>
+      <p class="tiny mono">mastery ${mast}/${total} · best ${m.best||0}/${total} · ${dateLabel(m.lastDate)}</p>
+      ${weak ? `<p class="weakline"><span class="chip c-red">${weak} weak spot${weak===1?'':'s'}</span></p>` : (m.attempts?`<p class="weakline"><span class="chip c-green">no weak spots</span></p>`:'')}
+
+      <div class="cardbtns">
+        <button class="btn primary block" data-act="quiz" data-key="${key}">Start quiz, ${total} questions</button>
+        ${weak?`<button class="btn warn block" data-act="weak" data-key="${key}">Practise my ${weak} mistake${weak===1?'':'s'}</button>`:''}
+        <button class="btn ghost block" data-act="recap" data-key="${key}">Recap sheet</button>
+        <button class="btn ghost block" data-act="recall" data-key="${key}">Open recall, ${mod.recall.length} prompts</button>
+        ${m.attempts?`<button class="linkbtn resetlink" data-key="${key}">reset progress for this lecture</button>`:''}
+      </div>
+    </article>`;
+  }).join("");
+
+  const run = loadRun();
+  const resumeBar = run ? `<div class="resume">
+      <div>
+        <span class="chip c-cyan">unfinished round</span>
+        <span class="rtext">${BANK[run.key].lecture}, ${run.view==="roundend"?`review stage, ${run.missed.length} to redo`:`question ${run.i+1} of ${run.queue.length}`}, score ${run.score} so far${run.mode==="weak"?", mistakes drill":""}</span>
+      </div>
+      <div class="rbtns">
+        <button class="btn primary" id="resumeBtn">Resume where I stopped</button>
+        <button class="linkbtn" id="dropRun">discard it</button>
+      </div>
+    </div>` : "";
+
+  const resetBar = S.confirmReset ? `<div class="confirm">
+      <span>Erase all saved progress for ${BANK[S.confirmReset]?BANK[S.confirmReset].lecture:S.confirmReset}? This cannot be undone.</span>
+      <button class="btn warn" id="confirmYes">Yes, reset</button>
+      <button class="btn ghost" id="confirmNo">Cancel</button>
+    </div>` : "";
+
+  return `
+  <style>
+    .hero{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--cyan);
+      border-radius:14px;padding:22px 24px;margin-bottom:20px;box-shadow:var(--shadow);}
+    .hero h1{font-size:1.52rem;letter-spacing:-.01em;margin-bottom:6px;}
+    .hero p{margin:0;max-width:62ch;}
+    .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;}
+    .card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c,var(--cyan));
+      border-radius:14px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;}
+    .card.soon{opacity:.72;border-top-color:var(--yellow);}
+    .cardtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+    .card h3{font-size:1.06rem;margin-bottom:4px;}
+    .sub{font-size:.84rem;color:var(--base1);margin:0 0 4px;}
+    .tiny{font-size:.72rem;color:var(--base1);margin:6px 0 0;}
+    .meter{height:7px;background:var(--panel2);border-radius:4px;overflow:hidden;margin-top:12px;}
+    .meterfill{height:100%;background:var(--green);}
+    .weakline{margin:10px 0 0;}
+    .cardbtns{margin-top:auto;padding-top:12px;}
+    .cardbtns .resetlink{display:block;margin:10px auto 0;}
+    .confirm{margin-top:18px;background:var(--panel);border:1px solid var(--orange);border-radius:10px;
+      padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.9rem;}
+    .resume{background:var(--panel);border:1px solid var(--cyan);border-left:6px solid var(--cyan);
+      border-radius:12px;padding:14px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px;
+      align-items:center;justify-content:space-between;box-shadow:var(--shadow);}
+    .resume .rtext{font-size:.9rem;margin-left:8px;}
+    .resume .rbtns{display:flex;align-items:center;gap:12px;}
+  </style>
+  <div class="wrap">
+    ${header("Principles of Marketing · midterm 2")}
+    <div class="hero">
+      <h1>Midterm 2 study engine</h1>
+      <p>Lectures 5 to 8 with their book chapters and cases. Each lecture has a colour coded recap sheet, a quiz that explains every answer, and open recall prompts. Your mastery, best score and the exact questions you get wrong are remembered on this device, so the engine can bring your mistakes back later.</p>
+      <div class="legend">
+        <span class="chip c-blue">Segmentation</span>
+        <span class="chip c-green">Criteria lists</span>
+        <span class="chip c-orange">Targeting</span>
+        <span class="chip c-violet">Positioning</span>
+        <span class="chip c-magenta">Case</span>
+        <span class="chip c-red">Exam trap</span>
+      </div>
+    </div>
+    ${resumeBar}
+    <div class="grid">${cards}</div>
+    ${resetBar}
+  </div>`;
+}
+
+/* ------------------------------- recap ---------------------------------- */
+function recapItem(it, hue){
+  if(it.t === 'def'){
+    return `<div class="rdef"><span class="term">${esc(it.term)}</span><span class="dtext">${fmt(it.text)}</span></div>`;
+  }
+  if(it.t === 'list'){
+    return `<div class="rlist">
+      <div class="llabel mono">${esc(it.label)}</div>
+      <ul>${it.points.map(p=>`<li>${fmt(p)}</li>`).join("")}</ul>
+    </div>`;
+  }
+  if(it.t === 'flow'){
+    const steps = it.steps.map((s,i)=>`<span class="step">${esc(s)}</span>${i<it.steps.length-1?'<span class="arrow mono">&rsaquo;</span>':''}`).join("");
+    return `<div class="rflow"><div class="steps">${steps}</div>${it.note?`<p class="fnote">${fmt(it.note)}</p>`:''}</div>`;
+  }
+  if(it.t === 'key'){
+    return `<div class="callout keyc"><span class="cotag mono">remember</span><span>${fmt(it.text)}</span></div>`;
+  }
+  if(it.t === 'trap'){
+    return `<div class="callout trapc"><span class="cotag mono">exam trap</span><span>${fmt(it.text)}</span></div>`;
+  }
+  if(it.t === 'matrix'){
+    const cells = [
+      ["More benefits","More for more","More for the same","More for less",["win","win","win"]],
+      ["Same benefits","Losing","The same for the same","The same for less",["lose","mid","win"]],
+      ["Fewer benefits","Losing","Losing","Less for much less",["lose","lose","win"]]
+    ];
+    const rows = cells.map(r=>{
+      const states = r[4];
+      return `<div class="mrow">
+        <div class="mhead mono">${r[0]}</div>
+        ${[1,2,3].map((n,k)=>`<div class="mcell ${states[k]}">${r[n]}</div>`).join("")}
+      </div>`;
+    }).join("");
+    return `<div class="matrix">
+      <div class="mrow mtop"><div class="mhead mono"></div><div class="mcol mono">Higher price</div><div class="mcol mono">Same price</div><div class="mcol mono">Lower price</div></div>
+      ${rows}
+      <p class="fnote">Green cells are winning value propositions, yellow is the neutral middle, red loses because the buyer pays as much or more for fewer benefits.</p>
+    </div>`;
+  }
+  return "";
+}
+
+function viewRecap(){
+  const mod = BANK[S.key];
+  const sections = mod.recap.map((sec,i)=>`
+    <section class="rsec ${sec.c}" id="sec${i}">
+      <div class="rhead">
+        <span class="rnum mono">${String(i+1).padStart(2,"0")}</span>
+        <h2>${esc(sec.heading)}</h2>
+      </div>
+      <div class="rbody">${sec.items.map(it=>recapItem(it,sec.c)).join("")}</div>
+    </section>`).join("");
+
+  const nav = mod.recap.map((sec,i)=>`<a class="chip ${sec.c}" href="#sec${i}">${esc(sec.heading)}</a>`).join("");
+
+  return `
+  <style>
+    .rtitle{margin-bottom:4px;font-size:1.42rem;}
+    .rsubtitle{font-size:.86rem;color:var(--base1);margin-bottom:16px;}
+    .rnav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+    .rnav a{text-decoration:none;}
+    .rsec{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);
+      border-radius:14px;padding:18px 20px 14px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:14px;}
+    html{scroll-behavior:smooth;}
+    .rhead{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;}
+    .rnum{font-size:.78rem;color:var(--c);font-weight:700;}
+    .rhead h2{font-size:1.1rem;color:var(--c);}
+    .rdef{margin-bottom:12px;}
+    .term{display:inline-block;font-weight:700;color:var(--strong);background:color-mix(in srgb,var(--c) var(--tint),transparent);
+      border-radius:5px;padding:2px 8px;margin-right:8px;}
+    .dtext{font-size:.94rem;}
+    .rlist{margin-bottom:14px;}
+    .llabel{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c);
+      font-weight:700;margin-bottom:6px;}
+    .rlist ul{border-left:2px solid color-mix(in srgb,var(--c) 35%,transparent);padding-left:14px;}
+    .rlist li{font-size:.92rem;margin-bottom:6px;position:relative;}
+    .rflow{margin:4px 0 14px;}
+    .steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+    .step{background:color-mix(in srgb,var(--c) var(--tint),transparent);color:var(--c);
+      font-weight:600;font-size:.84rem;padding:6px 12px;border-radius:7px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);}
+    .arrow{color:var(--base1);font-size:1.1rem;}
+    .fnote{font-size:.85rem;color:var(--base1);margin-top:10px;}
+    .callout{display:flex;gap:10px;align-items:flex-start;border-radius:9px;padding:11px 13px;margin:4px 0 14px;font-size:.9rem;}
+    .keyc{background:color-mix(in srgb,var(--yellow) 12%,transparent);border:1px solid color-mix(in srgb,var(--yellow) 45%,transparent);}
+    .keyc .cotag{color:var(--yellow);}
+    .trapc{background:color-mix(in srgb,var(--red) 10%,transparent);border:1px solid color-mix(in srgb,var(--red) 45%,transparent);}
+    .trapc .cotag{color:var(--red);}
+    .cotag{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+      white-space:nowrap;padding-top:3px;}
+    .matrix{margin:6px 0 10px;}
+    .mrow{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:6px;margin-bottom:6px;}
+    .mhead{font-size:.72rem;color:var(--head);display:flex;align-items:center;font-weight:700;}
+    .mcol{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--base1);text-align:center;}
+    .mcell{font-size:.78rem;text-align:center;padding:10px 6px;border-radius:7px;font-weight:600;}
+    .mcell.win{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 40%,transparent);}
+    .mcell.mid{background:color-mix(in srgb,var(--yellow) 16%,transparent);color:var(--yellow);border:1px solid color-mix(in srgb,var(--yellow) 40%,transparent);}
+    .mcell.lose{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 35%,transparent);}
+    .recapfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px;}
+    @media(max-width:560px){
+      .mrow{grid-template-columns:1fr;}
+      .mcol{text-align:left;}
+    }
+  </style>
+  <div class="wrap">
+    ${header(mod.lecture + " · recap sheet")}
+    <h1 class="rtitle">${esc(mod.title)}</h1>
+    <p class="rsubtitle mono">${esc(mod.chapter)} · case ${esc(mod.caseName)}</p>
+    <nav class="rnav">${nav}</nav>
+    ${sections}
+    <div class="recapfoot">
+      <button class="btn primary" data-act="quiz" data-key="${S.key}">Test myself on this</button>
+      <button class="btn ghost" data-act="recall" data-key="${S.key}">Open recall prompts</button>
+    </div>
+    <div class="exitbar"><button class="linkbtn" data-act="home">back to all lectures</button></div>
+  </div>`;
+}
+
+/* -------------------------------- quiz ---------------------------------- */
+function viewQuiz(){
+  const mod = BANK[S.key];
+  const q = currentQ();
+  const tag = TAGS[q.tag] || {label:"Concept", c:"c-cyan"};
+  const total = S.queue.length;
+  const pct = Math.round((S.i/total)*100);
+  const stat = qStat(S.key, q.id);
+  const priorSeen = stat.seen - (S.answered ? 1 : 0);
+  const priorWrong = stat.wrong - ((S.answered && !S.correct) ? 1 : 0);
+  const seenBefore = priorSeen > 0;
+
+  const opts = q.options.map((o,i)=>{
+    let cls = "opt";
+    if(S.answered){
+      if(i === q.correct) cls += " right";
+      else if(i === S.choice) cls += " wrongpick";
+      else cls += " dim";
+    }
+    return `<button class="${cls}" data-choice="${i}">
+      <span class="okey mono">${String.fromCharCode(65+i)}</span>
+      <span class="otext">${esc(o)}</span>
+    </button>`;
+  }).join("");
+
+  const fb = S.answered ? `
+    <div class="fb ${S.correct?'good':'bad'}">
+      <div class="fbhead mono">${S.correct?'correct':'not quite, the answer is '+String.fromCharCode(65+q.correct)}</div>
+      <p class="fbtext">${fmt(q.explain)}</p>
+      <button class="btn primary" id="nextBtn">${S.i+1>=total?'Finish round':'Next question'}</button>
+      <span class="hintkey mono">or press Enter</span>
+    </div>` : `<p class="hintkey mono bottomhint">tip, press 1 to ${q.options.length} to answer</p>`;
+
+  return `
+  <style>
+    .qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:.8rem;}
+    .qcount{color:var(--base1);}
+    .bar{height:6px;background:var(--panel2);border-radius:4px;overflow:hidden;margin-bottom:20px;}
+    .barfill{height:100%;background:var(--c);transition:width .25s;}
+    .qcard{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);
+      border-radius:14px;padding:22px;box-shadow:var(--shadow);}
+    .qtop{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;}
+    .qtext{font-size:1.12rem;font-weight:600;color:var(--strong);margin-bottom:18px;line-height:1.4;}
+    .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 15px;
+      margin-bottom:9px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);
+      font-size:.95rem;color:var(--text);transition:border-color .12s,background .12s;}
+    .opt:hover:not(:disabled){border-color:var(--c);}
+    .okey{font-size:.72rem;font-weight:700;color:var(--base1);padding-top:3px;min-width:14px;}
+    .opt.right{background:color-mix(in srgb,var(--green) 14%,transparent);border-color:var(--green);color:var(--strong);}
+    .opt.right .okey{color:var(--green);}
+    .opt.wrongpick{background:color-mix(in srgb,var(--red) 12%,transparent);border-color:var(--red);}
+    .opt.wrongpick .okey{color:var(--red);}
+    .opt.dim{opacity:.5;}
+    .fb{margin-top:16px;border-radius:10px;padding:14px 16px;}
+    .fb.good{background:color-mix(in srgb,var(--green) 12%,transparent);border:1px solid color-mix(in srgb,var(--green) 40%,transparent);}
+    .fb.bad{background:color-mix(in srgb,var(--red) 10%,transparent);border:1px solid color-mix(in srgb,var(--red) 40%,transparent);}
+    .fbhead{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:6px;}
+    .fb.good .fbhead{color:var(--green);}
+    .fb.bad .fbhead{color:var(--red);}
+    .fbtext{font-size:.93rem;margin-bottom:12px;}
+    .hintkey{font-size:.7rem;color:var(--base1);margin-left:10px;}
+    .bottomhint{display:block;margin-top:14px;text-align:center;}
+  </style>
+  <div class="wrap narrow ${tag.c}">
+    ${header(mod.lecture + (S.mode==='weak'?' · mistakes drill':'') + (S.reviewRound?' · review round':''))}
+    <div class="qmeta">
+      <span class="chip ${tag.c}">${tag.label}</span>
+      <span class="qcount mono">question ${S.i+1} of ${total} · score ${S.score}${seenBefore?` · seen before ${priorSeen}x, missed ${priorWrong}x`:''}</span>
+    </div>
+    <div class="bar"><div class="barfill" style="width:${pct}%"></div></div>
+    <div class="qcard">
+      <div class="qtext">${esc(q.q)}</div>
+      ${opts}
+      ${fb}
+    </div>
+    <div class="exitbar"><button class="linkbtn" data-act="home">exit to all lectures</button></div>
+  </div>`;
+}
+
+function viewRoundEnd(){
+  const mod = BANK[S.key];
+  const list = S.missed.map(id=>{
+    const q = mod.mcq.find(x=>x.id===id);
+    const tag = TAGS[q.tag] || {label:"Concept", c:"c-cyan"};
+    return `<li><span class="chip ${tag.c}">${tag.label}</span> ${esc(q.q)}</li>`;
+  }).join("");
+  return `
+  <style>
+    .panel{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--orange);
+      border-radius:14px;padding:24px;box-shadow:var(--shadow);}
+    .panel h2{font-size:1.25rem;margin-bottom:8px;}
+    .misslist{margin:14px 0 18px;}
+    .misslist li{font-size:.9rem;margin-bottom:9px;display:flex;gap:8px;align-items:flex-start;}
+  </style>
+  <div class="wrap narrow">
+    ${header(mod.lecture + " · first pass done")}
+    <div class="panel">
+      <h2>${S.score} of ${S.queue.length} on the first pass</h2>
+      <p>These ${S.missed.length} came back wrong. Run them once more now while they are fresh, that second pass is where the learning actually sticks.</p>
+      <ul class="misslist">${list}</ul>
+      <button class="btn warn" id="reviewBtn">Review these ${S.missed.length} now</button>
+    </div>
+    <div class="exitbar"><button class="linkbtn" data-act="home">exit to all lectures</button></div>
+  </div>`;
+}
+
+function viewEnd(){
+  const mod = BANK[S.key];
+  const m = modProg(S.key);
+  const total = mod.mcq.length;
+  const mast = masteredCount(S.key);
+  const weak = weakIds(S.key);
+
+  const byTag = {};
+  mod.mcq.forEach(q=>{
+    const s = m.q[q.id];
+    if(!s || !s.seen) return;
+    const t = q.tag;
+    byTag[t] = byTag[t] || {ok:0, n:0};
+    byTag[t].n++;
+    if(s.streak >= 1) byTag[t].ok++;
+  });
+  const tagRows = Object.keys(byTag).map(t=>{
+    const tag = TAGS[t] || {label:t, c:"c-cyan"};
+    const d = byTag[t];
+    const p = Math.round((d.ok/d.n)*100);
+    return `<div class="trow ${tag.c}">
+      <span class="chip ${tag.c}">${tag.label}</span>
+      <div class="tbar"><div class="tfill" style="width:${p}%"></div></div>
+      <span class="mono tiny">${d.ok}/${d.n}</span>
+    </div>`;
+  }).join("");
+
+  const weakList = weak.length ? `<div class="weakbox">
+      <div class="cotag mono">still shaky</div>
+      <ul>${weak.map(id=>{
+        const q = mod.mcq.find(x=>x.id===id);
+        const tag = TAGS[q.tag] || {label:"Concept", c:"c-cyan"};
+        return `<li><span class="chip ${tag.c}">${tag.label}</span> ${esc(q.q)}<br><span class="ans mono">answer, ${esc(q.options[q.correct])}</span></li>`;
+      }).join("")}</ul>
+    </div>` : `<p class="allclear">Nothing is flagged as shaky right now. A question clears only after you answer it correctly twice in a row.</p>`;
+
+  return `
+  <style>
+    .panel{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--green);
+      border-radius:14px;padding:26px;box-shadow:var(--shadow);text-align:center;}
+    .bignum{font-family:'JetBrains Mono',monospace;font-size:2.6rem;font-weight:700;color:var(--green);line-height:1.1;}
+    .subline{font-size:.86rem;color:var(--base1);margin-bottom:18px;}
+    .breakdown{text-align:left;margin:22px 0 10px;}
+    .breakdown h3{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--base1);margin-bottom:12px;}
+    .trow{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+    .tbar{flex:1;height:7px;background:var(--panel2);border-radius:4px;overflow:hidden;}
+    .tfill{height:100%;background:var(--c);}
+    .tiny{font-size:.72rem;color:var(--base1);}
+    .weakbox{text-align:left;background:color-mix(in srgb,var(--red) 8%,transparent);
+      border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:10px;padding:14px 16px;margin-top:16px;}
+    .weakbox .cotag{color:var(--red);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:10px;}
+    .weakbox li{font-size:.88rem;margin-bottom:12px;}
+    .ans{font-size:.76rem;color:var(--green);}
+    .allclear{font-size:.88rem;color:var(--base1);text-align:left;margin-top:16px;}
+    .endbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px;}
+  </style>
+  <div class="wrap narrow">
+    ${header(mod.lecture + " · round complete")}
+    <div class="panel">
+      <div class="bignum">${S.score} / ${S.queue.length}</div>
+      <p class="subline mono">best ${m.best}/${total} · mastery ${mast}/${total} · run ${m.attempts}</p>
+
+      <div class="breakdown">
+        <h3>By topic, latest result per question</h3>
+        ${tagRows || '<p class="tiny">No topic data yet.</p>'}
+        ${weakList}
+      </div>
+
+      <div class="endbtns">
+        ${weak.length?`<button class="btn warn" data-act="weak" data-key="${S.key}">Drill the ${weak.length} shaky one${weak.length===1?'':'s'}</button>`:''}
+        <button class="btn ghost" data-act="quiz" data-key="${S.key}">Retake full quiz</button>
+        <button class="btn ghost" data-act="recap" data-key="${S.key}">Back to recap sheet</button>
+        <button class="btn accent" data-act="recall" data-key="${S.key}">Open recall prompts</button>
+      </div>
+    </div>
+    <div class="exitbar"><button class="linkbtn" data-act="home">back to all lectures</button></div>
+  </div>`;
+}
+
+/* ------------------------------- recall --------------------------------- */
+function viewRecall(){
+  const mod = BANK[S.key];
+  const item = mod.recall[S.recallI];
+  const total = mod.recall.length;
+  return `
+  <style>
+    .rcard{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--violet);
+      border-radius:14px;padding:24px;box-shadow:var(--shadow);}
+    .rprompt{font-size:1.06rem;font-weight:600;color:var(--strong);line-height:1.45;margin-bottom:16px;}
+    .abox{background:color-mix(in srgb,var(--violet) 10%,transparent);
+      border:1px solid color-mix(in srgb,var(--violet) 35%,transparent);
+      border-radius:10px;padding:15px 16px;font-size:.93rem;line-height:1.5;margin-top:6px;}
+    .abox .cotag{display:block;color:var(--violet);font-size:.62rem;letter-spacing:.14em;
+      text-transform:uppercase;font-weight:700;margin-bottom:8px;}
+    .rbtns{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;}
+    .rcount{font-size:.78rem;color:var(--base1);margin-bottom:10px;}
+  </style>
+  <div class="wrap narrow">
+    ${header(mod.lecture + " · open recall")}
+    <p class="rcount mono">prompt ${S.recallI+1} of ${total} · answer out loud or on paper first, then reveal</p>
+    <div class="rcard">
+      <div class="rprompt">${fmt(item.prompt)}</div>
+      ${S.revealed ? `<div class="abox"><span class="cotag">model answer</span>${fmt(item.answer)}</div>` : ''}
+      <div class="rbtns">
+        ${S.revealed ? `<button class="btn primary" id="nextRecall">${S.recallI+1>=total?'Finish':'Next prompt'}</button>` : `<button class="btn accent" id="revealBtn">Reveal model answer</button>`}
+        ${S.recallI>0?`<button class="btn ghost" id="prevRecall">Previous</button>`:''}
+      </div>
+    </div>
+    <div class="exitbar"><button class="linkbtn" data-act="home">back to all lectures</button></div>
+  </div>`;
+}
+
+/* =============================== wiring ================================= */
+function wire(){
+  document.querySelectorAll("[data-act]").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const a = b.dataset.act, k = b.dataset.key;
+      if(a === "quiz") startQuiz(k, "full");
+      else if(a === "weak") startQuiz(k, "weak");
+      else if(a === "recap") openRecap(k);
+      else if(a === "recall") openRecall(k);
+      else if(a === "home"){ S.confirmReset = null; go("home"); }
+    });
+  });
+  document.querySelectorAll(".opt").forEach(b=>{
+    b.addEventListener("click", ()=>answer(parseInt(b.dataset.choice,10)));
+  });
+  document.querySelectorAll(".resetlink").forEach(b=>{
+    b.addEventListener("click", ()=>{ S.confirmReset = b.dataset.key; render(); });
+  });
+  const id = n => document.getElementById(n);
+  if(id("themeBtn")) id("themeBtn").addEventListener("click", toggleTheme);
+  if(id("resumeBtn")) id("resumeBtn").addEventListener("click", resumeRun);
+  if(id("dropRun")) id("dropRun").addEventListener("click", ()=>{ clearRun(); render(); });
+  if(id("nextBtn")) id("nextBtn").addEventListener("click", next);
+  if(id("reviewBtn")) id("reviewBtn").addEventListener("click", reviewMissed);
+  if(id("revealBtn")) id("revealBtn").addEventListener("click", ()=>{ S.revealed = true; render(); });
+  if(id("nextRecall")) id("nextRecall").addEventListener("click", ()=>{
+    S.recallI++; S.revealed = false;
+    if(S.recallI >= BANK[S.key].recall.length) go("home"); else render();
+  });
+  if(id("prevRecall")) id("prevRecall").addEventListener("click", ()=>{
+    S.recallI = Math.max(0, S.recallI-1); S.revealed = false; render();
+  });
+  if(id("confirmYes")) id("confirmYes").addEventListener("click", ()=>{
+    resetModule(S.confirmReset); S.confirmReset = null; render();
+  });
+  if(id("confirmNo")) id("confirmNo").addEventListener("click", ()=>{ S.confirmReset = null; render(); });
+}
+
+document.addEventListener("keydown", e=>{
+  if(S.view !== "quiz") return;
+  if(!S.answered){
+    const n = parseInt(e.key,10);
+    const q = currentQ();
+    if(n >= 1 && n <= q.options.length) answer(n-1);
+  } else if(e.key === "Enter"){
+    e.preventDefault();
+    next();
+  }
+});
+
+setTheme(getTheme());
+/* A round interrupted in the last ten minutes, by a reload or a new version
+   being published, reopens exactly where it was. Anything older waits on the
+   home screen as a resume card instead of jumping you somewhere unexpected. */
+const pending = loadRun();
+if(pending && (Date.now() - (pending.at || 0)) < 600000) resumeRun();
+else render();
+</script>
+</body>
+</html>
