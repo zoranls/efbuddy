@@ -977,6 +977,11 @@
         .button-group > .btn:nth-child(5) { animation-delay: calc(var(--o) + 0.94s); }
         .button-group > .btn:nth-child(6) { animation-delay: calc(var(--o) + 1.01s); }
         .button-group > .btn:nth-child(7) { animation-delay: calc(var(--o) + 1.08s); }
+
+        /* Heading subject swaps with a soft blur. */
+        .lead-sub { display: inline-block; transition: opacity .13s ease, filter .13s ease, transform .13s ease; }
+        .lead-sub.swap { opacity: 0; filter: blur(6px); transform: translateY(3px); }
+        @media (prefers-reduced-motion: reduce) { .lead-sub { transition: none; } }
     </style>
 </head>
 <body>
@@ -985,7 +990,7 @@
     <div class="splash" aria-hidden="true"><h1 class="splash-title">EF Buddy</h1></div>
 
     <div class="container">
-        <h2 class="lead">Please choose what you wanna learn &amp; practice:</h2>
+        <h2 class="lead" id="lead">Looking to learn &amp; practice some <span class="lead-sub" id="lead-sub"></span></h2>
         
         <div class="button-group">
             <a href="marketing-2.html" class="btn btn-law">Marketing II</a>
@@ -997,7 +1002,7 @@
             <a href="law.html" class="btn btn-law btn-done" title="Midterm done">Law I</a>
         </div>
 
-        <div class="status"><span class="status-clock" aria-hidden="true"></span>OM scheduled</div>
+        <div class="status"><span class="status-clock" aria-hidden="true"></span>Math scheduled</div>
 
         <section class="next" id="next-exam" aria-label="Next exam" hidden></section>
 
@@ -1006,7 +1011,7 @@
             <ul id="exam-list"></ul>
             <div class="past-divider" id="past-divider" hidden><span>Past</span></div>
             <ul id="past-list" class="past-list"></ul>
-            <p class="schedule-note">Math and Operations Management final exam dates are not published yet.</p>
+            <p class="schedule-note">Final exam times are not published yet. Register for every final on Student Net.</p>
         </section>
 
         <div class="footer">
@@ -1022,17 +1027,26 @@
     window.scrollTo(0, 0);
     window.addEventListener('pageshow', function () { window.scrollTo(0, 0); });
     (function () {
-        var C = { sa: '110, 231, 183', math: '147, 197, 253', om: '252, 211, 77', mkt: '196, 181, 253' };
+        var C = { sa: '110, 231, 183', math: '147, 197, 253', om: '252, 211, 77', mkt: '196, 181, 253', intro: '244, 143, 177', law: '251, 146, 60' };
         // Source: Canvas syllabi and course info (Ljubljana time, UTC+1 in winter).
         var EXAMS = [
+            { c: 'intro', n: 'Introduction to Business', t: 'Midterm 1', d: '2026-11-05T09:45:00+01:00', time: '09:45' },
+            { c: 'law',  n: 'Business Law',         t: 'Midterm',   d: '2026-11-06T09:00:00+01:00', time: '09:00' },
+            { c: 'mkt',  n: 'Marketing',            t: 'Midterm 1', d: '2026-11-09T17:00:00+01:00', time: '17:00' },
             { c: 'sa',   n: 'Statistical Analysis', t: 'Midterm 1', d: '2026-11-13T13:00:00+01:00', time: '13:00' },
             { c: 'math', n: 'Mathematics',          t: 'Midterm 1', d: '2026-11-18T17:00:00+01:00', time: '17:00' },
             { c: 'om',   n: 'Operations Management', t: 'Midterm', d: '2026-11-23T17:00:00+01:00', time: '17:00' },
             { c: 'mkt',  n: 'Marketing',            t: 'Midterm 2', d: '2026-12-07T17:00:00+01:00', time: '17:00' },
+            { c: 'intro', n: 'Introduction to Business', t: 'Midterm 2', d: '2026-12-10T09:00:00+01:00', time: 'in tutorial' },
             { c: 'math', n: 'Mathematics',          t: 'Midterm 2', d: '2026-12-15T18:00:00+01:00', time: '18:00' },
             { c: 'sa',   n: 'Statistical Analysis', t: 'Midterm 2', d: '2026-12-18T13:00:00+01:00', time: '13:00' },
             { c: 'mkt',  n: 'Marketing',            t: 'Midterm 3', d: '2027-01-15T13:00:00+01:00', time: '13:00' },
-            { c: 'sa',   n: 'Statistical Analysis', t: 'Final exam', d: '2027-01-22T09:00:00+01:00', time: 'or 5 Feb' }
+            { c: 'om',   n: 'Operations Management', t: 'Final exam', d: '2027-01-18T23:59:00+01:00', time: 'time TBA' },
+            { c: 'law',  n: 'Business Law',         t: 'Final exam', d: '2027-01-20T23:59:00+01:00', time: 'time TBA' },
+            { c: 'mkt',  n: 'Marketing',            t: 'Final, only if needed', d: '2027-01-20T23:59:00+01:00', time: 'time TBA' },
+            { c: 'intro', n: 'Introduction to Business', t: 'Final exam', d: '2027-01-22T23:59:00+01:00', time: 'time TBA' },
+            { c: 'sa',   n: 'Statistical Analysis', t: 'Final exam', d: '2027-01-22T23:59:00+01:00', time: 'or 5 Feb' },
+            { c: 'math', n: 'Mathematics',          t: 'Final exam', d: '2027-01-25T23:59:00+01:00', time: 'time TBA' }
         ];
         var MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
         var WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -1100,6 +1114,30 @@
                 pl.appendChild(li);
             });
         }
+
+        // Heading names the course under the pointer; default is the active (latest) course.
+        (function () {
+            var sub = document.getElementById('lead-sub');
+            var btns = [].slice.call(document.querySelectorAll('.button-group > a.btn'));
+            if (!sub || !btns.length) return;
+            var first = btns.filter(function (b) { return !b.classList.contains('btn-done'); })[0] || btns[0];
+            var def = first.textContent.trim(), cur = null, t = null;
+            function show(txt) {
+                if (txt === cur) return;
+                cur = txt;
+                clearTimeout(t);
+                sub.classList.add('swap');
+                t = setTimeout(function () { sub.textContent = txt; sub.classList.remove('swap'); }, cur === null ? 0 : 130);
+            }
+            sub.textContent = def; cur = def;
+            btns.forEach(function (b) {
+                var name = b.textContent.trim();
+                b.addEventListener('mouseenter', function () { show(name); });
+                b.addEventListener('focus', function () { show(name); });
+                b.addEventListener('mouseleave', function () { show(def); });
+                b.addEventListener('blur', function () { show(def); });
+            });
+        })();
 
         // Light follows the pointer across glass.
         document.addEventListener('pointermove', function (e) {
