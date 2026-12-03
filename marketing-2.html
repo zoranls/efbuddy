@@ -122,11 +122,25 @@ strong{color:var(--strong);font-weight:700;}
      {t:'matrix'}                             value proposition grid, L5 only
    ========================================================================= */
 
+/* Colour grammar, held constant across every lecture so the hue itself is a
+   retrieval cue:
+     blue    core concepts and definitions
+     cyan    a process or an ordered sequence
+     green   criteria, checklists and management rules
+     orange  stages and types
+     violet  strategy choices
+     magenta case application
+     red     exam traps                                                    */
 const TAGS = {
   segmentation:{label:"Segmentation", c:"c-blue"},
   targeting:   {label:"Targeting",    c:"c-orange"},
   positioning: {label:"Positioning",  c:"c-violet"},
   evaluation:  {label:"Criteria",     c:"c-green"},
+  npd:         {label:"New products", c:"c-blue"},
+  process:     {label:"NPD process",  c:"c-cyan"},
+  managing:    {label:"Managing NPD", c:"c-green"},
+  plc:         {label:"PLC stages",   c:"c-orange"},
+  plcstrat:    {label:"PLC strategy", c:"c-violet"},
   casework:    {label:"Case",         c:"c-magenta"}
 };
 
@@ -220,164 +234,324 @@ const BANK = {
 
     mcq:[
       {id:"L5q01", tag:"segmentation", q:"What does market segmentation mean?",
-       options:["Dividing a market into smaller segments with distinct needs, characteristics or behaviors","Choosing which single segment the company will serve","Designing a brand image in the mind of the customer","Offering one standard product to every customer"],
+       options:[
+         "Dividing the total market into smaller groups with distinct needs",
+         "Choosing which of those groups the company will actually serve",
+         "Building a distinctive image for the brand in the buyer's mind",
+         "Measuring how satisfied each group is once it has purchased",
+         "Designing a separate offer for every individual customer served"],
        correct:0,
-       explain:"Segmentation means *dividing* the total market into smaller segments with distinct needs, characteristics or behaviors that might require separate strategies or mixes. Choosing which one to serve is **targeting**, building the image is **positioning**."},
+       explain:"Segmentation *divides* the market into groups with distinct needs, characteristics or behaviors. Choosing which group to serve is **targeting**, and building the image is **positioning**. All three are different steps of the same strategy."},
 
-      {id:"L5q02", tag:"segmentation", q:"A company divides its market by region, climate and population density. Which segmentation base is this?",
-       options:["Demographic","Geographic","Psychographic","Behavioral"],
-       correct:1,
+      {id:"L5q02", tag:"segmentation", q:"A company divides its market by region, climate, season and population density. Which base is this?",
+       options:[
+         "Geographic, which splits buyers by where and in what conditions they live",
+         "Demographic, which splits buyers by age, income, occupation and generation",
+         "Psychographic, which splits buyers by social class, lifestyle and personality",
+         "Behavioral, which splits buyers by usage, occasions and benefits they seek",
+         "Intermarket, which groups similar buyers who live in different countries"],
+       correct:0,
        explain:"*Geographic* segmentation covers nations, regions, cities and neighborhoods, and also time zone, climate or season, and population density."},
 
       {id:"L5q03", tag:"segmentation", q:"Age, life cycle stage, income, occupation and generation belong to which base?",
-       options:["Geographic","Demographic","Behavioral","Psychographic"],
-       correct:1,
-       explain:"*Demographic* segmentation uses age, life cycle stage, gender, income, occupation, education, religion, ethnicity and generation. It is the most used base because these variables are the easiest to measure."},
+       options:[
+         "Demographic, which splits buyers by age, income, occupation and generation",
+         "Geographic, which splits buyers by where and in what conditions they live",
+         "Psychographic, which splits buyers by social class, lifestyle and personality",
+         "Behavioral, which splits buyers by usage, occasions and benefits they seek",
+         "Intermarket, which groups similar buyers who live in different countries"],
+       correct:0,
+       explain:"*Demographic* segmentation is the most used base because these variables are the easiest to measure. Note that **income and occupation** sit here, not in psychographic, which is about class, lifestyle and personality."},
 
-      {id:"L5q04", tag:"segmentation", q:"Splitting a market by social class, lifestyle and personality characteristics is which base?",
-       options:["Behavioral","Psychographic","Geographic","Demographic"],
-       correct:1,
-       explain:"*Psychographic* segmentation uses social class, lifestyle and personality. The healthy lifestyle split into Casual Dieter, Fitness Fanatic, Wellness Guru and Organic Consumer is the slide example."},
+      {id:"L5q04", tag:"segmentation", q:"Splitting a market into Casual Dieters, Fitness Fanatics and Wellness Gurus uses which base?",
+       options:[
+         "Psychographic, which splits buyers by social class, lifestyle and personality",
+         "Demographic, which splits buyers by age, income, occupation and generation",
+         "Geographic, which splits buyers by where and in what conditions they live",
+         "Behavioral, which splits buyers by usage, occasions and benefits they seek",
+         "Intermarket, which groups similar buyers who live in different countries"],
+       correct:0,
+       explain:"Lifestyle groupings are *psychographic*. The trap is that such groups often correlate with age or income, but the variable doing the dividing here is **lifestyle**, not demographics."},
 
       {id:"L5q05", tag:"segmentation", q:"Which of these is a behavioral segmentation variable?",
-       options:["Climate","Social class","Usage rate","Nation"],
-       correct:2,
-       explain:"Behavioral variables are *occasions, benefits sought, user status, usage rate and loyalty status*. Climate and nation are geographic, social class is psychographic."},
+       options:[
+         "Usage rate, how heavily a person uses the product",
+         "Population density, how crowded the area they live in is",
+         "Social class, the economic standing of the household",
+         "Life cycle stage, the point the household has reached",
+         "National origin, the country the consumer comes from"],
+       correct:0,
+       explain:"Behavioral variables are *occasions, benefits sought, user status, usage rate and loyalty status*. The others are geographic, psychographic and demographic in turn."},
 
-      {id:"L5q06", tag:"segmentation", q:"A brand combines income, age, housing and lifestyle into clusters such as City Startups and Kid Country USA to find sharper target groups. This is",
-       options:["Intermarket segmentation","Multiple segmentation","Undifferentiated marketing","Micromarketing"],
-       correct:1,
-       explain:"*Multiple segmentation* combines several bases to identify smaller, better defined target groups. PRIZM clusters used by Walmart are the slide example."},
+      {id:"L5q06", tag:"segmentation", q:"A retailer combines income, age, housing and lifestyle into clusters such as City Startups. This is",
+       options:[
+         "Multiple segmentation, combining bases to find sharper groups",
+         "Intermarket segmentation, grouping similar buyers across countries",
+         "Micromarketing, tailoring the offer to one place or one person",
+         "Concentrated marketing, serving one niche with a single offer",
+         "Differentiated marketing, serving several segments separately"],
+       correct:0,
+       explain:"*Multiple segmentation* uses several bases together to identify smaller, better defined target groups. PRIZM clusters used by Walmart are the slide example."},
 
-      {id:"L5q07", tag:"segmentation", q:"A brand serves upper middle class urban professionals the same way in Paris, Tokyo and New York because their needs match. This is",
-       options:["Geographic segmentation","Intermarket segmentation","Concentrated marketing","Local marketing"],
-       correct:1,
-       explain:"*Intermarket segmentation* forms segments of consumers with similar needs and buying behaviors even though they sit in different countries."},
+      {id:"L5q07", tag:"segmentation", q:"A brand serves upper middle class professionals the same way in Paris, Tokyo and New York. This is",
+       options:[
+         "Intermarket segmentation, grouping similar buyers across countries",
+         "Multiple segmentation, combining bases to find sharper groups",
+         "Geographic segmentation, dividing buyers by the places they live",
+         "Concentrated marketing, serving one niche with a single offer",
+         "Local marketing, tailoring the offer to each city it operates in"],
+       correct:0,
+       explain:"*Intermarket segmentation* forms segments of consumers with similar needs and buying behaviors even though they are located in different countries. Geographic would do the opposite, divide them **by** country."},
 
       {id:"L5q08", tag:"evaluation", q:"Which of these is NOT one of the five requirements for effective segmentation?",
-       options:["Measurable","Accessible","Profitable","Differentiable"],
-       correct:2,
+       options:[
+         "Profitable, the segment must generate an acceptable return",
+         "Measurable, its size and purchasing power can be measured",
+         "Accessible, the segment can be effectively reached and served",
+         "Substantial, the segment is large enough to be worth serving",
+         "Actionable, effective programmes can be designed to serve it"],
+       correct:0,
        explain:"The five are *Measurable, Accessible, Substantial, Differentiable, Actionable*, the **MASDA** hook. **Profitable** belongs to the seven criteria for choosing a competitive advantage in positioning. This swap is the classic exam trap."},
 
       {id:"L5q09", tag:"evaluation", q:"A segment is large or profitable enough to be worth serving. Which requirement is this?",
-       options:["Substantial","Accessible","Actionable","Measurable"],
+       options:[
+         "Substantial, it is large or profitable enough to serve",
+         "Accessible, it can be effectively reached and served",
+         "Actionable, effective programmes can be designed for it",
+         "Measurable, its size and purchasing power can be measured",
+         "Differentiable, it responds differently from other segments"],
        correct:0,
-       explain:"*Substantial* means the segment is large or profitable enough to serve. *Accessible* is about being able to reach it, *Actionable* is about being able to design programs for it."},
+       explain:"*Substantial* is about size and profit potential. *Accessible* is about being able to reach it, *Actionable* about being able to design programmes for it, and *Differentiable* about segments responding differently."},
 
-      {id:"L5q10", tag:"evaluation", q:"When evaluating market segments, a company looks at segment size and growth, segment structural attractiveness, and",
-       options:["Company objectives and resources","The number of competitors advertisements","The size of the sales force","The cost of raw materials"],
+      {id:"L5q10", tag:"evaluation", q:"Evaluating segments means looking at size and growth, structural attractiveness, and one more thing. Which?",
+       options:[
+         "Company objectives and resources, whether the segment fits the firm",
+         "Advertising budget available, the money left over to promote it",
+         "Distribution coverage achieved, the share of outlets already won",
+         "Brand awareness measured, how many buyers recognise the name",
+         "Production capacity installed, the volume the plants can supply"],
        correct:0,
-       explain:"The three checks are *segment size and growth*, *segment structural attractiveness* and *company objectives and resources*. An attractive segment is still wrong if it does not fit the company."},
+       explain:"The three checks are *segment size and growth*, *segment structural attractiveness*, and *company objectives and resources*. An attractive segment is still the wrong choice if it does not fit what the firm is trying to be."},
 
       {id:"L5q11", tag:"targeting", q:"What is a target market?",
-       options:["A set of buyers who share common needs or characteristics that the company decides to serve","Every buyer in the industry","The image a brand holds in consumers minds","The group of competitors a company tracks"],
+       options:[
+         "A set of buyers sharing needs that the firm decides to serve",
+         "The full set of buyers in the industry, whether served or not",
+         "The place the brand occupies in the minds of its own buyers",
+         "The group of rival firms the company watches most closely",
+         "The segment that generates the highest margin for the firm"],
        correct:0,
-       explain:"A *target market* is a set of buyers who share common needs or characteristics that the company decides to serve."},
+       explain:"A *target market* is a set of buyers who share common needs or characteristics **that the company decides to serve**. The decision is the key part, a segment only becomes a target once it is chosen."},
 
-      {id:"L5q12", tag:"targeting", q:"Put the four targeting strategies in order from the broadest to the narrowest.",
-       options:["Undifferentiated, differentiated, concentrated, micromarketing","Concentrated, differentiated, undifferentiated, micromarketing","Micromarketing, concentrated, differentiated, undifferentiated","Differentiated, undifferentiated, micromarketing, concentrated"],
+      {id:"L5q12", tag:"targeting", q:"Which list puts the four targeting strategies in order from broadest to narrowest?",
+       options:[
+         "Undifferentiated, differentiated, concentrated, micromarketing",
+         "Concentrated, differentiated, undifferentiated, micromarketing",
+         "Micromarketing, concentrated, differentiated, undifferentiated",
+         "Differentiated, undifferentiated, micromarketing, concentrated",
+         "Undifferentiated, concentrated, micromarketing, differentiated"],
        correct:0,
        explain:"Broad to narrow, *undifferentiated* or mass, then *differentiated* or segmented, then *concentrated* or niche, then *micromarketing* at local or individual level. Hook, **one offer, some offers, one niche, one person**."},
 
-      {id:"L5q13", tag:"targeting", q:"A company sells one standard offer to the whole market, focusing on what buyers have in common. This is",
-       options:["Concentrated marketing","Undifferentiated marketing","Differentiated marketing","Local marketing"],
-       correct:1,
-       explain:"*Undifferentiated*, or mass, marketing targets the whole market with one offer and focuses on common needs rather than differences."},
-
-      {id:"L5q14", tag:"targeting", q:"A carmaker designs a separate model and campaign for several different segments at once, accepting higher costs for higher total sales. This is",
-       options:["Differentiated marketing","Undifferentiated marketing","Micromarketing","Concentrated marketing"],
+      {id:"L5q13", tag:"targeting", q:"A firm sells one standard offer to the whole market, built on what buyers have in common. This is",
+       options:[
+         "Undifferentiated marketing, one offer aimed at the entire market",
+         "Differentiated marketing, separate offers for several segments",
+         "Concentrated marketing, a large share of one small segment",
+         "Local marketing, offers tailored to cities or neighbourhoods",
+         "Individual marketing, offers tailored to the single customer"],
        correct:0,
-       explain:"*Differentiated* marketing targets several segments with separate offers, aiming at higher sales and a stronger position in each, and it costs *more* than undifferentiated marketing."},
+       explain:"*Undifferentiated*, or mass, marketing targets the whole market with one offer and focuses on common needs rather than differences. Salt and other commodities are the usual example."},
 
-      {id:"L5q15", tag:"targeting", q:"A small firm with limited resources takes a large share of one or two small niches instead of a small share of a big market. This is",
-       options:["Concentrated marketing","Undifferentiated marketing","Micromarketing","Differentiated marketing"],
+      {id:"L5q14", tag:"targeting", q:"A carmaker builds a different model and campaign for several segments, accepting higher costs. This is",
+       options:[
+         "Differentiated marketing, separate offers for several segments",
+         "Undifferentiated marketing, one offer aimed at the entire market",
+         "Concentrated marketing, a large share of one small segment",
+         "Local marketing, offers tailored to cities or neighbourhoods",
+         "Individual marketing, offers tailored to the single customer"],
        correct:0,
-       explain:"*Concentrated*, or niche, marketing. It suits *limited company resources*, deep knowledge of the market, and is more effective and efficient for a small player."},
+       explain:"*Differentiated* marketing aims at higher total sales and a stronger position inside each segment, and the slides state plainly that it **costs more** than undifferentiated marketing."},
 
-      {id:"L5q16", tag:"targeting", q:"Tailoring brands and promotions to particular cities, neighborhoods or single stores is",
-       options:["Local marketing","Individual marketing","Intermarket segmentation","Differentiated marketing"],
+      {id:"L5q15", tag:"targeting", q:"A small firm takes a large share of one or two niches rather than a small share of a big market. This is",
+       options:[
+         "Concentrated marketing, a large share of one small segment",
+         "Differentiated marketing, separate offers for several segments",
+         "Undifferentiated marketing, one offer aimed at the entire market",
+         "Local marketing, offers tailored to cities or neighbourhoods",
+         "Individual marketing, offers tailored to the single customer"],
        correct:0,
-       explain:"*Local marketing* is the form of micromarketing aimed at cities, neighborhoods and stores. *Individual marketing* goes one step further, down to the single customer."},
+       explain:"*Concentrated*, or niche, marketing fits *limited company resources* and deep knowledge of the market, which makes a small player more effective and more efficient than it could be in the mass market."},
 
-      {id:"L5q17", tag:"targeting", q:"Personalising an M and M bag with a customer's own message and colours is an example of",
-       options:["Local marketing","Concentrated marketing","Individual marketing","Undifferentiated marketing"],
-       correct:2,
-       explain:"*Individual marketing*, also called *one to one marketing* or *mass customization*, tailors products and programs to individual customers."},
+      {id:"L5q16", tag:"targeting", q:"A brand runs different promotions for particular cities, neighbourhoods and individual stores. This is",
+       options:[
+         "Local marketing, offers tailored to cities or neighbourhoods",
+         "Individual marketing, offers tailored to the single customer",
+         "Concentrated marketing, a large share of one small segment",
+         "Differentiated marketing, separate offers for several segments",
+         "Undifferentiated marketing, one offer aimed at the entire market"],
+       correct:0,
+       explain:"*Local marketing* is the form of micromarketing aimed at cities, neighborhoods and stores. *Individual marketing* goes one level further down, to the single buyer."},
+
+      {id:"L5q17", tag:"targeting", q:"A customer personalises an M and M bag with their own message and colours. This is",
+       options:[
+         "Individual marketing, offers tailored to the single customer",
+         "Local marketing, offers tailored to cities or neighbourhoods",
+         "Concentrated marketing, a large share of one small segment",
+         "Differentiated marketing, separate offers for several segments",
+         "Undifferentiated marketing, one offer aimed at the entire market"],
+       correct:0,
+       explain:"*Individual marketing*, also called **one to one marketing** or **mass customization**, tailors products and programmes to individual customers."},
 
       {id:"L5q18", tag:"targeting", q:"Which of these is NOT a factor in choosing a targeting strategy?",
-       options:["Product life cycle stage","Company resources","Competitors marketing strategies","Number of retail employees"],
-       correct:3,
-       explain:"The factors are *company resources, product variability, product life cycle stage, market variability and competitors marketing strategies*."},
-
-      {id:"L5q19", tag:"targeting", q:"Socially responsible market targeting is mainly concerned with",
-       options:["Vulnerable or disadvantaged consumers and controversial or potentially harmful products","Reducing the advertising budget","Avoiding international markets","Setting the lowest possible price"],
+       options:[
+         "The size of the firm's own retail workforce",
+         "The resources available to the company itself",
+         "The variability found across the whole market",
+         "The stage reached in the product life cycle",
+         "The targeting strategies used by competitors"],
        correct:0,
-       explain:"The two issues raised in the lecture are targeting *vulnerable or disadvantaged consumers* and marketing *controversial or potentially harmful products*."},
+       explain:"The factors are *company resources, product variability, product life cycle stage, market variability and competitors marketing strategies*. Workforce size is not among them."},
 
-      {id:"L5q20", tag:"positioning", q:"What is product position?",
-       options:["The way the product is defined by consumers on important attributes","The shelf location of the product in a store","The price tier the product sits in","The legal classification of the product"],
+      {id:"L5q19", tag:"targeting", q:"What are the two issues raised under socially responsible market targeting?",
+       options:[
+         "Vulnerable buyers, and controversial or potentially harmful products",
+         "Advertising budgets, and the price levels charged to poorer buyers",
+         "Foreign regulations, and the customs of unfamiliar export markets",
+         "Data protection rules, and the way customer records are stored",
+         "Employment practices, and the working conditions of suppliers"],
        correct:0,
-       explain:"*Product position* is how the product is defined **by consumers** on important attributes, relative to competing products. It lives in the customer's head, not in the company's plan."},
+       explain:"The two issues are targeting *vulnerable or disadvantaged consumers* and marketing *controversial or potentially harmful products*."},
+
+      {id:"L5q20", tag:"positioning", q:"What is a product position?",
+       options:[
+         "How consumers define the product on its important attributes",
+         "Where the product physically sits on the retailer's own shelf",
+         "The price bracket within which the product competes directly",
+         "The rank the product holds measured in market share terms",
+         "The legal category under which the product is registered"],
+       correct:0,
+       explain:"*Product position* is how the product is defined **by consumers** on important attributes, relative to competing products. It sits in the buyer's head, not in the company's plan."},
 
       {id:"L5q21", tag:"positioning", q:"What is positioning?",
-       options:["Dividing the total market into smaller groups","Designing the company's offering and image to occupy a distinctive place in the mind of the target market","Picking the most profitable segment","Measuring satisfaction after purchase"],
-       correct:1,
-       explain:"*Positioning* is the act of designing the offering and image so it occupies a *distinctive place in the mind* of the target market."},
+       options:[
+         "Designing the offer and image to hold a distinctive place",
+         "Dividing the market into groups with different needs",
+         "Selecting which of those groups the firm will serve",
+         "Measuring how buyers feel after they have purchased",
+         "Setting a price that reflects the benefits delivered"],
+       correct:0,
+       explain:"*Positioning* is the act of designing the company's offering and image so it occupies a **distinctive place in the mind** of the target market."},
 
-      {id:"L5q22", tag:"positioning", q:"A chart plotting BMW, Toyota and Dacia against price and quality is called a",
-       options:["Value proposition grid","Positioning map","Segmentation matrix","Perceptual funnel"],
-       correct:1,
-       explain:"A *positioning map* shows consumer perceptions of brands versus competitors on important buying dimensions. The *value proposition grid* is the separate benefits against price table."},
+      {id:"L5q22", tag:"positioning", q:"A chart plots BMW, Toyota and Dacia against price and quality. What is it?",
+       options:[
+         "A positioning map, showing perceptions on key buying dimensions",
+         "A value proposition grid, pairing benefit levels against prices",
+         "A segmentation matrix, crossing two bases to form the segments",
+         "A life cycle curve, tracking sales and profits across the stages",
+         "A perceptual funnel, tracking awareness through to purchase"],
+       correct:0,
+       explain:"A *positioning map* shows consumer perceptions of brands against competitors on important buying dimensions. The *value proposition grid* is the separate benefits against price table used at step three."},
 
-      {id:"L5q23", tag:"positioning", q:"Put the four steps of choosing a differentiation and positioning strategy in order.",
-       options:["Identify possible competitive advantages, choose the right ones, select an overall positioning strategy, communicate and deliver the position","Select a positioning strategy, identify advantages, communicate the position, choose the right advantages","Choose the right advantages, communicate the position, identify advantages, select a strategy","Communicate the position, select a strategy, identify advantages, choose the right advantages"],
+      {id:"L5q23", tag:"positioning", q:"Which sequence gives the four steps of choosing a differentiation and positioning strategy?",
+       options:[
+         "Identify advantages, choose the right ones, select a strategy, communicate it",
+         "Select a strategy, identify advantages, communicate it, choose the right ones",
+         "Choose the right advantages, communicate it, identify advantages, select a strategy",
+         "Communicate the position, select a strategy, identify advantages, choose ones",
+         "Identify advantages, select a strategy, communicate it, choose the right ones"],
        correct:0,
        explain:"Order, *identify* possible competitive advantages, *choose* the right ones, *select* an overall positioning strategy, then *communicate and deliver* the chosen position."},
 
-      {id:"L5q24", tag:"positioning", q:"Competitive advantages can be built along which lines?",
-       options:["Product, services, channels, people, image","Price only","Product features only","Advertising spend only"],
+      {id:"L5q24", tag:"positioning", q:"Along which lines can a competitive advantage be built?",
+       options:[
+         "Product, services, channels, people and image",
+         "Price, promotion, place and physical evidence",
+         "Quality, features, style and packaging choices",
+         "Awareness, interest, desire and the final action",
+         "Segments, targets, positions and value offers"],
        correct:0,
        explain:"The five differentiation lines are *product, services, channels, people and image*. Miele differentiating on product durability is the slide example."},
 
       {id:"L5q25", tag:"positioning", q:"Which of these is NOT one of the criteria for choosing the right competitive advantage?",
-       options:["Distinctive","Preemptive","Profitable","Measurable"],
-       correct:3,
+       options:[
+         "Measurable, the advantage can be expressed in numbers",
+         "Preemptive, competitors cannot easily copy the advantage",
+         "Communicable, buyers can see and understand the advantage",
+         "Affordable, buyers are able to pay for the advantage offered",
+         "Profitable, the firm can introduce the advantage profitably"],
+       correct:0,
        explain:"The seven are *important, distinctive, superior, communicable, preemptive, affordable, profitable*. **Measurable** belongs to the segmentation requirements, the MASDA list. This is the mirror image of the earlier trap."},
 
-      {id:"L5q26", tag:"positioning", q:"A competitive advantage that competitors cannot easily copy is described as",
-       options:["Preemptive","Communicable","Affordable","Important"],
+      {id:"L5q26", tag:"positioning", q:"A competitive advantage that rivals cannot easily copy is described as",
+       options:[
+         "Preemptive, rivals cannot easily copy the advantage",
+         "Communicable, buyers can see and grasp the advantage",
+         "Distinctive, rivals do not offer it in the same way",
+         "Superior, it beats other ways of getting the benefit",
+         "Important, it delivers a highly valued customer benefit"],
        correct:0,
-       explain:"*Preemptive* means competitors cannot easily copy the advantage. *Communicable* means buyers can see and understand it, *Important* means it delivers a highly valued benefit."},
+       explain:"*Preemptive* is specifically about being hard to copy. *Distinctive* is close but different, it means rivals do not currently offer it, while preemptive means they **cannot easily follow** even if they try."},
 
-      {id:"L5q27", tag:"positioning", q:"A premium brand offers clearly better benefits at a higher price. On the value proposition grid this is",
-       options:["The same for less","More for more","Less for much less","More for the same"],
-       correct:1,
-       explain:"*More for more* is the premium position, more benefits at a higher price. It is a winning cell, along with more for the same, more for less, the same for less, and less for much less."},
+      {id:"L5q27", tag:"positioning", q:"A brand offers clearly better benefits at a higher price. On the value proposition grid this is",
+       options:[
+         "More for more, the premium position on the grid",
+         "More for the same, a value attack on premium rivals",
+         "The same for less, a straight price advantage",
+         "Less for much less, a stripped back budget offer",
+         "More for less, the strongest position of them all"],
+       correct:0,
+       explain:"*More for more* is the premium cell. It is one of five winning combinations, together with more for the same, more for less, the same for less, and less for much less."},
 
       {id:"L5q28", tag:"positioning", q:"Why is 'the same for more' a losing value proposition?",
-       options:["Customers pay a higher price for no extra benefit over competitors","It always wins the largest market share","It is identical to more for more","It only applies to luxury brands"],
+       options:[
+         "Buyers pay a higher price for no extra benefit at all",
+         "Buyers get more benefits than the price would suggest",
+         "It wins share quickly but destroys the profit margin",
+         "It only works for brands already seen as premium ones",
+         "It is identical in practice to a more for more position"],
        correct:0,
-       explain:"Same benefits at a higher price gives the buyer *no reason to pay the difference*, so it sits in the losing red zone of the grid. Only *less for much less* survives with fewer benefits, because the price drop is large enough to justify it."},
+       explain:"Same benefits at a higher price gives the buyer *no reason to pay the difference*, so it falls in the losing zone. Only *less for much less* survives with fewer benefits, because the price cut is large enough to compensate."},
 
       {id:"L5q29", tag:"positioning", q:"Which form does a positioning statement follow?",
-       options:["To (target segment and need) our (brand) is (concept) that (point of difference)","Our (brand) beats (competitor) on (price)","Because (feature) therefore (benefit) for (anyone)","We (mission) so that (profit) by (date)"],
+       options:[
+         "To (segment and need) our (brand) is (concept) that (difference)",
+         "Our (brand) beats (rival) on (attribute) for (price) by (date)",
+         "Because (feature) therefore (benefit) for (any buyer) at (price)",
+         "We (mission) so that (result) by (method) within (timeframe)",
+         "For (price) you receive (benefit) unlike (rival) who offer (less)"],
        correct:0,
        explain:"The form is **To** target segment and need, our **brand** **is** concept **that** point of difference. The Evernote statement on the slides follows it exactly."},
 
       {id:"L5q30", tag:"positioning", q:"According to the lecture, implementing a chosen position is",
-       options:["Usually harder and slower than choosing it, and it needs consistent performance and communication","Instant once the advertising runs","Easier than choosing the position","Only a pricing decision"],
+       options:[
+         "Harder than choosing it, and needs consistent performance",
+         "Instant once the supporting advertising campaign begins",
+         "Easier than choosing it, since the decision is already made",
+         "Mainly a pricing decision taken by the finance department",
+         "Complete as soon as the brand's slogan has been changed"],
        correct:0,
-       explain:"Choosing a position is *easier than implementing* it. Establishing or changing a position takes a *long time*, and holding it requires *consistent performance and communication*."},
+       explain:"Choosing a position is *easier than implementing* it. Establishing or changing a position takes a **long time**, and holding it requires consistent performance and communication, not just advertising."},
 
-      {id:"L5q31", tag:"casework", q:"Virgin America aimed at young, tech savvy, influential fliers willing to pay slightly more, rather than the whole flying public. Which targeting strategy is that?",
-       options:["Undifferentiated marketing","Differentiated marketing","Concentrated marketing","Local marketing"],
-       correct:2,
-       explain:"*Concentrated*, niche marketing. The test is **how many segments get their own separate offer**, not how large or profitable the company is. *Differentiated* marketing would mean several segments each receiving a different product and programme. Virgin America built **one** offer around **one** segment, so it is concentrated. The profit comes from the niche rather than despite it, a slightly higher fare that this segment will pay, fierce loyalty, and no budget wasted on segments it never tried to win. The case notes it reached profitability faster than any airline before it."},
+      {id:"L5q31", tag:"casework", q:"Virgin America aimed at young, tech savvy, influential fliers willing to pay slightly more. Which strategy is that?",
+       options:[
+         "Concentrated marketing, a large share of one chosen segment",
+         "Differentiated marketing, separate offers for several segments",
+         "Undifferentiated marketing, one offer for the whole market",
+         "Local marketing, offers tailored to each city that it serves",
+         "Individual marketing, offers tailored to the single traveller"],
+       correct:0,
+       explain:"*Concentrated*, niche marketing. The test is **how many segments get their own offer**, and Virgin built one offer around one segment, the Silicon Valley faction. Profit came from the niche, a slightly higher fare that this segment would pay, fierce loyalty and no budget wasted elsewhere."},
 
       {id:"L5q32", tag:"casework", q:"Why did Virgin America avoid competing on low price?",
-       options:["Southwest already owned the low price position and most rivals were fighting there, so the position was neither distinctive nor preemptive","Low prices are illegal in the airline industry","It had no interest in profit","Its costs were the lowest in the industry"],
+       options:[
+         "Southwest already owned that position and rivals crowded it",
+         "Low fares are restricted by regulators in the airline industry",
+         "Its own operating costs were the lowest in the whole industry",
+         "Its target segment refused to fly with any low fare carrier",
+         "Fuel prices made any discount strategy impossible to sustain"],
        correct:0,
-       explain:"Southwest was the reigning champion on value and the rest of the field was already beating each other up over price. A *distinctive* and *preemptive* advantage had to come from somewhere else, so Virgin differentiated on service, technology and image."}
+       explain:"Southwest was the reigning champion on value and the rest of the field was already fighting over price. A *distinctive* and *preemptive* advantage had to come from somewhere else, so Virgin differentiated on service, technology and image."}
     ],
 
     recall:[
@@ -394,17 +568,476 @@ const BANK = {
       {prompt:"Reconstruct the value proposition grid from memory. Which five cells are winning propositions, which one is the neutral middle, and which three lose?",
        answer:"Winning, more for more, more for the same, more for less, the same for less, less for much less. Neutral middle, the same for the same, no advantage either way. Losing, the same for more, less for more, less for the same, because the buyer pays as much or more for fewer benefits."}
     ]
+  },
+
+  L6: {
+    title:"Developing New Products and Managing the Product Life Cycle",
+    lecture:"Lecture 6",
+    chapter:"Chapter 9, New Product Development and Product Life Cycle Strategies",
+    caseName:"Bose",
+    unlocked:true,
+
+    recap:[
+      {
+        heading:"Two ways to obtain new products",
+        c:"c-blue",
+        items:[
+          {t:'def', term:'Acquisition', text:'Buying *a whole company, a patent, or a licence* to produce someone else\'s product. The product already exists, the firm simply buys the right to it.'},
+          {t:'def', term:'New product development', text:'*Original products, product improvements, product modifications and new brands* developed from the firm\'s **own research and development**.'},
+          {t:'key', text:'Memory hook. **Buy it or build it**. Everything in this lecture after this slide is about building it.'},
+          {t:'list', label:'Why new products fail', points:['Market size was *overestimated*','The product was *poorly designed*','It was *incorrectly positioned* or priced too high','Development costs ran *higher than expected*','Advertising was ineffective, or management pushed the idea despite poor research','Slide examples, fat free Pringles, Pepsi Diet Skinny Can, Heinz EZ Squirt, boo.com, Apple Pippin']},
+          {t:'trap', text:'Creating a successful new product depends on understanding *customers, competitors and markets*, and on delivering **superior value**. Watch for options that swap in distributors, employees or product features instead.'}
+        ]
+      },
+      {
+        heading:"The eight stage new product development process",
+        c:"c-cyan",
+        items:[
+          {t:'flow', steps:["Idea generation","Idea screening","Concept development and testing","Marketing strategy development"], note:'Stages one to four. The first creates ideas, the rest begin cutting them down.'},
+          {t:'flow', steps:["Business analysis","Product development","Test marketing","Commercialization"], note:'Stages five to eight. The money committed rises steeply from business analysis onward.'},
+          {t:'def', term:'Idea generation', text:'The *systematic* search for new product ideas. The purpose is a **large** number of ideas, every later stage exists to **reduce** that number.'},
+          {t:'def', term:'Idea screening', text:'Spotting good ideas and dropping poor ones, using the *R W W* framework, **is it real, can we win, is it worth doing**.'},
+          {t:'def', term:'Concept development and testing', text:'Turning an attractive idea into a *product concept*, then testing that concept with **groups of target consumers**, in symbolic or physical form.'},
+          {t:'def', term:'Marketing strategy development', text:'Designing the first marketing strategy for the product. The statement covers the *target market*, the *planned value proposition*, and *sales, market share and the marketing mix*.'},
+          {t:'def', term:'Business analysis', text:'A review of the *sales, costs and profit projections* to see whether they satisfy the **company\'s objectives**.'},
+          {t:'def', term:'Product development', text:'Turning the concept into a *physical product*, to prove the idea can become a workable market offering. This is where the prototype is built and tested.'},
+          {t:'def', term:'Test marketing', text:'The product and its whole marketing programme are tried in *realistic market settings*. Alternatives are *controlled* and *simulated* test markets.'},
+          {t:'def', term:'Commercialization', text:'Introducing the new product into the market. Decide *when to launch* first, then *where to launch*, then the planned market rollout.'},
+          {t:'key', text:'Memory hook for the order, **Generate, Screen, Concept, Strategy, Business, Build, Test, Launch**.'},
+          {t:'trap', text:'*Concept testing* tests an idea described in words or pictures, before anything is built. *Test marketing* tests a finished product and its full marketing programme in a real market. Exam questions put these two next to each other on purpose.'}
+        ]
+      },
+      {
+        heading:"Where ideas come from, and the three concepts",
+        c:"c-blue",
+        items:[
+          {t:'list', label:'Internal sources', points:['The firm\'s own *formal research and development*','*Management and staff*, including executives and salespeople','*Intrapreneurial programmes* inside the company']},
+          {t:'list', label:'External sources', points:['*Customers*, the single most important external source','*Competitors*, *distributors* and *suppliers*','*Outside design firms*, trade shows, magazines and seminars']},
+          {t:'def', term:'Crowdsourcing', text:'Inviting *broad communities of people*, customers, employees, independent researchers and the public at large, into the innovation process. Slide examples, LEGO Ideas and InnoCentive.'},
+          {t:'list', label:'Three terms people mix up', points:['*Product idea*, an idea for a possible product the company could offer the market','*Product concept*, a **detailed version** of that idea stated in meaningful **consumer terms**','*Product image*, the way **consumers actually perceive** an actual or potential product']},
+          {t:'key', text:'Memory hook. The *idea* is what the firm could make. The *concept* is how it is described to the buyer. The *image* is what the buyer ends up thinking.'}
+        ]
+      },
+      {
+        heading:"Managing new product development",
+        c:"c-green",
+        items:[
+          {t:'list', label:'Successful development is', points:['*Customer centered*, focused on solving customer problems and creating satisfying experiences','*Team based*, with cross functional teams working across overlapping stages','*Systematic*, with an innovation management system rather than a haphazard search']},
+          {t:'def', term:'Sequential development', text:'One department finishes its stage and *passes the product on* to the next. Safer to control, but **slow**.'},
+          {t:'def', term:'Team based development', text:'Cross functional teams *overlap the stages* to save time and raise effectiveness. Faster, but it can bring **organisational confusion and tension**.'},
+          {t:'def', term:'Innovation management system', text:'Collects, reviews and manages new product ideas. It yields a *larger number of ideas* and builds an **innovation oriented company culture**.'}
+        ]
+      },
+      {
+        heading:"The product life cycle",
+        c:"c-orange",
+        items:[
+          {t:'list', label:'The five stages, sales and profits', points:['*Product development*, zero sales and rising investment costs','*Introduction*, slow sales and no profit','*Growth*, rapid market acceptance and rising profits','*Maturity*, sales growth slows, profits level off or fall','*Decline*, sales fall off and profits drop']},
+          {t:'table',
+           head:['Stage','Sales','Profits','Customers','Competitors','Objective'],
+           rows:[
+             ['Introduction','Low, slow','None or tiny','Innovators','Few','Create awareness and trial'],
+             ['Growth','Rising fast','Rising','Early adopters','Growing','Maximise market share'],
+             ['Maturity','Peak, slowing','High, levelling','Middle majority','Stable, then falling','Maximise profit, defend share'],
+             ['Decline','Falling','Falling','Laggards','Declining','Cut spending, milk the brand']
+           ]},
+          {t:'key', text:'Memory hook for who buys in each stage, **Innovators, Early adopters, Middle majority, Laggards**. The adoption curve and the life cycle run in step.'},
+          {t:'list', label:'Three special shapes', points:['*Style*, a basic and distinctive mode of expression, can return in **waves of renewed interest** for generations','*Fashion*, a currently accepted or popular style, grows slowly, stays a while, declines slowly','*Fad*, unusually high sales driven by enthusiasm, **arrives and disappears quickly**']},
+          {t:'list', label:'Problems with the PLC concept', points:['Hard to *forecast* the sales level, the timing and the shape of the curve','Strategy is both a *cause* and a *result* of the life cycle, so the reasoning is circular','The right move is often to *defy the rules* rather than follow the stage mechanically']},
+          {t:'trap', text:'*Product image* cannot be described with the PLC, and *adoption* is not one of its stages. Both show up as tempting options.'}
+        ]
+      },
+      {
+        heading:"Strategy stage by stage",
+        c:"c-violet",
+        items:[
+          {t:'list', label:'Introduction, create awareness and trial', points:['Product, offer a *basic product*','Price, use *cost based pricing*','Distribution, build *selective* distribution','Advertising, build awareness among *early adopters and dealers*','Sales promotion, *heavy* promotion to entice trial']},
+          {t:'list', label:'Growth, maximise market share', points:['Product, *improve quality and add features*','Price, price to *penetrate* the market','Distribution, build *intensive* distribution and new channels','Advertising, build awareness and interest in the *mass market*','Sales promotion, *reduce* it, demand is already strong']},
+          {t:'list', label:'Maturity, maximise profit while defending share', points:['*Modify the market*, find new users, new segments, or more usage by existing ones','*Modify the product*, change quality, features, style or packaging','*Modify the marketing mix*, match or beat rival prices, distribute more intensively, stress brand differences, raise promotion to encourage brand switching','Slide examples, WD 40 new uses, Heinz EZ Squirt colours and packaging']},
+          {t:'list', label:'Decline, three choices', points:['*Maintain* the product, hoping rivals leave the market first','*Harvest* it, cut costs and hope sales hold up for a while','*Drop* it, sell it on or withdraw it from the line']},
+          {t:'key', text:'Memory hook for maturity, the **three M words, Market, Product, Mix**. For decline, **Maintain, Harvest, Drop**.'}
+        ]
+      },
+      {
+        heading:"Case link, Bose",
+        c:"c-magenta",
+        items:[
+          {t:'def', term:'The philosophy', text:'*Better sound through research*. Amar Bose put all profits back into research and development, ignored existing technologies and started from scratch, and kept the company private so long term projects were possible.'},
+          {t:'def', term:'Not customer centred', text:'Bose *bypassed finding out what customers wanted*, keeping research in the laboratory and focused on technical specifications. This is the opposite of the customer centred approach in the chapter, and the case asks you to notice it.'},
+          {t:'list', label:'What it did instead', points:['Built *superior products first*, then found the right customers for them','Targeted *higher income buyers who are not audio experts* but will pay a premium','Used display and demonstration tactics to overcome the 901 credibility problem']},
+          {t:'list', label:'Life cycle angles to quote', points:['The 901 *flopped at first*, buyers judged speakers by woofers and size, so the product was explained and positioned poorly','Products stay in the range for decades, even the original 901, so maturity is *stretched* rather than ended','The car suspension was too heavy and costly, so Bose *found another market* for it, the Bose Ride truck seat, instead of dropping it','19 years of headphone development before profit, and over 100 million dollars across 30 years on the suspension']},
+          {t:'key', text:'Exam angle. Bose is the counter example. Use it when a question asks whether successful innovation must always start with the customer.'}
+        ]
+      }
+    ],
+
+    mcq:[
+      {id:"L6q01", tag:"npd", q:"What are the two ways a company can obtain new products?",
+       options:[
+         "Buying a company, patent or licence, and developing products in house",
+         "Extending an existing line, and licensing its brand name to other firms",
+         "Improving current products, and repositioning them for other segments",
+         "Acquiring a competitor, and copying its most successful product lines",
+         "Crowdsourcing ideas, and testing them with groups of target consumers"],
+       correct:0,
+       explain:"The two routes are *acquisition*, buying a whole company, a patent or a licence, and *new product development*, the firm's own original products, improvements, modifications and new brands. Everything else listed happens **inside** one of those two routes."},
+
+      {id:"L6q02", tag:"npd", q:"Which of these would NOT count as new product development under the lecture's definition?",
+       options:[
+         "A licence bought from another firm to produce its existing product",
+         "An original product created by the firm's own research department",
+         "An improvement the firm makes to one of its own current products",
+         "A modification of an existing product's features or performance",
+         "A new brand the firm develops through its own research work"],
+       correct:0,
+       explain:"New product development covers *original products, improvements, modifications and new brands* from the firm's own research and development. Buying a licence is **acquisition**, not development."},
+
+      {id:"L6q03", tag:"process", q:"Which sequence gives the eight stages of new product development in the correct order?",
+       options:[
+         "Idea generation, screening, concept testing, marketing strategy, business analysis, product development, test marketing, commercialization",
+         "Idea generation, screening, business analysis, concept testing, marketing strategy, product development, test marketing, commercialization",
+         "Idea generation, concept testing, screening, marketing strategy, product development, business analysis, test marketing, commercialization",
+         "Idea screening, idea generation, concept testing, business analysis, marketing strategy, test marketing, product development, commercialization",
+         "Idea generation, screening, concept testing, business analysis, product development, marketing strategy, test marketing, commercialization"],
+       correct:0,
+       explain:"The order is *idea generation, idea screening, concept development and testing, marketing strategy development, business analysis, product development, test marketing, commercialization*. The two most commonly swapped are **marketing strategy development** and **business analysis**, the strategy comes first and the financial review tests it."},
+
+      {id:"L6q04", tag:"process", q:"What is the relationship between idea generation and the stages that follow it?",
+       options:[
+         "Generation creates a large number of ideas, later stages cut that number down",
+         "Generation creates a small number of ideas, later stages expand each of them",
+         "Generation creates a large number of ideas, later stages keep nearly all of them",
+         "Generation creates a few strong ideas, later stages develop them in parallel",
+         "Generation creates ideas inside the firm, later stages collect outside ones"],
+       correct:0,
+       explain:"The purpose of idea generation is a *large* number of ideas. Every succeeding stage exists to **reduce** that number, keeping only the ideas worth the rising cost of the next stage."},
+
+      {id:"L6q05", tag:"process", q:"Which of these is an internal source of new product ideas?",
+       options:[
+         "The firm's own research staff, executives and intrapreneurial programmes",
+         "Customers who suggest ideas through complaints and co creation projects",
+         "Suppliers who propose new materials, components or production methods",
+         "Competitors whose products the firm observes, buys and takes apart",
+         "Distributors and outside design firms that work close to the market"],
+       correct:0,
+       explain:"Internal sources are the company's own *formal research and development, management and staff, and intrapreneurial programmes*. Everything else listed sits **outside** the company."},
+
+      {id:"L6q06", tag:"process", q:"Which is described as the most important external source of new product ideas?",
+       options:[
+         "Customers, whose needs, complaints and ideas the firm studies closely",
+         "Competitors, whose launches and advertising the firm monitors closely",
+         "Suppliers, who know the materials and processes behind the product",
+         "Distributors, who are in daily contact with buyers at the point of sale",
+         "Trade shows and journals, where new technologies are shown first"],
+       correct:0,
+       explain:"*Customers* are the most important external source. The firm analyses complaints and questions, works alongside customers, and can turn them into **co creators**. The caution is that customers cannot be relied on to know what **technical** products they need."},
+
+      {id:"L6q07", tag:"process", q:"What does crowdsourcing involve?",
+       options:[
+         "Inviting broad communities, including the public, into the innovation process",
+         "Collecting ideas only from the firm's own employees and senior managers",
+         "Paying an outside agency to run the firm's research and development work",
+         "Testing a finished concept with a small group of carefully chosen consumers",
+         "Buying the rights to an idea that another company has already developed"],
+       correct:0,
+       explain:"*Crowdsourcing* opens the innovation process to broad communities, customers, employees, independent scientists and the public at large. LEGO Ideas and InnoCentive are the slide examples."},
+
+      {id:"L6q08", tag:"process", q:"At idea screening, which question belongs to the R W W framework?",
+       options:[
+         "Can we win, meaning can we compete and hold the advantage?",
+         "Can we copy, meaning can we imitate a rival's product quickly?",
+         "Can we wait, meaning can we delay the launch until demand grows?",
+         "Can we widen, meaning can we stretch the brand into new lines?",
+         "Can we warn, meaning can we deter competitors from entering?"],
+       correct:0,
+       explain:"R W W asks *is it real*, *can we win*, and *is it worth doing*. Idea screening is the first idea reducing stage, so these three questions are deliberately blunt filters."},
+
+      {id:"L6q09", tag:"process", q:"A firm writes out an idea in detail, in terms that describe what the product does for the buyer. This is a",
+       options:[
+         "Product concept, the idea worked out in meaningful consumer terms",
+         "Product idea, a possible product the firm could offer to the market",
+         "Product image, the way consumers actually perceive the product",
+         "Product position, the place the product holds against its rivals",
+         "Value proposition, the full mix of benefits the brand stands on"],
+       correct:0,
+       explain:"A *product concept* is the detailed version of the idea stated in meaningful **consumer** terms. The raw *idea* is just what the firm could offer, and the *image* is what consumers end up perceiving."},
+
+      {id:"L6q10", tag:"process", q:"The way consumers perceive an actual or potential product is called the",
+       options:[
+         "Product image, what buyers actually think the product is like",
+         "Product concept, the idea expressed in meaningful consumer terms",
+         "Product idea, a possible product the firm could offer to the market",
+         "Product class, the whole category the product belongs within",
+         "Product prototype, the first physical version built for testing"],
+       correct:0,
+       explain:"*Product image* is the perception that sits in the consumer's head. Note the pattern, **idea** belongs to the firm, **concept** is the description offered to the buyer, **image** is what the buyer believes."},
+
+      {id:"L6q11", tag:"process", q:"With whom is concept testing carried out?",
+       options:[
+         "Groups of target consumers, using a symbolic or physical version",
+         "Groups of suppliers, using the technical production specification",
+         "Groups of retailers, using the planned trade margins and terms",
+         "Groups of senior managers, using the written business projections",
+         "Groups of competitors' customers, using a side by side comparison"],
+       correct:0,
+       explain:"*Concept testing* presents the concept, in words, pictures or a physical form, to **groups of target consumers**. For some concepts a simple word or picture description is enough."},
+
+      {id:"L6q12", tag:"process", q:"Which of these belongs in the marketing strategy statement for a new product?",
+       options:[
+         "A description of the target market and the planned value proposition",
+         "A full engineering specification of the finished physical product",
+         "A trial of the product and its programme in a real market setting",
+         "A review of whether projected sales and costs meet company goals",
+         "A decision on the exact month and city in which to launch it"],
+       correct:0,
+       explain:"The marketing strategy statement covers the *target market*, the *planned value proposition*, and *sales, market share and the marketing mix*. The other four options are product development, test marketing, business analysis and commercialization in turn."},
+
+      {id:"L6q13", tag:"process", q:"Reviewing projected sales, costs and profits to see whether they meet company objectives is",
+       options:[
+         "Business analysis, the financial review of the proposed product",
+         "Marketing strategy development, the plan for reaching the market",
+         "Concept testing, the check of the idea with target consumers",
+         "Idea screening, the first cut that drops the weaker proposals",
+         "Test marketing, the trial of the product in a real market"],
+       correct:0,
+       explain:"*Business analysis* is the financial gate. Sales are estimated first, usually from the history of similar products and surveys of market opinion, and only then can costs and profits be judged against company objectives."},
+
+      {id:"L6q14", tag:"process", q:"In which stage does the concept become a physical product that is tested for safety and performance?",
+       options:[
+         "Product development, where the prototype is built and put through tests",
+         "Business analysis, where the financial case for the product is examined",
+         "Test marketing, where the whole programme is tried in a real market",
+         "Concept development, where the idea is written in consumer terms",
+         "Commercialization, where the product is introduced into the market"],
+       correct:0,
+       explain:"*Product development* turns the concept into a physical product and proves the idea can become a workable market offering. It is also the first very large jump in investment."},
+
+      {id:"L6q15", tag:"process", q:"A company is most likely to skip test marketing when",
+       options:[
+         "The product is a simple line extension and launch costs are low",
+         "The new product will require a very large investment to launch",
+         "Management is unsure whether the marketing programme will work",
+         "The product is unlike anything the company has ever sold before",
+         "The firm expects immediate and aggressive retaliation from rivals"],
+       correct:0,
+       explain:"Test marketing is skipped when costs and risk are low, for a *simple line extension* or a *copy of a competitor's product*, or when management is already confident. It is used when investment is large or there is real uncertainty."},
+
+      {id:"L6q16", tag:"process", q:"At commercialization, which decision does the company face first?",
+       options:[
+         "When to launch, the timing of the introduction into the market",
+         "Where to launch, the single city, region or country to begin in",
+         "How to price, the level at which the product will first be sold",
+         "Whom to target, the segment the product should be aimed at",
+         "What to promise, the value proposition the launch will carry"],
+       correct:0,
+       explain:"*Timing* comes first, then *where* to launch, then the planned market rollout. Target market and value proposition were already settled back at marketing strategy development."},
+
+      {id:"L6q17", tag:"process", q:"Which stage comes immediately after concept testing?",
+       options:[
+         "Marketing strategy development, designing the first strategy for the product",
+         "Business analysis, reviewing the sales, costs and profit projections",
+         "Product development, turning the concept into a physical product",
+         "Idea screening, cutting the weaker ideas from the remaining pool",
+         "Test marketing, trying the product out in realistic market settings"],
+       correct:0,
+       explain:"Order check, concept development and testing, then *marketing strategy development*, then business analysis. The strategy has to exist before its financial projections can be reviewed."},
+
+      {id:"L6q18", tag:"managing", q:"Successful new product development should be",
+       options:[
+         "Customer centered, team based and systematic in its approach",
+         "Technology centered, sequential and tightly controlled by finance",
+         "Competitor centered, departmental and driven by rapid imitation",
+         "Cost centered, outsourced and managed by external design firms",
+         "Sales centered, seasonal and timed around the main trade shows"],
+       correct:0,
+       explain:"The three requirements are *customer centered*, finding new ways to solve customer problems, *team based*, with cross functional teams, and *systematic*, using an innovation management system rather than a haphazard search."},
+
+      {id:"L6q19", tag:"managing", q:"In sequential product development,",
+       options:[
+         "Each department finishes its stage before passing the product on",
+         "Cross functional teams overlap the stages to shorten the timeline",
+         "Customers take part in every stage from idea through to launch",
+         "The product skips testing stages in order to reach the market first",
+         "Several products are developed at once by one combined team"],
+       correct:0,
+       explain:"*Sequential* development passes the product from department to department, one completed stage at a time. It is easier to control but **slow**, which is why many firms switched to the team based approach."},
+
+      {id:"L6q20", tag:"managing", q:"What is the main disadvantage of team based new product development?",
+       options:[
+         "It can create organisational confusion and tension inside the company",
+         "It takes considerably longer to bring the right products to market",
+         "It makes the level of risk in a project impossible to control",
+         "It prevents the firm from using any customer input in the process",
+         "It only works for products with unusually long life cycles ahead"],
+       correct:0,
+       explain:"The team based approach is *faster* and more effective, but overlapping work across departments can bring **organisational confusion and tension**. Speed is its advantage, not its weakness."},
+
+      {id:"L6q21", tag:"plc", q:"Which stage of the product life cycle has zero sales and mounting investment costs?",
+       options:["Product development","Introduction","Growth","Maturity","Decline"],
+       correct:0,
+       explain:"*Product development* sits before launch, so there are **no sales at all** while investment costs accumulate. Introduction is different, sales exist but are slow and profits are still nonexistent."},
+
+      {id:"L6q22", tag:"plc", q:"Sales are low and growing slowly, distribution and promotion costs are high, there is little or no profit, and the buyers are innovators. Which stage is this?",
+       options:["Introduction","Growth","Maturity","Decline","Product development"],
+       correct:0,
+       explain:"This is the *introduction* stage. The marketing objective is to **create product awareness and trial**, which is exactly why promotion spending is so heavy relative to sales."},
+
+      {id:"L6q23", tag:"plc", q:"In which stage does the firm face a trade off between high market share and high current profit?",
+       options:["Growth","Introduction","Maturity","Decline","Product development"],
+       correct:0,
+       explain:"In *growth*, the firm can spend heavily on improvement, promotion and distribution to win share, or hold back and take profit now. Spending more on share usually means giving up current profit."},
+
+      {id:"L6q24", tag:"plc", q:"Which stage normally lasts longest, holds most products in the market, and poses the strongest challenge to marketing managers?",
+       options:["Maturity","Growth","Introduction","Decline","Product development"],
+       correct:0,
+       explain:"*Maturity* is the longest stage and holds most products. Overcapacity in the industry sharpens competition, so managers must defend share while still maximising profit."},
+
+      {id:"L6q25", tag:"plc", q:"Which combination describes the decline stage?",
+       options:[
+         "Falling sales, hidden costs, laggard customers, fewer competitors",
+         "Falling sales, rising costs, innovator customers, more competitors",
+         "Peak sales, high profits, middle majority customers, stable rivals",
+         "Rising sales, falling unit costs, early adopters, growing rivals",
+         "No sales, rising investment, no customers, no direct competitors"],
+       correct:0,
+       explain:"In *decline*, sales and profits fall, buyers are *laggards*, competitors drop away, and weak products carry **hidden costs** in management time and inventory. The strategy is to reduce spending and milk the brand."},
+
+      {id:"L6q26", tag:"plcstrat", q:"Which marketing mix matches the introduction stage?",
+       options:[
+         "A basic product, cost based price, selective distribution, heavy trial promotion",
+         "An improved product, penetration price, intensive distribution, less promotion",
+         "A diversified range, price matching rivals, wider distribution, more promotion",
+         "A pruned line, cut prices, fewer outlets kept, promotion reduced to a minimum",
+         "A prototype product, no set price, no outlets yet, no promotion to the public"],
+       correct:0,
+       explain:"Introduction, *basic product*, *cost based pricing*, *selective distribution*, awareness among early adopters and dealers, and **heavy sales promotion to entice trial**. The other options are growth, maturity, decline and product development in turn."},
+
+      {id:"L6q27", tag:"plcstrat", q:"Why is sales promotion reduced during the growth stage?",
+       options:[
+         "Demand is already strong, so the firm no longer needs to buy trial",
+         "Costs are rising faster than sales, so every budget has to be cut",
+         "Competitors have left the market, so there is no one left to fight",
+         "Profits have peaked, so the firm has started milking the brand",
+         "The product is being withdrawn, so all spending is wound down"],
+       correct:0,
+       explain:"In growth the firm can *reduce sales promotion to take advantage of heavy consumer demand*. Advertising continues, shifting from awareness to building conviction and purchase in the mass market."},
+
+      {id:"L6q28", tag:"plcstrat", q:"WD 40 runs a campaign showing existing buyers dozens of new uses for the product, and reaches new groups of users. Which maturity strategy is this?",
+       options:[
+         "Modifying the market, lifting consumption by new users or new uses",
+         "Modifying the product, changing quality, features, style or packaging",
+         "Modifying the mix, adjusting price, distribution, advertising or promotion",
+         "Harvesting the product, cutting costs while sales slowly run down",
+         "Dropping the product, selling it on or withdrawing it from the line"],
+       correct:0,
+       explain:"*Modifying the market* means increasing consumption, by finding new users, new market segments, or more usage among existing customers. New **uses** for the same product is the classic version."},
+
+      {id:"L6q29", tag:"plcstrat", q:"Heinz revived its ketchup with EZ Squirt packaging and colours such as Blastin Green. Which maturity strategy is this?",
+       options:[
+         "Modifying the product, changing features, style, quality or packaging",
+         "Modifying the market, lifting consumption by new users or new uses",
+         "Modifying the mix, adjusting price, distribution, advertising or promotion",
+         "Harvesting the product, cutting costs while sales slowly run down",
+         "Repositioning the brand for an entirely different target segment"],
+       correct:0,
+       explain:"Changing *packaging, colour, style, features or quality* is **product modification**. Compare it with the WD 40 example, where the product stayed identical and only the usage changed."},
+
+      {id:"L6q30", tag:"plcstrat", q:"Which set of options does a company have for a product in decline?",
+       options:[
+         "Maintain it, harvest it, or drop it from the product line",
+         "Maintain it, modify the market, or modify the marketing mix",
+         "Harvest it, test market it, or relaunch it at national level",
+         "Drop it, licence it to a rival, or move it into test marketing",
+         "Modify it, acquire a competitor, or extend the line upwards"],
+       correct:0,
+       explain:"Decline offers three choices, *maintain*, hoping rivals quit first, *harvest*, cutting costs while hoping sales hold up, or *drop* the product. The modification strategies belong to **maturity**, one stage earlier."},
+
+      {id:"L6q31", tag:"plcstrat", q:"A company cuts the costs of an ageing product and hopes sales hold up long enough to collect the profit. This is",
+       options:[
+         "Harvesting the product, reducing costs as the sales slowly fall",
+         "Maintaining the product, holding investment until rivals withdraw",
+         "Dropping the product, removing it from the line altogether",
+         "Modifying the product, changing features to revive its sales",
+         "Repositioning the product, aiming it at a different segment"],
+       correct:0,
+       explain:"*Harvesting* cuts plant, equipment, maintenance, R and D and advertising costs while hoping sales hold up, so the product throws off profit on the way down."},
+
+      {id:"L6q32", tag:"plc", q:"A winter accessory sells intensely for a few months, then vanishes from the market. Which pattern is this?",
+       options:[
+         "A fad, which arrives quickly, peaks, and fades just as quickly",
+         "A fashion, which grows slowly, stays popular, then slowly declines",
+         "A style, which can return in waves of renewed interest over time",
+         "A product class, which has the longest life cycle of all the types",
+         "A product form, which follows the standard cycle fairly closely"],
+       correct:0,
+       explain:"A *fad* has unusually high sales driven by enthusiasm and novelty, and dies quickly. A *style* can come back repeatedly across generations, a *fashion* rises and falls gradually."},
+
+      {id:"L6q33", tag:"plc", q:"Why is the PLC concept difficult to use when planning marketing strategy?",
+       options:[
+         "Strategy is both a cause and a result of the product's life cycle",
+         "The stages always run for exactly the same length of time",
+         "Sales data for a firm's own products is almost never available",
+         "The concept applies only to services and never to physical goods",
+         "Every stage requires exactly the same marketing mix as the others"],
+       correct:0,
+       explain:"The reasoning is circular, the stage suggests the strategy, but the strategy also *shapes* which stage the product ends up in. It is also hard to forecast the level, timing and shape of the curve, so the advice is sometimes to **defy the rules** rather than follow them."},
+
+      {id:"L6q34", tag:"casework", q:"Is Bose's product development process customer centred in the sense used in this chapter?",
+       options:[
+         "No, research stayed in the lab and skipped asking what customers wanted",
+         "Yes, every product began with surveys of its intended target customers",
+         "Yes, customers co created the 901 speakers through organised user panels",
+         "No, Bose let its distributors and retailers decide which products to build",
+         "No, Bose copied the published specifications of competitor products"],
+       correct:0,
+       explain:"Amar Bose *bypassed the process of figuring out what customers wanted*, keeping research in the laboratory and focused on technical specifications. The case calls this heresy in today's innovation world, and it is the counter example to the customer centred rule."},
+
+      {id:"L6q35", tag:"casework", q:"The Bose car suspension proved too heavy and costly for cars, so Bose sold the technology as a truck seat. Which idea does this illustrate?",
+       options:[
+         "Finding another market where an existing technology still creates value",
+         "Harvesting a product by cutting its costs as the sales run down",
+         "Dropping a product once the development costs cannot be recovered",
+         "Test marketing a product in a limited and tightly controlled region",
+         "Screening an idea out before heavy investment has been committed"],
+       correct:0,
+       explain:"Rather than shelving thirty years and over one hundred million dollars of work, Bose *found a market where the technology could provide genuine customer value*, the Bose Ride seat for heavy trucks."},
+
+      {id:"L6q36", tag:"casework", q:"The Bose 901 flopped at first because buyers judged speakers by woofers and size. Which common cause of new product failure is closest to this?",
+       options:[
+         "The product was positioned and explained poorly to its buyers",
+         "The size of the market had been badly overestimated beforehand",
+         "Development costs ran far higher than the company had planned",
+         "The product was technically weak and performed below standard",
+         "A competitor launched a better product earlier at a lower price"],
+       correct:0,
+       explain:"The 901 was technically strong, buyers simply had no way to judge it, and salespeople could not explain it. That is an *incorrectly positioned and poorly communicated* product, which the chapter lists among the main reasons new products fail."}
+    ],
+
+    recall:[
+      {prompt:"List the eight stages of new product development in order, and say in one line what each stage decides.",
+       answer:"1 Idea generation, systematic search producing a large number of ideas. 2 Idea screening, first cut using is it real, can we win, is it worth doing. 3 Concept development and testing, turn the idea into a concept in consumer terms and test it with target consumers. 4 Marketing strategy development, target market, value proposition, sales, market share and marketing mix. 5 Business analysis, do projected sales, costs and profits meet company objectives. 6 Product development, build the concept into a physical product and test it. 7 Test marketing, run the product and its full programme in realistic market settings. 8 Commercialization, decide when to launch, then where, then the rollout."},
+      {prompt:"Explain the difference between a product idea, a product concept and a product image, and give one example of each for the same product.",
+       answer:"Product idea, something the firm could offer, for example an electric city scooter for commuters. Product concept, the detailed version in meaningful consumer terms, for example a lightweight folding electric scooter that charges in an hour and fits under an office desk, for commuters who finish their journey from the train station. Product image, what consumers actually perceive, for example buyers seeing it as a toy rather than serious transport, which is what the firm must then fix. The idea belongs to the firm, the concept is how it is described to the buyer, the image is what the buyer believes."},
+      {prompt:"For each of the four market stages of the product life cycle, state what happens to sales and profits, who the typical customers are, and what the marketing objective is.",
+       answer:"Introduction, sales low and slow, profits little or none because of high distribution and promotion costs, customers are innovators, objective is to create awareness and trial. Growth, sales rise fast, profits rise as costs spread over volume, customers are early adopters, objective is to maximise market share. Maturity, sales peak and growth slows, profits high but levelling off or starting to fall, customers are the middle majority, objective is to maximise profit while defending market share. Decline, sales and profits fall, customers are laggards, objective is to reduce expenditure and milk the brand."},
+      {prompt:"A product of yours has reached maturity. Name the three modification strategies available and give a concrete example of each.",
+       answer:"Modify the market, raise consumption by finding new users, new segments or more usage from existing buyers, for example WD 40 promoting dozens of new uses. Modify the product, change quality, features, style or packaging, for example Heinz EZ Squirt bottles and new colours. Modify the marketing mix, cut or match prices, build more intensive distribution, stress brand differences in advertising, and raise sales promotion to encourage brand switching."},
+      {prompt:"Using the Bose case, argue whether successful new product development must always start with the customer. Give evidence from the case on both sides.",
+       answer:"Against the rule, Amar Bose deliberately bypassed asking what customers wanted, kept research in the lab, started from scratch rather than from existing technology, and stayed private so he could run long projects such as 19 years on headphones and 30 years on the suspension. The results were genuinely new categories, noise cancelling headphones and the 901. For the rule, the 901 initially flopped because buyers could not understand a speaker with no woofers, which forced Bose to develop a second competency, identifying and targeting the right customer and demonstrating the product. So technology first innovation can work, but only if the firm can still find and convince a segment, which is the customer centred part it cannot escape."},
+      {prompt:"What product life cycle challenges does Bose face in managing its portfolio, and what does its handling of the suspension project show about decline decisions?",
+       answer:"Bose keeps products in the range for decades, even the original 901, so its portfolio is stretched deep into maturity and risks ageing while rivals such as Beats and Sonos attack on share. Long development cycles, 19 years for headphones, mean slow replacement of ageing lines. On the suspension, instead of the usual decline choices of maintain, harvest or drop, Bose transferred the technology to a different market, the Bose Ride truck seat, which shows that dropping a product is not the only route when the underlying technology still creates value somewhere else."}
+    ]
   }
 
-  /* ========================= TEMPLATE, COPY FOR L6 =========================
-  ,L6:{
-    title:"New Product Development and the Product Life Cycle",
-    lecture:"Lecture 6",
-    chapter:"Chapter 9",
-    caseName:"BOSE",
+  /* ========================= TEMPLATE, COPY FOR L7 =========================
+  ,L7:{
+    title:"Products, Services and Brands",
+    lecture:"Lecture 7",
+    chapter:"Chapter 8",
+    caseName:"Four Seasons",
     unlocked:true,
     recap:[ {heading:"", c:"c-blue", items:[ {t:'def', term:'', text:''} ]} ],
-    mcq:[ {id:"L6q01", tag:"segmentation", q:"", options:["","","",""], correct:0, explain:""} ],
+    mcq:[ {id:"L7q01", tag:"npd", q:"", options:["","","","",""], correct:0, explain:""} ],
     recall:[ {prompt:"", answer:""} ]
   }
   ========================================================================= */
@@ -429,7 +1062,7 @@ function saveRun(){
     if(S.view === "quiz" || S.view === "roundend"){
       localStorage.setItem(RKEY, JSON.stringify({
         view:S.view, key:S.key, mode:S.mode, queue:S.queue, i:S.i, score:S.score,
-        missed:S.missed, reviewRound:!!S.reviewRound, at:Date.now()
+        missed:S.missed, reviewRound:!!S.reviewRound, optOrder:S.optOrder, at:Date.now()
       }));
     } else {
       localStorage.removeItem(RKEY);
@@ -451,7 +1084,10 @@ function resumeRun(){
   const r = loadRun();
   if(!r){ render(); return; }
   S = {...S, view:r.view, key:r.key, mode:r.mode, queue:r.queue, i:r.i, score:r.score,
-       missed:r.missed||[], reviewRound:r.reviewRound, answered:false, choice:null};
+       missed:r.missed||[], reviewRound:r.reviewRound, answered:false, choice:null,
+       optOrder:r.optOrder||null};
+  const q = currentQ();
+  if(!S.optOrder || !q || S.optOrder.length !== q.options.length) setOptOrder();
   render(); window.scrollTo(0,0);
 }
 
@@ -547,6 +1183,7 @@ function startQuiz(key, mode){
   }
   S = {...S, view:"quiz", key, mode:mode||"full", queue:shuffle(pool), i:0, score:0,
        answered:false, choice:null, missed:[], reviewRound:false};
+  setOptOrder();
   saveRun();
   render(); window.scrollTo(0,0);
 }
@@ -554,9 +1191,16 @@ function currentQ(){
   const mod = BANK[S.key];
   return mod.mcq.find(q=>q.id === S.queue[S.i]);
 }
-function answer(idx){
+/* Options are shuffled for every presentation, so the position of the right
+   answer carries no information and a question cannot be learned by letter. */
+function setOptOrder(){
+  const q = currentQ();
+  S.optOrder = q ? shuffle(q.options.map((_,i)=>i)) : [];
+}
+function answer(displayIdx){
   if(S.answered) return;
   const q = currentQ();
+  const idx = S.optOrder[displayIdx];
   S.answered = true;
   S.choice = idx;
   S.correct = (idx === q.correct);
@@ -575,6 +1219,8 @@ function next(){
       finishRun();
       S.view = "end";
     }
+  } else {
+    setOptOrder();
   }
   saveRun();
   render(); window.scrollTo(0,0);
@@ -584,7 +1230,7 @@ function reviewMissed(){
   S.firstPassMissed = S.missed.slice();
   S.missed = [];
   S.i = 0; S.answered = false; S.choice = null; S.reviewRound = true;
-  S.view = "quiz"; saveRun();
+  S.view = "quiz"; setOptOrder(); saveRun();
   go("quiz");
 }
 function finishRun(){
@@ -680,7 +1326,8 @@ function viewHome(){
       border-radius:14px;padding:22px 24px;margin-bottom:20px;box-shadow:var(--shadow);}
     .hero h1{font-size:1.52rem;letter-spacing:-.01em;margin-bottom:6px;}
     .hero p{margin:0;max-width:62ch;}
-    .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+    .legendlead{font-size:.82rem;color:var(--base1);margin:16px 0 8px!important;}
+    .legend{display:flex;flex-wrap:wrap;gap:8px;}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;}
     .card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c,var(--cyan));
       border-radius:14px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;}
@@ -707,11 +1354,13 @@ function viewHome(){
     <div class="hero">
       <h1>Midterm 2 study engine</h1>
       <p>Lectures 5 to 8 with their book chapters and cases. Each lecture has a colour coded recap sheet, a quiz that explains every answer, and open recall prompts. Your mastery, best score and the exact questions you get wrong are remembered on this device, so the engine can bring your mistakes back later.</p>
+      <p class="legendlead">Colour means the same thing in every lecture, so the hue itself becomes a cue.</p>
       <div class="legend">
-        <span class="chip c-blue">Segmentation</span>
-        <span class="chip c-green">Criteria lists</span>
-        <span class="chip c-orange">Targeting</span>
-        <span class="chip c-violet">Positioning</span>
+        <span class="chip c-blue">Core concepts</span>
+        <span class="chip c-cyan">Process and order</span>
+        <span class="chip c-green">Criteria and rules</span>
+        <span class="chip c-orange">Stages and types</span>
+        <span class="chip c-violet">Strategy choices</span>
         <span class="chip c-magenta">Case</span>
         <span class="chip c-red">Exam trap</span>
       </div>
@@ -742,6 +1391,13 @@ function recapItem(it, hue){
   }
   if(it.t === 'trap'){
     return `<div class="callout trapc"><span class="cotag mono">exam trap</span><span>${fmt(it.text)}</span></div>`;
+  }
+  if(it.t === 'table'){
+    const cols = it.head.length;
+    const head = it.head.map((h,i)=>`<div class="tcell thead mono${i===0?' tfirst':''}">${esc(h)}</div>`).join("");
+    const body = it.rows.map(r=>r.map((cell,i)=>
+      `<div class="tcell${i===0?' tfirst':''}" data-label="${esc(it.head[i])}">${fmt(cell)}</div>`).join("")).join("");
+    return `<div class="rtable" style="--cols:${cols}">${head}${body}</div>`;
   }
   if(it.t === 'matrix'){
     const cells = [
@@ -812,6 +1468,19 @@ function viewRecap(){
     .trapc .cotag{color:var(--red);}
     .cotag{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
       white-space:nowrap;padding-top:3px;}
+    .rtable{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4px;margin:6px 0 16px;}
+    .tcell{background:color-mix(in srgb,var(--c) 7%,transparent);border-radius:6px;padding:9px 10px;
+      font-size:.82rem;line-height:1.35;}
+    .tcell.thead{background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);font-weight:700;
+      font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;}
+    .tcell.tfirst{font-weight:700;color:var(--strong);}
+    @media(max-width:620px){
+      .rtable{grid-template-columns:1fr;gap:3px;}
+      .tcell.thead{display:none;}
+      .tcell:not(.tfirst)::before{content:attr(data-label) ": ";font-weight:700;color:var(--c);
+        font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;}
+      .tcell.tfirst{margin-top:10px;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);}
+    }
     .matrix{margin:6px 0 10px;}
     .mrow{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:6px;margin-bottom:6px;}
     .mhead{font-size:.72rem;color:var(--head);display:flex;align-items:center;font-weight:700;}
@@ -852,22 +1521,24 @@ function viewQuiz(){
   const priorWrong = stat.wrong - ((S.answered && !S.correct) ? 1 : 0);
   const seenBefore = priorSeen > 0;
 
-  const opts = q.options.map((o,i)=>{
+  const order = (S.optOrder && S.optOrder.length === q.options.length)
+    ? S.optOrder : q.options.map((_,i)=>i);
+  const opts = order.map((real,d)=>{
     let cls = "opt";
     if(S.answered){
-      if(i === q.correct) cls += " right";
-      else if(i === S.choice) cls += " wrongpick";
+      if(real === q.correct) cls += " right";
+      else if(real === S.choice) cls += " wrongpick";
       else cls += " dim";
     }
-    return `<button class="${cls}" data-choice="${i}">
-      <span class="okey mono">${String.fromCharCode(65+i)}</span>
-      <span class="otext">${esc(o)}</span>
+    return `<button class="${cls}" data-choice="${d}">
+      <span class="okey mono">${String.fromCharCode(65+d)}</span>
+      <span class="otext">${esc(q.options[real])}</span>
     </button>`;
   }).join("");
 
   const fb = S.answered ? `
     <div class="fb ${S.correct?'good':'bad'}">
-      <div class="fbhead mono">${S.correct?'correct':'not quite, the answer is '+String.fromCharCode(65+q.correct)}</div>
+      <div class="fbhead mono">${S.correct?'correct':'not quite, the answer is '+String.fromCharCode(65+order.indexOf(q.correct))}</div>
       <p class="fbtext">${fmt(q.explain)}</p>
       <button class="btn primary" id="nextBtn">${S.i+1>=total?'Finish round':'Next question'}</button>
       <span class="hintkey mono">or press Enter</span>
