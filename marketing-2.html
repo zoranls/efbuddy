@@ -141,6 +141,11 @@ const TAGS = {
   managing:    {label:"Managing NPD", c:"c-green"},
   plc:         {label:"PLC stages",   c:"c-orange"},
   plcstrat:    {label:"PLC strategy", c:"c-violet"},
+  product:     {label:"Core concepts",c:"c-blue"},
+  classify:    {label:"Classifications", c:"c-orange"},
+  services:    {label:"Services",     c:"c-green"},
+  decisions:   {label:"Product decisions", c:"c-cyan"},
+  branding:    {label:"Branding",     c:"c-violet"},
   casework:    {label:"Case",         c:"c-magenta"}
 };
 
@@ -1029,15 +1034,567 @@ const BANK = {
     ]
   }
 
-  /* ========================= TEMPLATE, COPY FOR L7 =========================
-  ,L7:{
-    title:"Products, Services and Brands",
+,
+
+  L7: {
+    title:"Products, Services and Brands, Building Customer Value",
     lecture:"Lecture 7",
-    chapter:"Chapter 8",
+    chapter:"Chapter 8, Products, Services and Branding Strategies",
     caseName:"Four Seasons",
     unlocked:true,
+
+    recap:[
+      {
+        heading:"What a product is, and its three levels",
+        c:"c-blue",
+        items:[
+          {t:'def', term:'Product', text:'*Anything that can be offered in a market for attention, acquisition, use or consumption* that might satisfy a need or want.'},
+          {t:'def', term:'Service', text:'A product that consists of *activities, benefits or satisfactions*, that is essentially **intangible** and **does not result in the ownership** of anything.'},
+          {t:'def', term:'Customer experiences', text:'To differentiate themselves, companies now go beyond products and services and create and manage *customer experiences* with their brands or company.'},
+          {t:'table',
+           head:['Level','What it is','Examples from the slide'],
+           rows:[
+             ['Core customer value','What the buyer is *really* buying, the problem solving benefit','Fitness, connection, reassurance from a smartwatch'],
+             ['Actual product','The benefit turned into something real','*Brand name, features, design, quality level, packaging*'],
+             ['Augmented product','Extra services and benefits built around the actual product','*Delivery and credit, after sale service, warranty, product support*']
+           ]},
+          {t:'key', text:'Memory hook. **Core is why, actual is what, augmented is what else.** The question for the core level is always, what is the buyer really buying?'},
+          {t:'trap', text:'*Warranty* and *after sale service* feel like part of the product, but they sit in the **augmented** layer. *Packaging* and *brand name* sit in the **actual** layer.'}
+        ]
+      },
+      {
+        heading:"Product and service classifications",
+        c:"c-orange",
+        items:[
+          {t:'def', term:'Consumer products', text:'Products and services bought by *final consumers for personal consumption*. There are four classes, and the exam tests the marketing mix of each.'},
+          {t:'table',
+           head:['Class','Buying behaviour','Price','Distribution','Promotion'],
+           rows:[
+             ['Convenience','Frequent, immediate, *minimum comparison and effort*','Low','Widespread, convenient','Mass promotion by the producer'],
+             ['Shopping','Less frequent, *compared carefully* on suitability, quality, price, style','Higher','Selective, fewer outlets','Advertising and personal selling, producer and retailer'],
+             ['Specialty','*Special purchase effort*, unique characteristics or brand identification','Highest','Exclusive, only a few outlets','Carefully targeted advertising'],
+             ['Unsought','*Does not know about it*, or knows but does not think of buying','Varies','Varies','Aggressive advertising and personal selling']
+           ]},
+          {t:'key', text:'Memory hook for the four classes, **grab it, compare it, hunt it, avoid it.**'},
+          {t:'def', term:'Industrial products', text:'Products purchased *for further processing or for use in conducting a business*. Three groups, **materials and parts**, **capital items** (installations and accessory equipment), **supplies and services**.'},
+          {t:'list', label:'Organizations, persons, places and ideas', points:['*Organization marketing*, to create, maintain or change attitudes and behavior toward an **organization**','*Person marketing*, the same but toward **particular people**','*Place marketing*, the same but toward **particular places**','*Social marketing*, using commercial marketing concepts to influence behavior to **improve wellbeing and that of society**']},
+          {t:'trap', text:'*Social marketing* is about improving wellbeing, for example anti drink driving campaigns. It is **not** social media marketing, and it is **not** the same as *internal marketing*.'}
+        ]
+      },
+      {
+        heading:"Services marketing",
+        c:"c-green",
+        items:[
+          {t:'list', label:'Types of service industries', points:['*Government*','*Private not for profit organizations*','*Business organizations*']},
+          {t:'table',
+           head:['Characteristic','What it means','Marketing implication'],
+           rows:[
+             ['Intangibility','Cannot be *seen, tasted, felt, heard or smelled* before purchase','Make the service tangible, use signals of quality'],
+             ['Inseparability','Cannot be *separated from their providers*','Provider and customer both affect the outcome'],
+             ['Variability','Quality depends on *who provides them and when, where and how*','Standards, training, monitoring satisfaction'],
+             ['Perishability','Cannot be *stored for later sale or use*','Match supply and demand, empty seats are lost forever']
+           ]},
+          {t:'key', text:'Memory hook, the four service characteristics are **I I V P**, Intangibility, Inseparability, Variability, Perishability.'},
+          {t:'flow', steps:["Internal marketing","External marketing","Interactive marketing"], note:'*Internal*, company to employees, train and motivate contact staff. *External*, company to customers, the usual promise making. *Interactive*, employees to customers, where the service is actually created and the promise is kept.'},
+          {t:'trap', text:'*Inseparability* and *variability* are the pair people swap. Inseparability is about the service **not existing apart from its provider**. Variability is about the quality **changing from one delivery to the next**.'}
+        ]
+      },
+      {
+        heading:"Individual product and service decisions",
+        c:"c-cyan",
+        items:[
+          {t:'flow', steps:["Product attributes","Branding","Packaging","Labeling and logos","Product support services"], note:'The five individual product decisions, in this order. Attributes come first because they are what communicates and delivers the benefit.'},
+          {t:'list', label:'Product and service attributes', points:['*Quality*, the characteristics that bear on the ability to **satisfy stated or implied customer needs**. Two dimensions, quality **level** and quality **consistency**, which means freedom from defects','*Features*, a competitive tool for **differentiating** the product from competitors. Weigh each feature\'s value to customers against its cost to the company','*Style*, describes the **appearance** of the product only','*Design*, contributes to **usefulness as well as looks**']},
+          {t:'trap', text:'*Design is the larger concept.* Style is only how it looks, a sensational style can grab attention without improving performance. Design goes to the heart of the product and makes it work better.'},
+          {t:'def', term:'Brand', text:'A *name, term, sign, symbol or design, or a combination of these*, that identifies the maker or seller of a product or service.'},
+          {t:'def', term:'Packaging', text:'Designing and producing the *container or wrapper* for a product. Because so many decisions are made in store, it can be the seller\'s **last and best chance** to influence buyers.'},
+          {t:'def', term:'Labels', text:'*Identify* the product or brand, *describe* its attributes, and *promote* the brand.'},
+          {t:'def', term:'Product support services', text:'Services that *augment the actual product*, from help lines to repair and maintenance.'}
+        ]
+      },
+      {
+        heading:"Product line and product mix decisions",
+        c:"c-cyan",
+        items:[
+          {t:'def', term:'Product line', text:'A group of products that are *closely related* because they function in a similar manner, are sold to the same customer groups, are marketed through the same types of outlets, or fall within given price ranges.'},
+          {t:'def', term:'Product line length', text:'The *number of items in the product line*. Two ways to lengthen it.'},
+          {t:'list', label:'Lengthening the line', points:['*Line stretching*, lengthening the line **beyond its current range**, upward, downward or both','*Line filling*, adding more items **within the present range** of the line']},
+          {t:'def', term:'Product mix', text:'All the *product lines and items* that a particular seller offers for sale. It has four dimensions.'},
+          {t:'table',
+           head:['Dimension','What it counts','Example'],
+           rows:[
+             ['Width','The number of *different product lines* the company carries','Procter and Gamble carrying many lines'],
+             ['Length','The *total number of items* across all the lines','Every product in every line added up'],
+             ['Depth','The number of *versions offered of each product* in a line','Crest toothpaste in 13 varieties'],
+             ['Consistency','How *closely related* the lines are in end use, production, distribution','All lines sold through the same grocery channel']
+           ]},
+          {t:'key', text:'Memory hook, **W L D C**, Width counts lines, Length counts items, Depth counts versions, Consistency measures how related they are.'}
+        ]
+      },
+      {
+        heading:"Brand strategy, building strong brands",
+        c:"c-violet",
+        items:[
+          {t:'def', term:'Brand equity', text:'The *differential effect that knowing the brand name has on customer response* to the product or its marketing.'},
+          {t:'def', term:'Brand value', text:'The *total financial value* of a brand. Equity is about the effect on customers, value is the number on the balance sheet.'},
+          {t:'flow', steps:["Brand positioning","Brand name selection","Brand sponsorship","Brand development"], note:'The four major brand strategy decisions, in this order.'},
+          {t:'list', label:'Brand positioning, three levels', points:['*Attributes*, the **lowest** level, easy for competitors to copy and not what customers really want','*Benefits*, what the attribute does for the buyer','*Beliefs and values*, the **strongest** level, tapping emotion']},
+          {t:'list', label:'Brand name selection, six desirable qualities', points:['Suggests *benefits and qualities*','Easy to *pronounce, recognize and remember*','*Distinctive*','*Extendable*','*Translatable* for the global economy','Capable of *registration and legal protection*']},
+          {t:'list', label:'Brand sponsorship, four options', points:['*Manufacturer brand*, the maker\'s own brand','*Private brand*, also called a **store brand**, owned by a retailer or wholesaler, for example Kirkland','*Licensed brand*, names or characters licensed from others for a fee','*Co brand*, two established brand names of **different companies** on the same product, for example Milka Oreo']},
+          {t:'quad',
+           xlabel:'Product category',
+           ylabel:'Brand name',
+           xheads:['Existing category','New category'],
+           yheads:['Existing brand','New brand'],
+           cells:[
+             [{name:'Line extension', note:'More items in the *same category* under the same name, new flavours, forms, colours, sizes'},
+              {name:'Brand extension', note:'A successful brand name used to launch products in a *new category*'}],
+             [{name:'Multibrands', note:'*Extra brands* introduced in the same category, risk of each holding only small share'},
+              {name:'New brands', note:'A *new name* for a *new category*, used when existing names are losing power'}]
+           ]},
+          {t:'key', text:'Memory hook for the matrix. Ask two questions, **is the brand name old or new, is the category old or new.** The four cells fall out of those two answers.'}
+        ]
+      },
+      {
+        heading:"Case link, Four Seasons",
+        c:"c-magenta",
+        items:[
+          {t:'def', term:'The core promise', text:'High quality, *truly personalized service* that lets guests **maximize the value of their time**, however the guest defines that. Service, not the building, is the distinguishing edge.'},
+          {t:'def', term:'Diversity and singularity', text:'*Diversity*, each hotel is tailor made to its location, explicitly **not a cookie cutter company** like McDonald\'s. *Singularity*, the process for opening and operating a hotel is the same everywhere.'},
+          {t:'list', label:'How it manages service variability', points:['Seven *service culture standards* expected of all staff everywhere at all times, SMILE, EYE, RECOGNITION, VOICE, INFORMED, CLEAN, EVERYONE','*270 core worldwide operating standards*, cut down from 800 in 1998 because the rules had become too complex','Exceptions allowed *where they make local sense*, for example the coffee pot left on the table was dropped in France','Standards set **minimum expectations**, staff are told to go beyond them when they can','Performance checked by both *external and internal auditors*']},
+          {t:'list', label:'Service characteristics on display', points:['*Variability*, the standards exist precisely because quality otherwise depends on who delivers it','*Inseparability*, the staff and guest create the service together, so the **distance between employee and guest has to be small**','*Intangibility*, tangible cues carry the promise, custom mattresses, marble bathrooms, pillows sold to guests','*Internal marketing*, employees must be as distinguished as the guests, since intelligent service **cannot be scripted**']},
+          {t:'key', text:'Exam angle. Four Seasons is the standardisation versus adaptation case. Universal standards for *what* is delivered, local freedom for *how* it is delivered.'}
+        ]
+      }
+    ],
+
+    mcq:[
+      {id:"L7q01", tag:"product", q:"How does the lecture define a product?",
+       options:[
+         "Anything offered to a market for attention, acquisition, use or consumption",
+         "Any activity or benefit offered for sale that is essentially intangible",
+         "A name, term, sign or design that identifies the maker or the seller",
+         "All the product lines and items that a particular seller offers for sale",
+         "The full mix of benefits upon which a company positions its brand"],
+       correct:0,
+       explain:"A *product* is anything offered in a market for attention, acquisition, use or consumption that might satisfy a need or want. The other options define a **service**, a **brand**, a **product mix** and a **value proposition**."},
+
+      {id:"L7q02", tag:"product", q:"Which of these defines a service?",
+       options:[
+         "Activities or benefits offered for sale that are essentially intangible",
+         "Anything offered to a market for attention, acquisition, use or consumption",
+         "A name, term, sign or design that identifies the maker or the seller",
+         "All the product lines and items that a particular seller offers for sale",
+         "A group of products closely related in function, customers or price"],
+       correct:0,
+       explain:"A *service* consists of activities, benefits or satisfactions, is essentially **intangible**, and **does not result in the ownership** of anything. Note that a service is still a type of product, not its opposite."},
+
+      {id:"L7q03", tag:"product", q:"A buyer of a fitness watch is really buying health, progress and reassurance. Which product level is this?",
+       options:[
+         "Core customer value, what the buyer is really buying",
+         "Actual product, the features, design and brand name",
+         "Augmented product, the warranty and after sale service",
+         "Product line, the related items sold alongside each other",
+         "Product mix, every line the company offers for sale"],
+       correct:0,
+       explain:"*Core customer value* answers the question **what is the buyer really buying**. It is the problem solving benefit at the centre of the three levels."},
+
+      {id:"L7q04", tag:"product", q:"Free delivery, a two year warranty and a customer help line belong to which product level?",
+       options:[
+         "Augmented product, the extra services built around the product",
+         "Actual product, the features, design and brand name",
+         "Core customer value, the benefit the buyer really wants",
+         "Product line, the related items sold alongside each other",
+         "Product mix, every line the company offers for sale"],
+       correct:0,
+       explain:"*Augmented product* holds delivery and credit, after sale service, warranty and product support. These wrap around the actual product and are the usual place to compete once the basics match."},
+
+      {id:"L7q05", tag:"product", q:"Which set of elements belongs to the actual product rather than the augmented product?",
+       options:[
+         "Quality level, features, design, brand name and packaging",
+         "Delivery arrangements, credit terms and installation support",
+         "Warranty cover, repairs and the after sale service network",
+         "The problem solving benefit the buyer is really looking for",
+         "Help lines, maintenance contracts and product support services"],
+       correct:0,
+       explain:"The *actual product* turns the core benefit into something real through **quality level, features, design, brand name and packaging**. Everything else listed is either the core benefit or part of the augmented layer."},
+
+      {id:"L7q06", tag:"product", q:"Beyond products and services, what are companies now creating and managing to differentiate themselves?",
+       options:[
+         "Customer experiences with their brands or with the company",
+         "Customer databases holding past purchases and preferences",
+         "Customer complaints handled quickly by the service team",
+         "Customer segments defined by lifestyle and personality",
+         "Customer value propositions built around a lower price"],
+       correct:0,
+       explain:"Companies increasingly compete by creating and managing *customer experiences* with the brand or the company, rather than on the product or service alone."},
+
+      {id:"L7q07", tag:"classify", q:"A shopper picks up a jar of jam on the way home with almost no comparison. Which class of consumer product is it?",
+       options:[
+         "Convenience product, bought frequently with minimal buying effort",
+         "Shopping product, compared carefully on quality, price and style",
+         "Specialty product, worth a special purchase effort by the buyer",
+         "Unsought product, not known about or not normally thought of",
+         "Industrial product, bought for further processing or business use"],
+       correct:0,
+       explain:"*Convenience products* are bought frequently, immediately and with minimum comparison and buying effort. They carry low prices, widespread distribution and mass promotion by the producer."},
+
+      {id:"L7q08", tag:"classify", q:"A buyer visits several shops comparing washing machines on price, features and style. Which class is this?",
+       options:[
+         "Shopping product, compared carefully on quality, price and style",
+         "Convenience product, bought frequently with minimal buying effort",
+         "Specialty product, worth a special purchase effort by the buyer",
+         "Unsought product, not known about or not normally thought of",
+         "Capital item, used to aid the buyer's production or operations"],
+       correct:0,
+       explain:"*Shopping products* are less frequently purchased and are compared carefully on suitability, quality, price and style. Price is higher, distribution is selective, and both producer and retailer promote them."},
+
+      {id:"L7q09", tag:"classify", q:"A buyer travels across the city to the only stockist of a particular luxury trunk. Which class is this?",
+       options:[
+         "Specialty product, worth a special purchase effort by the buyer",
+         "Shopping product, compared carefully on quality, price and style",
+         "Convenience product, bought frequently with minimal buying effort",
+         "Unsought product, not known about or not normally thought of",
+         "Materials and parts, bought to be built into another product"],
+       correct:0,
+       explain:"*Specialty products* have unique characteristics or brand identification for which a significant group of buyers will make a **special purchase effort**. Price is highest and distribution exclusive."},
+
+      {id:"L7q10", tag:"classify", q:"Smoke alarms and pre need funeral plans are products most people never think of buying. Which class are they?",
+       options:[
+         "Unsought product, not known about or not normally thought of",
+         "Convenience product, bought frequently with minimal buying effort",
+         "Specialty product, worth a special purchase effort by the buyer",
+         "Shopping product, compared carefully on quality, price and style",
+         "Supplies and services, used up in running the business daily"],
+       correct:0,
+       explain:"*Unsought products* are ones the consumer does not know about, or knows about but does not normally think of buying. They need **aggressive advertising and personal selling**."},
+
+      {id:"L7q11", tag:"classify", q:"Highest price, exclusive distribution through only a few outlets and carefully targeted advertising. Which class?",
+       options:[
+         "Specialty products, bought with special effort by committed buyers",
+         "Shopping products, compared on suitability, quality, price and style",
+         "Convenience products, bought with a minimum of comparison effort",
+         "Unsought products, pushed hard because buyers do not seek them",
+         "Industrial products, sold directly to buyers for business use"],
+       correct:0,
+       explain:"That mix belongs to *specialty products*. Compare it with shopping products, higher price and **selective** distribution, and convenience products, low price and **widespread** distribution."},
+
+      {id:"L7q12", tag:"classify", q:"Installations and accessory equipment that aid the buyer's production or operations are called",
+       options:[
+         "Capital items, industrial goods that aid production or operations",
+         "Materials and parts, which enter the buyer's product completely",
+         "Supplies and services, the convenience products of industry",
+         "Specialty products, bought with a special effort by the buyer",
+         "Unsought products, which the buyer does not think of buying"],
+       correct:0,
+       explain:"The three industrial groups are *materials and parts*, *capital items* which are installations and accessory equipment, and *supplies and services*."},
+
+      {id:"L7q13", tag:"classify", q:"A campaign promoting a region to tourists and investors, such as 'I love New York', is",
+       options:[
+         "Place marketing, aimed at attitudes toward particular places",
+         "Person marketing, aimed at attitudes toward particular people",
+         "Organization marketing, aimed at attitudes toward an organization",
+         "Social marketing, aimed at improving wellbeing and that of society",
+         "Internal marketing, aimed at the firm's own contact employees"],
+       correct:0,
+       explain:"*Place marketing* covers activities to create, maintain or change attitudes and behavior toward particular cities, states and regions."},
+
+      {id:"L7q14", tag:"classify", q:"A campaign using commercial marketing tools to cut drink driving and improve public wellbeing is",
+       options:[
+         "Social marketing, aimed at improving wellbeing and that of society",
+         "Organization marketing, aimed at attitudes toward an organization",
+         "Place marketing, aimed at attitudes toward particular places",
+         "Person marketing, aimed at attitudes toward particular people",
+         "Interactive marketing, aimed at the moment of service delivery"],
+       correct:0,
+       explain:"*Social marketing* uses commercial marketing concepts and tools in programmes designed to influence individuals' behavior to improve their wellbeing and that of society."},
+
+      {id:"L7q15", tag:"services", q:"Which of these is NOT one of the four special service characteristics?",
+       options:[
+         "Indivisibility, the service cannot be broken into separate parts",
+         "Intangibility, the service cannot be examined before purchase",
+         "Inseparability, the service cannot be split from its provider",
+         "Variability, the quality depends on who provides the service",
+         "Perishability, the service cannot be stored for later sale"],
+       correct:0,
+       explain:"The four are *intangibility, inseparability, variability and perishability*. **Indivisibility** is invented and sounds close enough to inseparability to catch people out."},
+
+      {id:"L7q16", tag:"services", q:"Customers notice that the quality of a haircut depends on which barber cuts it, and on the day. This is",
+       options:[
+         "Variability, quality depends on who provides it and when",
+         "Inseparability, the service cannot be split from its provider",
+         "Intangibility, the service cannot be judged before purchase",
+         "Perishability, the service cannot be stored for later sale",
+         "Interactive marketing, the exchange during the encounter"],
+       correct:0,
+       explain:"*Variability* means service quality depends on **who provides it and when, where and how**. It is the characteristic that standards, training and monitoring exist to control."},
+
+      {id:"L7q17", tag:"services", q:"A barber cannot save an empty afternoon slot and sell it tomorrow. This illustrates",
+       options:[
+         "Perishability, services cannot be stored for later sale or use",
+         "Variability, quality depends on who provides it and when",
+         "Intangibility, the service cannot be judged before purchase",
+         "Inseparability, the service cannot be split from its provider",
+         "Inconsistency, the delivery differs from one time to the next"],
+       correct:0,
+       explain:"*Perishability* means services cannot be stored. An unsold seat, room or appointment is revenue that is gone, which is why matching supply and demand matters so much in services."},
+
+      {id:"L7q18", tag:"services", q:"A service is produced and consumed at the same time, with the customer present. This is",
+       options:[
+         "Inseparability, services cannot be separated from their providers",
+         "Perishability, services cannot be stored for later sale or use",
+         "Variability, quality depends on who provides it and when",
+         "Intangibility, the service cannot be judged before purchase",
+         "Internal marketing, the training of customer contact staff"],
+       correct:0,
+       explain:"*Inseparability* means the service cannot exist apart from its provider, so provider and customer both shape the outcome. Do not confuse it with **variability**, which is about quality changing between deliveries."},
+
+      {id:"L7q19", tag:"services", q:"A service firm trains and motivates its contact employees to work as a team to satisfy customers. This is",
+       options:[
+         "Internal marketing, the company directed at its own employees",
+         "Interactive marketing, employees dealing with customers directly",
+         "External marketing, the company directed at its customers",
+         "Social marketing, aimed at improving wellbeing and that of society",
+         "Organization marketing, aimed at attitudes toward the company"],
+       correct:0,
+       explain:"*Internal marketing* runs from company to employees. *External marketing* runs company to customers, and *interactive marketing* is the employee and customer meeting where the service is actually created."},
+
+      {id:"L7q20", tag:"services", q:"Service quality depends heavily on the buyer and seller interaction during the service encounter. This points to",
+       options:[
+         "Interactive marketing, the employee and customer encounter itself",
+         "Internal marketing, the company directed at its own employees",
+         "External marketing, the company directed at its customers",
+         "Place marketing, aimed at attitudes toward particular places",
+         "Person marketing, aimed at attitudes toward particular people"],
+       correct:0,
+       explain:"*Interactive marketing* is the bottom edge of the services triangle, employees and customers together. It is where the promise made by external marketing is either kept or broken."},
+
+      {id:"L7q21", tag:"decisions", q:"Which sequence gives the individual product and service decisions in order?",
+       options:[
+         "Product attributes, branding, packaging, labeling, product support services",
+         "Branding, product attributes, labeling, packaging, product support services",
+         "Packaging, labeling, product attributes, branding, product support services",
+         "Product attributes, packaging, branding, product support services, labeling",
+         "Branding, packaging, labeling, product attributes, product support services"],
+       correct:0,
+       explain:"The order is *product attributes, branding, packaging, labeling and logos, product support services*. Attributes come first because quality, features, style and design are what communicate and deliver the benefit."},
+
+      {id:"L7q22", tag:"decisions", q:"Freedom from defects and consistency in delivering a targeted level of performance describes",
+       options:[
+         "Quality consistency, the second dimension of product quality",
+         "Quality level, the performance the product is positioned to give",
+         "Product features, the tool used for differentiating the product",
+         "Product design, which adds usefulness as well as good looks",
+         "Product style, which describes the appearance of the product"],
+       correct:0,
+       explain:"Quality has two dimensions, *level*, the performance the product aims at, and *consistency*, meaning **freedom from defects** and delivering that targeted level every time."},
+
+      {id:"L7q23", tag:"decisions", q:"Which statement about style and design is correct?",
+       options:[
+         "Design adds usefulness as well as looks, style is appearance only",
+         "Style adds usefulness as well as looks, design is appearance only",
+         "Style and design both refer only to the appearance of a product",
+         "Design concerns packaging, while style concerns the brand name",
+         "Style is measured objectively, while design is judged by buyers"],
+       correct:0,
+       explain:"*Style* describes the appearance of the product, and a sensational style can grab attention without improving performance. *Design* is the larger concept, it goes to the heart of the product and **contributes to usefulness as well as looks**."},
+
+      {id:"L7q24", tag:"decisions", q:"When deciding which new features to add, a company weighs each feature's",
+       options:[
+         "Value to customers against the cost of providing it to them",
+         "Appearance to customers against the appeal of rival products",
+         "Legal protection against the chance a rival will copy it soon",
+         "Position in the line against the length of the whole product line",
+         "Contribution to brand equity against the total financial value"],
+       correct:0,
+       explain:"Features are a competitive tool for differentiating a product, and each one is assessed by weighing its *value to customers* against its *cost to the company*."},
+
+      {id:"L7q25", tag:"decisions", q:"Which decision involves designing and producing the container or wrapper for a product?",
+       options:[
+         "Packaging, which may be the last chance to influence buyers",
+         "Labeling, which identifies, describes and promotes the product",
+         "Branding, which identifies the maker or seller of the product",
+         "Product support, which augments the actual product after sale",
+         "Product design, which adds to usefulness as well as to looks"],
+       correct:0,
+       explain:"*Packaging* is the container or wrapper itself. The *label* is what sits on it, identifying the product or brand, describing attributes and promoting the brand."},
+
+      {id:"L7q26", tag:"decisions", q:"What is a product line?",
+       options:[
+         "A group of products closely related in function, buyers or price",
+         "All the product lines and items a particular seller offers for sale",
+         "The number of versions offered of each product within a line",
+         "The number of different product lines that a company carries",
+         "A group of products sold under a licensed name from another firm"],
+       correct:0,
+       explain:"A *product line* is a group of products closely related because they function in a similar manner, are sold to the same customer groups, go through the same outlets, or fall within given price ranges."},
+
+      {id:"L7q27", tag:"decisions", q:"A company adds more items within the present range of its existing line. This is",
+       options:[
+         "Line filling, adding items inside the present range of the line",
+         "Line stretching, lengthening the line beyond its current range",
+         "Brand extension, using the name in a new product category",
+         "Multibranding, adding new brand names in the same category",
+         "Line extension, adding items in the same category by name"],
+       correct:0,
+       explain:"*Line filling* adds items **within** the present range. *Line stretching* takes the line **beyond** its current range, upward, downward or both. Note that line filling is a product line decision, while line extension is a brand development decision."},
+
+      {id:"L7q28", tag:"decisions", q:"Crest toothpaste being sold in 13 different varieties is an example of product mix",
+       options:[
+         "Depth, the number of versions offered of each product",
+         "Width, the number of different product lines carried",
+         "Length, the total number of items across all the lines",
+         "Consistency, how closely related the product lines are",
+         "Stretching, lengthening a line beyond its current range"],
+       correct:0,
+       explain:"*Depth* counts versions of one product. *Width* counts lines, *length* counts total items, and *consistency* measures how closely related the lines are in end use, production or distribution."},
+
+      {id:"L7q29", tag:"branding", q:"How is a brand defined?",
+       options:[
+         "A name, term, sign, symbol or design identifying the seller",
+         "The differential effect of knowing the name on customer response",
+         "The total financial value of the name on the balance sheet",
+         "A group of products closely related in function and price range",
+         "The container or wrapper designed and produced for a product"],
+       correct:0,
+       explain:"A *brand* is a name, term, sign, symbol or design, or a combination of these, that identifies the maker or seller. The second and third options define **brand equity** and **brand value**."},
+
+      {id:"L7q30", tag:"branding", q:"What is brand equity?",
+       options:[
+         "The differential effect of knowing the brand on customer response",
+         "The total financial value of the brand as an asset of the firm",
+         "The number of product lines sold under one single brand name",
+         "The share of the market that the brand currently holds in value",
+         "The amount the company spends on advertising the brand yearly"],
+       correct:0,
+       explain:"*Brand equity* is the differential effect that knowing the brand name has on customer response to the product or its marketing. *Brand value* is the separate idea, the total **financial** value of the brand."},
+
+      {id:"L7q31", tag:"branding", q:"Which sequence gives the four major brand strategy decisions in order?",
+       options:[
+         "Brand positioning, brand name selection, brand sponsorship, brand development",
+         "Brand name selection, brand positioning, brand development, brand sponsorship",
+         "Brand sponsorship, brand positioning, brand name selection, brand development",
+         "Brand positioning, brand sponsorship, brand development, brand name selection",
+         "Brand development, brand name selection, brand positioning, brand sponsorship"],
+       correct:0,
+       explain:"Order, *brand positioning*, then *brand name selection*, then *brand sponsorship*, then *brand development*. Positioning comes first because it decides what the name and everything after it must carry."},
+
+      {id:"L7q32", tag:"branding", q:"Which is the lowest and weakest level on which a brand can be positioned?",
+       options:[
+         "Attributes, because competitors can copy them easily",
+         "Benefits, because buyers care what attributes do for them",
+         "Beliefs and values, because they engage buyers emotionally",
+         "Brand equity, because it is measured by customer response",
+         "Brand value, because it is only a financial calculation"],
+       correct:0,
+       explain:"*Attributes* are the lowest level, easily copied and not what customers really care about. *Benefits* sit above them, and *beliefs and values* are the strongest level where the best brands operate."},
+
+      {id:"L7q33", tag:"branding", q:"Which of these is NOT a desirable quality for a brand name?",
+       options:[
+         "Difficult to extend into other product categories later",
+         "Easy to pronounce, to recognise and to remember well",
+         "Capable of registration and of legal protection in law",
+         "Translatable for use across the whole global economy",
+         "Suggestive of the benefits and qualities of the product"],
+       correct:0,
+       explain:"A good brand name should be *extendable*, not hard to extend. The six qualities are suggests benefits and qualities, easy to pronounce, recognize and remember, distinctive, extendable, translatable, and capable of registration and legal protection."},
+
+      {id:"L7q34", tag:"branding", q:"Costco's Kirkland range, created and owned by the retailer itself, is an example of a",
+       options:[
+         "Private brand, owned by a retailer or by a wholesaler",
+         "Manufacturer brand, owned by the maker of the product",
+         "Licensed brand, rented from another firm for a set fee",
+         "Co brand, combining two firms' names on one product",
+         "Brand extension, an existing name in a new category"],
+       correct:0,
+       explain:"A *private brand*, also called a store brand, is created and owned by a reseller. Retailers like it because they control what gets stocked, where it sits and how it is priced."},
+
+      {id:"L7q35", tag:"branding", q:"Milka and Oreo appearing together on one chocolate bar is an example of",
+       options:[
+         "Co branding, two firms' established names on one product",
+         "Licensing, renting a name or character for an agreed fee",
+         "Multibranding, several of a firm's brands in one category",
+         "Brand extension, an existing name used in a new category",
+         "Line extension, extra versions under the same brand name"],
+       correct:0,
+       explain:"*Co branding* puts two established brand names of **different companies** on the same product. Licensing is different, one firm pays to use a name or character it does not own."},
+
+      {id:"L7q36", tag:"branding", q:"A soap brand launches a shampoo under the same well known name. Which brand development strategy is this?",
+       options:[
+         "Brand extension, an existing name used in a new category",
+         "Line extension, extra versions within the same category",
+         "Multibranding, extra brand names in the same category",
+         "New brands, a new name created for a new category",
+         "Co branding, two firms' names shown on one product"],
+       correct:0,
+       explain:"Existing brand name plus **new** product category is a *brand extension*. Keep the matrix in mind, the two questions are whether the name is new and whether the category is new."},
+
+      {id:"L7q37", tag:"branding", q:"A cereal company adds new flavours and pack sizes under its existing cereal brand. This is",
+       options:[
+         "Line extension, extra items within the same product category",
+         "Brand extension, an existing name used in a new category",
+         "Multibranding, extra brand names inside the same category",
+         "New brands, a fresh name created for a new product category",
+         "Private branding, a brand owned by the retailer who sells it"],
+       correct:0,
+       explain:"Existing brand name plus **existing** category is a *line extension*, new flavours, forms, colours, ingredients or pack sizes. If the firm instead launched a second cereal brand of its own, that would be **multibranding**."},
+
+      {id:"L7q38", tag:"casework", q:"Four Seasons cut its core operating standards from 800 to 270 and allows local exceptions. Which service characteristic is this managing?",
+       options:[
+         "Variability, since quality otherwise depends on who delivers it",
+         "Perishability, since unsold rooms cannot be stored for later",
+         "Intangibility, since the service cannot be judged in advance",
+         "Inseparability, since the service needs the guest to be present",
+         "Social marketing, since the standards improve guest wellbeing"],
+       correct:0,
+       explain:"Standards, training and auditing all exist to control *variability*, the fact that service quality depends on who provides it and when, where and how. The cut from 800 to 270 kept the control while removing rules that made no local sense."},
+
+      {id:"L7q39", tag:"casework", q:"Four Seasons says it is 'not a cookie cutter company' unlike McDonald's, yet keeps the same operating process everywhere. This is",
+       options:[
+         "Universal standards for what is delivered, local freedom for how",
+         "Universal standards for how it is delivered, local freedom for what",
+         "Full adaptation of every standard to each national market served",
+         "Full standardisation of both the service and its local delivery",
+         "A gradual move away from standards toward individual judgement"],
+       correct:0,
+       explain:"The case calls this *diversity and singularity*. The process and the minimum standards are the same everywhere, 24 hour room service, a clean room, an engaging staff, while the **style, decor and manner** are shaped by the local culture."},
+
+      {id:"L7q40", tag:"casework", q:"Four Seasons argues intelligent service cannot be scripted and that the distance between employee and guest must be small. Which idea does this support?",
+       options:[
+         "Internal marketing, since the staff must be able to adapt and anticipate",
+         "External marketing, since the promise must be advertised to guests",
+         "Perishability, since unused service capacity disappears each night",
+         "Line filling, since more service options are added within the range",
+         "Brand licensing, since the Four Seasons name is used by others"],
+       correct:0,
+       explain:"If the service cannot be scripted, the firm has to *recruit, train and motivate* employees who can adapt and anticipate, which is **internal marketing**. The standards set the floor, the people supply everything above it."}
+    ],
+
+    recall:[
+      {prompt:"Name the three levels of a product and say what belongs to each, then apply them to a single example of your choice.",
+       answer:"Core customer value, what the buyer is really buying, the problem solving benefit. Actual product, where that benefit becomes real, through quality level, features, design, brand name and packaging. Augmented product, the extra services and benefits around it, delivery and credit, after sale service, warranty and product support. Example, a smartwatch. Core, health, connection and reassurance. Actual, the sensor accuracy, screen, strap design, the brand name and the box. Augmented, the two year warranty, free delivery, the app support and the repair service."},
+      {prompt:"List the four classes of consumer product and give the buying behaviour, price, distribution and promotion of each.",
+       answer:"Convenience, bought frequently and immediately with minimum comparison, low price, widespread convenient distribution, mass promotion by the producer. Shopping, bought less often and compared carefully on suitability, quality, price and style, higher price, selective distribution with fewer outlets, advertising and personal selling by producer and retailer. Specialty, unique characteristics or brand identification that justify a special purchase effort, highest price, exclusive distribution through only a few outlets, carefully targeted advertising. Unsought, the buyer does not know about it or does not think of buying it, price and distribution vary, aggressive advertising and personal selling."},
+      {prompt:"Name the four service characteristics, define each in one line, and give one marketing implication for each.",
+       answer:"Intangibility, services cannot be seen, tasted, felt, heard or smelled before purchase, so the firm must make the quality tangible through signals such as premises, staff and equipment. Inseparability, services cannot be separated from their providers, so provider and customer both affect the result and the encounter must be managed. Variability, quality depends on who provides them and when, where and how, so firms use standards, training, and satisfaction monitoring. Perishability, services cannot be stored for later sale, so supply and demand must be matched, since an empty seat or room is lost revenue."},
+      {prompt:"Give the five individual product and service decisions in order, and say what each one covers.",
+       answer:"1 Product attributes, quality with its level and consistency, features, style and design. 2 Branding, the name, term, sign, symbol or design identifying the seller. 3 Packaging, designing and producing the container or wrapper. 4 Labeling and logos, identifying the product or brand, describing attributes, promoting the brand. 5 Product support services, the services that augment the actual product, such as help lines, maintenance and repair."},
+      {prompt:"Reconstruct the brand development matrix. Name the four strategies, say what makes each one different, and give an example of each.",
+       answer:"The matrix crosses brand name, existing or new, with product category, existing or new. Existing name plus existing category is a line extension, for example new flavours or pack sizes of the same cereal. Existing name plus new category is a brand extension, for example a soap brand launching shampoo. New name plus existing category is multibranding, extra brands in a category the firm is already in, with the risk that each holds only a small share. New name plus new category is new brands, used when existing names are losing power or the firm enters a category where none of its names fit."},
+      {prompt:"Using the Four Seasons case, explain how the company manages service variability while still adapting to local markets, and which service characteristics its approach addresses.",
+       answer:"Variability is controlled by the seven service culture standards expected of all staff everywhere, SMILE, EYE, RECOGNITION, VOICE, INFORMED, CLEAN, EVERYONE, plus 270 core worldwide operating standards cut down from 800 in 1998, with external and internal auditors checking performance. Adaptation is preserved because exceptions are allowed where they make local sense, the coffee pot standard was changed in France, uniforms differ between Bali and Chicago, and the standards are written to set minimum expectations rather than fix every detail, so staff are told to go beyond them. The approach addresses variability most directly, inseparability since the employee and guest create the service together and the distance between them must be small, and intangibility through tangible cues such as custom mattresses and marble bathrooms. Internal marketing underpins all of it, because intelligent service cannot be scripted and depends on the staff."}
+    ]
+  }
+
+  /* ========================= TEMPLATE, COPY FOR L8 =========================
+  ,L8:{
+    title:"Pricing",
+    lecture:"Lecture 8",
+    chapter:"Chapter 10",
+    caseName:"MSC Cruises",
+    unlocked:true,
     recap:[ {heading:"", c:"c-blue", items:[ {t:'def', term:'', text:''} ]} ],
-    mcq:[ {id:"L7q01", tag:"npd", q:"", options:["","","","",""], correct:0, explain:""} ],
+    mcq:[ {id:"L8q01", tag:"product", q:"", options:["","","","",""], correct:0, explain:""} ],
     recall:[ {prompt:"", answer:""} ]
   }
   ========================================================================= */
@@ -1399,6 +1956,22 @@ function recapItem(it, hue){
       `<div class="tcell${i===0?' tfirst':''}" data-label="${esc(it.head[i])}">${fmt(cell)}</div>`).join("")).join("");
     return `<div class="rtable" style="--cols:${cols}">${head}${body}</div>`;
   }
+  if(it.t === 'quad'){
+    const cell = c => `<div class="qcell"><span class="qname">${esc(c.name)}</span><span class="qnote">${fmt(c.note)}</span></div>`;
+    return `<div class="quadwrap">
+      <div class="quadtop mono">${esc(it.xlabel)}</div>
+      <div class="quadgrid">
+        <div class="qhead mono"></div>
+        <div class="qhead mono">${esc(it.xheads[0])}</div>
+        <div class="qhead mono">${esc(it.xheads[1])}</div>
+        <div class="qhead mono qside">${esc(it.yheads[0])}</div>
+        ${it.cells[0].map(cell).join("")}
+        <div class="qhead mono qside">${esc(it.yheads[1])}</div>
+        ${it.cells[1].map(cell).join("")}
+      </div>
+      <div class="quadfoot mono">${esc(it.ylabel)} runs down the left</div>
+    </div>`;
+  }
   if(it.t === 'matrix'){
     const cells = [
       ["More benefits","More for more","More for the same","More for less",["win","win","win"]],
@@ -1481,6 +2054,24 @@ function viewRecap(){
         font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;}
       .tcell.tfirst{margin-top:10px;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);}
     }
+    .quadwrap{margin:6px 0 16px;}
+    .quadtop{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c);
+      font-weight:700;margin-bottom:6px;text-align:center;}
+    .quadgrid{display:grid;grid-template-columns:auto 1fr 1fr;gap:5px;align-items:stretch;}
+    .qhead{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--base1);
+      font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;}
+    .qhead.qside{writing-mode:horizontal-tb;max-width:74px;color:var(--c);}
+    .qcell{background:color-mix(in srgb,var(--c) 10%,transparent);
+      border:1px solid color-mix(in srgb,var(--c) 32%,transparent);border-radius:8px;
+      padding:11px 12px;display:flex;flex-direction:column;gap:3px;}
+    .qname{font-weight:700;color:var(--strong);font-size:.88rem;}
+    .qnote{font-size:.78rem;color:var(--text);line-height:1.35;}
+    .quadfoot{font-size:.68rem;color:var(--base1);margin-top:6px;}
+    @media(max-width:620px){
+      .quadgrid{grid-template-columns:1fr;}
+      .qhead:empty{display:none;}
+      .qhead:not(.qside){display:none;}
+    }
     .matrix{margin:6px 0 10px;}
     .mrow{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:6px;margin-bottom:6px;}
     .mhead{font-size:.72rem;color:var(--head);display:flex;align-items:center;font-weight:700;}
@@ -1530,9 +2121,15 @@ function viewQuiz(){
       else if(real === S.choice) cls += " wrongpick";
       else cls += " dim";
     }
+    /* The state is spelled out in words, not left to colour alone, which also
+       keeps it readable in dark mode where Solarized green reads as olive. */
+    let tag = "";
+    if(S.answered && real === q.correct) tag = `<span class="otag good mono">correct</span>`;
+    else if(S.answered && real === S.choice) tag = `<span class="otag bad mono">your answer</span>`;
     return `<button class="${cls}" data-choice="${d}">
       <span class="okey mono">${String.fromCharCode(65+d)}</span>
       <span class="otext">${esc(q.options[real])}</span>
+      ${tag}
     </button>`;
   }).join("");
 
@@ -1563,7 +2160,13 @@ function viewQuiz(){
     .opt.right .okey{color:var(--green);}
     .opt.wrongpick{background:color-mix(in srgb,var(--red) 12%,transparent);border-color:var(--red);}
     .opt.wrongpick .okey{color:var(--red);}
-    .opt.dim{opacity:.5;}
+    .opt.dim{opacity:.55;}
+    .otext{flex:1;}
+    .otag{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+      padding:3px 7px;border-radius:4px;white-space:nowrap;align-self:center;}
+    .otag.good{background:var(--green);color:#fdf6e3;}
+    .otag.bad{background:var(--red);color:#fdf6e3;}
+    .opt.right{box-shadow:inset 0 0 0 1px var(--green);}
     .fb{margin-top:16px;border-radius:10px;padding:14px 16px;}
     .fb.good{background:color-mix(in srgb,var(--green) 12%,transparent);border:1px solid color-mix(in srgb,var(--green) 40%,transparent);}
     .fb.bad{background:color-mix(in srgb,var(--red) 10%,transparent);border:1px solid color-mix(in srgb,var(--red) 40%,transparent);}
