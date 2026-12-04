@@ -988,6 +988,44 @@
         .lead-sub { display: block; white-space: nowrap; min-height: 1.25em; transition: opacity .13s ease, filter .13s ease, transform .13s ease; }
         .lead-sub.swap { opacity: 0; filter: blur(6px); transform: translateY(3px); }
         @media (prefers-reduced-motion: reduce) { .lead-sub { transition: none; } }
+
+        /* Marketing II Script joins the active row: second child, so the Past row shifts down one slot. */
+        .button-group > .btn:nth-child(1) { animation-delay: calc(var(--o) + 0.65s); }
+        .button-group > .btn:nth-child(2) { animation-delay: calc(var(--o) + 0.72s); }
+        .button-group > .divider { animation-delay: calc(var(--o) + 0.8s); }
+        .button-group > .btn:nth-child(4) { animation-delay: calc(var(--o) + 0.87s); }
+        .button-group > .btn:nth-child(5) { animation-delay: calc(var(--o) + 0.94s); }
+        .button-group > .btn:nth-child(6) { animation-delay: calc(var(--o) + 1.01s); }
+        .button-group > .btn:nth-child(7) { animation-delay: calc(var(--o) + 1.08s); }
+        .button-group > .btn:nth-child(8) { animation-delay: calc(var(--o) + 1.15s); }
+
+        /* Liquid glass tooltip. */
+        .glass-tip {
+            --tint: 110, 231, 183;
+            position: fixed; left: 0; top: 0; z-index: 60;
+            pointer-events: none; white-space: nowrap;
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.82rem; font-weight: 600; line-height: 1; letter-spacing: 0.03em;
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.08) 55%, rgba(255,255,255,0.12) 100%),
+                radial-gradient(120% 170% at 50% 130%, rgba(var(--tint), 0.45) 0%, transparent 70%);
+            -webkit-backdrop-filter: blur(16px) saturate(220%) brightness(1.12);
+            backdrop-filter: blur(16px) saturate(220%) brightness(1.12);
+            box-shadow:
+                inset 0 2px 1px rgba(255, 255, 255, 0.6),
+                inset 0 -3px 8px rgba(255, 255, 255, 0.12),
+                0 12px 30px rgba(0, 0, 0, 0.4),
+                0 0 26px rgba(var(--tint), 0.28);
+            opacity: 0; filter: blur(4px);
+            transform: translateY(-6px) scale(0.9);
+            transition: opacity .22s ease, filter .22s ease, transform .45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .glass-tip.on { opacity: 1; filter: blur(0); transform: none; }
+        @media (prefers-reduced-motion: reduce) { .glass-tip { transition: none; } }
         /* Fixed two line heading: the course name always sits on its own line, so a long name never re-wraps and moves the page. */
         .lead { white-space: nowrap; font-size: clamp(0.9rem, 4.6vw, 1.4rem); }
     </style>
@@ -1003,6 +1041,7 @@
         
         <div class="button-group">
             <a href="marketing-2.html" class="btn btn-law">Marketing II</a>
+            <a href="marketing-2-script.html" class="btn btn-law" data-tip="Check it out">Marketing II Script</a>
             <div class="divider" aria-hidden="true"><span>Past</span></div>
             <a href="math.html" class="btn btn-law btn-done" title="Midterm done">Math I</a>
             <a href="operations-management.html" class="btn btn-law btn-done" title="Midterm done">Operations Management I</a>
@@ -1146,6 +1185,36 @@
                 b.addEventListener('mouseleave', function () { show(def); });
                 b.addEventListener('blur', function () { show(def); });
             });
+        })();
+
+        // Glass tooltip for any element with data-tip.
+        (function () {
+            var tip = document.createElement('div');
+            tip.className = 'glass-tip';
+            tip.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(tip);
+            var canHover = window.matchMedia && matchMedia('(hover: hover)').matches;
+            function show(el) {
+                tip.textContent = el.getAttribute('data-tip');
+                var tint = getComputedStyle(el).getPropertyValue('--tint');
+                if (tint) tip.style.setProperty('--tint', tint);
+                var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+                var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+                var y = r.bottom + 12;
+                if (y + h > window.innerHeight - 8) y = r.top - h - 14;
+                tip.style.left = x + 'px';
+                tip.style.top = y + 'px';
+                tip.classList.add('on');
+            }
+            function hide() { tip.classList.remove('on'); }
+            [].forEach.call(document.querySelectorAll('[data-tip]'), function (el) {
+                el.addEventListener('mouseenter', function () { if (canHover) show(el); });
+                el.addEventListener('focus', function () { show(el); });
+                el.addEventListener('mouseleave', hide);
+                el.addEventListener('blur', hide);
+                el.addEventListener('click', hide);
+            });
+            window.addEventListener('scroll', hide, { passive: true });
         })();
 
         // Light follows the pointer across glass.

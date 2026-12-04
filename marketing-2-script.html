@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Customer Value Papers, Lectures 5 to 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --base03:#002b36; --base02:#073642; --base01:#586e75; --base00:#657b83;
+  --base0:#839496;  --base1:#93a1a1;  --base2:#eee8d5;  --base3:#fdf6e3;
+  --yellow:#b58900; --orange:#cb4b16; --red:#dc322f; --magenta:#d33682;
+  --violet:#6c71c4; --blue:#268bd2;   --cyan:#2aa198; --green:#859900;
+  --bg:var(--base3); --panel:#fffdf6; --panel2:var(--base2);
+  --text:#5a6e75; --body:#4a5f66; --head:var(--base01); --strong:var(--base02);
+  --line:#e6ddc4; --rule:#d9cfb4;
+  --shadow:0 1px 2px rgba(0,43,54,.05),0 8px 24px rgba(0,43,54,.05);
+  --tint:14%;
+}
+body.dark{
+  color-scheme:dark;
+  --bg:var(--base03); --panel:#06303a; --panel2:var(--base02);
+  --text:var(--base0); --body:#93a1a1; --head:var(--base1); --strong:var(--base2);
+  --line:#0f4454; --rule:#124c5d;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.22);
+  --tint:22%;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--body);
+  font-family:'Newsreader',Georgia,serif;font-size:19px;line-height:1.72;
+  -webkit-font-smoothing:antialiased;}
+button{font-family:'Inter',sans-serif;color:inherit;border:none;background:none;cursor:pointer;}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;}
+.ui{font-family:'Inter',system-ui,sans-serif;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--cyan);z-index:50;}
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.topbar .inner{max-width:860px;margin:0 auto;padding:9px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--base1);}
+.themebtn{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--head);background:var(--panel);}
+.themebtn:hover{border-color:var(--cyan);color:var(--cyan);}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px 110px;}
+
+.masthead{padding:52px 0 32px;border-bottom:3px double var(--rule);margin-bottom:36px;}
+.masthead .eyebrow{font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:16px;}
+h1{font-family:'Newsreader',serif;font-weight:600;font-size:3rem;line-height:1.05;letter-spacing:-.02em;
+  color:var(--strong);margin:0 0 15px;}
+.standfirst{font-size:1.2rem;line-height:1.6;color:var(--text);font-style:italic;margin:0 0 20px;}
+.byline{font-family:'Inter',sans-serif;font-size:.76rem;color:var(--base1);display:flex;flex-wrap:wrap;gap:7px 18px;
+  padding-top:15px;border-top:1px solid var(--line);}
+.byline b{color:var(--head);font-weight:600;}
+
+.howto{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px 19px;margin:0 0 38px;
+  font-family:'Inter',sans-serif;font-size:.83rem;line-height:1.6;color:var(--text);box-shadow:var(--shadow);}
+.howto h4,.toc h4{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--base1);margin:0 0 10px;font-weight:700;}
+.howto ul{margin:0;padding-left:17px;}
+.howto li{margin-bottom:5px;}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c,var(--cyan));margin-right:4px;}
+
+.toc{margin:0 0 48px;}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc;}
+.toc li{counter-increment:toc;border-bottom:1px solid var(--line);}
+.toc a{display:flex;gap:11px;align-items:baseline;padding:8px 2px;text-decoration:none;color:var(--head);
+  font-family:'Inter',sans-serif;font-size:.87rem;}
+.toc a:hover{color:var(--cyan);}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:'JetBrains Mono',monospace;
+  font-size:.66rem;color:var(--c,var(--cyan));font-weight:700;}
+.toc .part{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--base1);margin:16px 0 5px;}
+
+.partbreak{margin:66px 0 36px;padding:24px 0 0;border-top:3px double var(--rule);}
+.partbreak .plabel{font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--c);font-weight:700;margin-bottom:9px;}
+.partbreak h2{font-family:'Newsreader',serif;font-weight:600;font-size:2.1rem;line-height:1.1;
+  color:var(--strong);margin:0 0 11px;letter-spacing:-.015em;}
+.partbreak .pdek{font-size:1.05rem;font-style:italic;color:var(--text);margin:0;}
+
+h3.sec{font-family:'Newsreader',serif;font-weight:600;font-size:1.4rem;line-height:1.22;color:var(--strong);
+  margin:44px 0 6px;letter-spacing:-.01em;scroll-margin-top:68px;}
+h3.sec .num{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--c);font-weight:700;
+  display:block;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;}
+h4.sub{font-family:'Inter',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--c);margin:30px 0 9px;}
+p{margin:0 0 19px;}
+.lede::first-letter{float:left;font-family:'Newsreader',serif;font-size:3.4rem;line-height:.82;font-weight:600;
+  color:var(--c);padding:6px 10px 0 0;}
+strong{color:var(--strong);font-weight:600;}
+
+.kw{background:color-mix(in srgb,var(--c,var(--cyan)) var(--tint),transparent);
+  color:var(--c,var(--cyan));font-weight:600;border-radius:4px;padding:1px 5px;}
+.term{font-weight:700;color:var(--strong);background:color-mix(in srgb,var(--c) var(--tint),transparent);
+  border-radius:4px;padding:1px 6px;}
+
+.bridge{margin:40px 0;padding:18px 22px;border-left:3px solid var(--base1);background:color-mix(in srgb,var(--base1) 7%,transparent);
+  border-radius:0 9px 9px 0;font-style:italic;font-size:1.02rem;color:var(--text);}
+.bridge p{margin:0;}
+.bridge .blab{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--base1);font-style:normal;font-weight:700;display:block;margin-bottom:7px;}
+
+.box{border-radius:11px;padding:15px 17px;margin:26px 0;font-family:'Inter',sans-serif;font-size:.86rem;line-height:1.6;}
+.box .blab{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:700;display:block;margin-bottom:8px;}
+.box p{margin:0 0 8px;}
+.box p:last-child{margin:0;}
+.box.hook{background:color-mix(in srgb,var(--yellow) 11%,transparent);border:1px solid color-mix(in srgb,var(--yellow) 42%,transparent);}
+.box.hook .blab{color:var(--yellow);}
+.box.trap{background:color-mix(in srgb,var(--red) 9%,transparent);border:1px solid color-mix(in srgb,var(--red) 42%,transparent);}
+.box.trap .blab{color:var(--red);}
+.box.exam{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cyan);box-shadow:var(--shadow);}
+.box.exam .blab{color:var(--cyan);}
+.box.fin{background:color-mix(in srgb,var(--green) 9%,transparent);border:1px solid color-mix(in srgb,var(--green) 38%,transparent);}
+.box.fin .blab{color:var(--green);}
+.box.lens{background:color-mix(in srgb,var(--violet) 8%,transparent);border:1px solid color-mix(in srgb,var(--violet) 40%,transparent);}
+.box.lens .blab{color:var(--violet);}
+.lensq{margin:0 0 15px;padding-left:30px;position:relative;}
+.lensq:last-child{margin-bottom:0;}
+.lensq .n{position:absolute;left:0;top:1px;font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;
+  color:var(--c,var(--violet));border:1px solid color-mix(in srgb,var(--c,var(--violet)) 45%,transparent);
+  border-radius:4px;width:19px;height:19px;display:flex;align-items:center;justify-content:center;}
+.lensq q{font-weight:650;color:var(--ink);quotes:none;display:block;margin-bottom:3px;}
+
+figure{margin:30px 0;}
+figcaption{font-family:'Inter',sans-serif;font-size:.75rem;color:var(--base1);margin-top:9px;line-height:1.5;}
+figcaption b{color:var(--head);}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.chain .node{background:color-mix(in srgb,var(--c) var(--tint),transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);
+  color:var(--c);font-family:'Inter',sans-serif;font-weight:600;font-size:.78rem;padding:7px 11px;border-radius:7px;}
+.chain .arw{color:var(--base1);font-family:'JetBrains Mono',monospace;}
+.grid{display:grid;gap:5px;}
+.cell{border-radius:7px;padding:9px 11px;font-family:'Inter',sans-serif;font-size:.78rem;line-height:1.4;}
+.cell.h{background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);font-weight:700;
+  font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;}
+.cell.b{background:color-mix(in srgb,var(--c) 7%,transparent);}
+.cell.b b{color:var(--strong);}
+.cell.win{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 40%,transparent);font-weight:600;text-align:center;}
+.cell.mid{background:color-mix(in srgb,var(--yellow) 16%,transparent);color:var(--yellow);border:1px solid color-mix(in srgb,var(--yellow) 40%,transparent);font-weight:600;text-align:center;}
+.cell.lose{background:color-mix(in srgb,var(--red) 11%,transparent);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 35%,transparent);font-weight:600;text-align:center;}
+.cell.ax{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--base1);display:flex;align-items:center;justify-content:center;text-align:center;}
+.band{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px;align-items:stretch;}
+.band .edge{border-radius:8px;padding:12px;text-align:center;font-family:'Inter',sans-serif;font-size:.79rem;}
+.band .floor{background:color-mix(in srgb,var(--blue) 13%,transparent);border:1px solid color-mix(in srgb,var(--blue) 40%,transparent);color:var(--blue);}
+.band .ceil{background:color-mix(in srgb,var(--red) 11%,transparent);border:1px solid color-mix(in srgb,var(--red) 40%,transparent);color:var(--red);}
+.band .mid2{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:'Inter',sans-serif;font-size:.76rem;text-align:center;}
+.band b{display:block;font-size:.84rem;margin-bottom:3px;color:inherit;}
+
+.casewrap{margin:42px 0 0;padding:26px 23px;background:var(--panel);border:1px solid var(--line);
+  border-left:5px solid var(--magenta);border-radius:13px;box-shadow:var(--shadow);}
+.casewrap .clab{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--magenta);font-weight:700;margin-bottom:8px;}
+.casewrap h3{font-family:'Newsreader',serif;font-size:1.5rem;font-weight:600;color:var(--strong);margin:0 0 13px;line-height:1.16;}
+.casewrap p:last-child{margin-bottom:0;}
+
+.trail{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.04em;color:var(--base1);
+  border-top:1px solid var(--line);padding-top:8px;margin:28px 0 0;}
+.endnote{margin-top:60px;padding-top:24px;border-top:3px double var(--rule);font-family:'Inter',sans-serif;
+  font-size:.84rem;color:var(--text);line-height:1.62;}
+.endnote h4{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--base1);margin:0 0 10px;font-weight:700;}
+
+@media(max-width:640px){
+  body{font-size:18px;}
+  h1{font-size:2.2rem;}
+  .partbreak h2{font-size:1.7rem;}
+  .grid.resp{grid-template-columns:1fr!important;}
+  .band{grid-template-columns:1fr;}
+  .cell.ax{justify-content:flex-start;}
+}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--text:#222;--body:#1a1a1a;--strong:#000;--head:#000;--line:#ccc;--rule:#999;--tint:12%;}
+  body{font-size:10.5pt;line-height:1.5;}
+  .topbar,#bar,.themebtn,.toc{display:none!important;}
+  .wrap{max-width:100%;padding:0;}
+  h1{font-size:23pt;}
+  .partbreak{page-break-before:always;}
+  h3.sec{page-break-after:avoid;}
+  .box,figure,.casewrap,.bridge{page-break-inside:avoid;}
+  a{color:inherit;text-decoration:none;}
+  @page{size:A4;margin:18mm 16mm;}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="topbar"><div class="inner">
+  <span class="kicker">Principles of Marketing · Midterm 2 · Lectures 5 to 8</span>
+  <button class="themebtn" id="themeBtn">Solarized light</button>
+</div></div>
+
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow">The Customer Value Papers</div>
+  <h1>Four decisions that turn an idea into money</h1>
+  <p class="standfirst">Your whole midterm is one argument told in four moves. Choose whose problem you are solving. Build something that solves it. Decide what the thing actually is. Then work out how much of the value you created you get to keep.</p>
+  <div class="byline">
+    <span><b>Covering</b> Lectures 5, 6, 7 and 8 in full</span>
+    <span><b>Chapters</b> 7, 9, 8 and 10</span>
+    <span><b>Cases</b> Virgin America, Bose, Four Seasons, MSC Cruises</span>
+    <span><b>Reading time</b> about 70 minutes</span>
+  </div>
+</header>
+
+<div class="howto ui">
+  <h4>How to read this</h4>
+  <ul>
+    <li><span class="kw" style="--c:var(--cyan)">Highlighted phrases</span> are the exact wording from the slides. Nothing examinable has been summarised away, it has been woven into the argument instead of listed.</li>
+    <li>Colour carries meaning, the same meaning as in your quiz engine:
+      <span class="swatch" style="--c:var(--blue)"></span>core concepts,
+      <span class="swatch" style="--c:var(--cyan)"></span>process and order,
+      <span class="swatch" style="--c:var(--green)"></span>criteria and rules,
+      <span class="swatch" style="--c:var(--orange)"></span>stages and types,
+      <span class="swatch" style="--c:var(--violet)"></span>strategy choices,
+      <span class="swatch" style="--c:var(--magenta)"></span>case work,
+      <span class="swatch" style="--c:var(--red)"></span>exam traps.</li>
+    <li>Each part is deliberately written in a different shape, an argument, a funnel, a dissection and a negotiation, so four lectures in one sitting do not blur into one another.</li>
+    <li>Section trails name the slides absorbed, so you can audit it against your decks. It prints cleanly on A4 with your browser's own print command.</li>
+  </ul>
+</div>
+
+<nav class="toc">
+  <h4>Contents</h4>
+  <div class="part">Part one · Lecture 5 · Chapter 7 · Choosing the market</div>
+  <ol>
+    <li style="--c:var(--cyan)"><a href="#s1">The two questions every strategy answers</a></li>
+    <li style="--c:var(--blue)"><a href="#s2">Cutting the market apart</a></li>
+    <li style="--c:var(--green)"><a href="#s3">Five tests a segment has to pass</a></li>
+    <li style="--c:var(--orange)"><a href="#s4">How wide to aim</a></li>
+    <li style="--c:var(--violet)"><a href="#s5">Owning a place in the mind</a></li>
+    <li style="--c:var(--magenta)"><a href="#c1">Case: the airline that refused to fight on price</a></li>
+  </ol>
+  <div class="part">Part two · Lecture 6 · Chapter 9 · Building the asset</div>
+  <ol start="7">
+    <li style="--c:var(--blue)"><a href="#s7">Buy it, or build it</a></li>
+    <li style="--c:var(--cyan)"><a href="#s8">Eight gates, and the money behind them</a></li>
+    <li style="--c:var(--blue)"><a href="#s9">Deal flow, and the three words people confuse</a></li>
+    <li style="--c:var(--green)"><a href="#s10">How the work is organised</a></li>
+    <li style="--c:var(--orange)"><a href="#s11">The holding period</a></li>
+    <li style="--c:var(--violet)"><a href="#s12">Playing each stage</a></li>
+    <li style="--c:var(--magenta)"><a href="#c2">Case: the company that did not ask</a></li>
+  </ol>
+  <div class="part">Part three · Lecture 7 · Chapter 8 · What the thing actually is</div>
+  <ol start="14">
+    <li style="--c:var(--blue)"><a href="#s14">Three layers, from the inside out</a></li>
+    <li style="--c:var(--orange)"><a href="#s15">Sorting the shelf</a></li>
+    <li style="--c:var(--green)"><a href="#s16">When the product is a performance</a></li>
+    <li style="--c:var(--cyan)"><a href="#s17">Five decisions, one at a time</a></li>
+    <li style="--c:var(--cyan)"><a href="#s18">Lines, and the mix above them</a></li>
+    <li style="--c:var(--violet)"><a href="#s19">The asset that does not appear on the factory floor</a></li>
+    <li style="--c:var(--magenta)"><a href="#c3">Case: 270 rules and the freedom inside them</a></li>
+  </ol>
+  <div class="part">Part four · Lecture 8 · Chapter 10 · Capturing the value</div>
+  <ol start="21">
+    <li style="--c:var(--blue)"><a href="#s21">The only element that brings money in</a></li>
+    <li style="--c:var(--violet)"><a href="#s22">Three ways to set a price, and one of them is backwards</a></li>
+    <li style="--c:var(--green)"><a href="#s23">Everything else pressing on the number</a></li>
+    <li style="--c:var(--orange)"><a href="#s24">New products, portfolios and adjustments</a></li>
+    <li style="--c:var(--cyan)"><a href="#s25">Moving the price, and surviving someone else moving theirs</a></li>
+    <li style="--c:var(--magenta)"><a href="#c4">Case: the cheapest cabin on the ship</a></li>
+  </ol>
+  <div class="part">Closing</div>
+  <ol start="27">
+    <li style="--c:var(--cyan)"><a href="#s27">The whole argument on one page</a></li>
+  </ol>
+</nav>
+
+<!-- =================== PART ONE =================== -->
+<section class="partbreak" style="--c:var(--blue)">
+  <div class="plabel">Part one · Lecture 5 · Chapter 7</div>
+  <h2>Choosing the market</h2>
+  <p class="pdek">Segmentation, targeting, differentiation, positioning. Four words that are really only two decisions.</p>
+</section>
+
+<h3 class="sec" id="s1" style="--c:var(--cyan)"><span class="num">Section one</span>The two questions every strategy answers</h3>
+
+<p class="lede" style="--c:var(--cyan)">Strip marketing strategy of its vocabulary and two questions remain. <strong>Which customers will we serve?</strong> And <strong>how will we serve them?</strong> Everything in Lecture 5 answers one or the other, and the four famous steps are those two questions split in half again.</p>
+
+<p>The first is answered by <span class="kw" style="--c:var(--blue)">segmentation</span>, dividing the market up, then <span class="kw" style="--c:var(--orange)">targeting</span>, deciding which piece deserves the company's capital. Together they are the business of <span class="kw" style="--c:var(--cyan)">selecting customers to serve</span>. The second is answered by <span class="kw" style="--c:var(--violet)">differentiation</span>, making the offer genuinely different, and <span class="kw" style="--c:var(--violet)">positioning</span>, making sure the difference registers in the buyer's head. Those two amount to <span class="kw" style="--c:var(--cyan)">deciding on a value proposition</span>. At the centre of the diagram, and this is the part students skip, sits the point of the exercise: to <span class="kw" style="--c:var(--cyan)">create value for targeted customers</span>.</p>
+
+<figure style="--c:var(--cyan)">
+  <div class="chain">
+    <span class="node">Segmentation</span><span class="arw">›</span>
+    <span class="node">Targeting</span><span class="arw">›</span>
+    <span class="node">Differentiation</span><span class="arw">›</span>
+    <span class="node">Positioning</span>
+  </div>
+  <figcaption><b>The sequence.</b> Left half selects the customers, right half decides the promise. A question asking you to split the four steps into two groups is asking exactly this.</figcaption>
+</figure>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p><strong>Select them, then serve them.</strong> Steps one and two pick the people, steps three and four pick the promise.</p></div>
+
+<p>The order is not decorative. A company cannot sensibly decide what to promise before it knows who is listening, which is why positioning questions almost always carry a target segment inside them.</p>
+
+<p class="trail">Slides absorbed: title, customer driven marketing strategy, the four step figure.</p>
+
+<h3 class="sec" id="s2" style="--c:var(--blue)"><span class="num">Section two</span>Cutting the market apart</h3>
+
+<p>A market is not a thing, it is a crowd, and crowds contain people who want incompatible things. <span class="term" style="--c:var(--blue)">Market segmentation</span> is <span class="kw" style="--c:var(--blue)">dividing a market into smaller segments with distinct needs, characteristics or behaviors that might require separate marketing strategies or mixes</span>. That last clause is the test: if two groups can be served well by one programme, they are not separate segments, whatever the data says.</p>
+
+<h4 class="sub" style="--c:var(--blue)">Geographic, where they are</h4>
+<p>The oldest cut and still the most practical when distribution is the constraint. The variables run from vast to local, <span class="kw" style="--c:var(--blue)">nation, region, state, county, city, neighborhood</span>, plus the conditions people live in, <span class="kw" style="--c:var(--blue)">time zone</span>, <span class="kw" style="--c:var(--blue)">climate and season</span>, and <span class="kw" style="--c:var(--blue)">population density</span>. Oddbox grew city by city because logistics, not taste, set the edge of what it could serve. Retailers tying discounts to the temperature are doing the same on a shorter clock.</p>
+
+<h4 class="sub" style="--c:var(--blue)">Demographic, who they are</h4>
+<p>The most used base, for a mundane reason: these variables are the easiest to measure. Know the full list, since questions often ask which variable is <em>not</em> demographic: <span class="kw" style="--c:var(--blue)">age, life cycle stage, gender, income, occupation, education, religion, ethnicity, generation</span>. Topshop and Topman split one retailer along a gender line, Nivea Men did it to a category that had quietly assumed its customer was female. Note that income sits here, not in psychographics.</p>
+
+<h4 class="sub" style="--c:var(--blue)">Psychographic, how they think</h4>
+<p>Here the cut stops being facts on a form and becomes disposition, <span class="kw" style="--c:var(--blue)">social class, lifestyle and personality characteristics</span>. The healthy living market divides not by age or income but by stance, into the Casual Dieter, the Fitness Fanatic, the Wellness Guru and the Organic Consumer. Two people of identical age and salary routinely land in different segments, which is the entire point of the base.</p>
+
+<h4 class="sub" style="--c:var(--blue)">Behavioral, what they do</h4>
+<p>Commercially the most useful, because it divides buyers by things the company can observe, <span class="kw" style="--c:var(--blue)">occasions, benefits sought, user status, usage rate and loyalty status</span>, based on their <span class="kw" style="--c:var(--blue)">knowledge, attitudes, uses of or responses to a product</span>. Olay's Skin Advisor sorts customers by the benefit each is chasing. DAVIDsTEA, knowing exactly what you bought and when, sends an anniversary message built from purchase history. Both are behavioural segmentation running automatically, one customer at a time.</p>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p><strong>Geo, Demo, Psycho, Behavio.</strong> Where they are, who they are, how they think, what they do.</p></div>
+
+<p>Two refinements sit on top. <span class="term" style="--c:var(--blue)">Multiple segmentation</span> combines bases to <span class="kw" style="--c:var(--blue)">identify smaller, better defined target groups</span>, the PRIZM clusters used by Walmart being the standard case: income, age, housing and lifestyle folded together until a label like City Startups describes somebody a buyer in head office can picture. <span class="term" style="--c:var(--blue)">Intermarket segmentation</span> cuts across borders rather than along them, <span class="kw" style="--c:var(--blue)">forming segments of consumers who have similar needs and buying behaviors even though they are located in different countries</span>. The affluent professional in Milan may have more in common with her counterpart in Seoul than with a shopper forty kilometres away. When a company does segment internationally in the ordinary way, it uses four factors: <span class="kw" style="--c:var(--blue)">geographic location</span>, <span class="kw" style="--c:var(--blue)">economic factors</span>, <span class="kw" style="--c:var(--blue)">political and legal factors</span> and <span class="kw" style="--c:var(--blue)">cultural factors</span>.</p>
+
+<div class="box trap ui"><span class="blab">Exam trap</span>
+<p>Geographic and intermarket segmentation point in opposite directions. Geographic divides people <strong>by</strong> country, intermarket groups them <strong>across</strong> countries. A question about one brand serving the same kind of buyer in Paris, Tokyo and New York is testing that reversal.</p></div>
+
+<p class="trail">Slides absorbed: segmentation definition, the four bases with their examples, multiple segmentation, intermarket segmentation, segmenting international markets.</p>
+
+<h3 class="sec" id="s3" style="--c:var(--green)"><span class="num">Section three</span>Five tests a segment has to pass</h3>
+
+<p>Any dataset can be sliced. Whether the slices are worth anything is a separate question, answered by five requirements that must all hold at once.</p>
+
+<figure style="--c:var(--green)">
+  <div class="grid resp" style="grid-template-columns:repeat(2,1fr)">
+    <div class="cell b"><b>Measurable</b><br>Size, purchasing power and profile can actually be measured.</div>
+    <div class="cell b"><b>Accessible</b><br>The segment can be effectively reached and served.</div>
+    <div class="cell b"><b>Substantial</b><br>It is large or profitable enough to be worth serving.</div>
+    <div class="cell b"><b>Differentiable</b><br>It is distinguishable and responds differently to different mixes.</div>
+    <div class="cell b" style="grid-column:span 2"><b>Actionable</b><br>Effective programmes can realistically be designed to attract and serve it.</div>
+  </div>
+  <figcaption><b>The five requirements for effective segmentation.</b> Read them as failures avoided: you cannot plan for what you cannot measure, reach, afford to serve, tell apart, or act on.</figcaption>
+</figure>
+
+<p><span class="kw" style="--c:var(--green)">Differentiable</span> is the one that fails most often in practice. A company can measure a group precisely and reach it cheaply, then discover it behaves identically to the group beside it. Same response to the same mix means the division was a line on a chart, not a segment in a market.</p>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p><strong>M A S D A.</strong> Measurable, Accessible, Substantial, Differentiable, Actionable.</p></div>
+
+<div class="box trap ui"><span class="blab">Exam trap</span>
+<p><strong>Profitable is not on this list.</strong> It belongs to the seven criteria for choosing a competitive advantage, two sections from now. The mirror trap also exists, <strong>Measurable</strong> slipped into the competitive advantage list. Learn the two lists as a pair and both traps die.</p></div>
+
+<p class="trail">Slides absorbed: requirements for effective segmentation.</p>
+
+<h3 class="sec" id="s4" style="--c:var(--orange)"><span class="num">Section four</span>How wide to aim</h3>
+
+<p>Evaluation comes first, on three checks: <span class="kw" style="--c:var(--orange)">segment size and growth</span>, <span class="kw" style="--c:var(--orange)">segment structural attractiveness</span>, and <span class="kw" style="--c:var(--orange)">company objectives and resources</span>. The third disqualifies the most tempting opportunities, because a segment can be large, growing and competitively soft and still be wrong for a firm with neither the capability nor the appetite to serve it. What survives becomes a <span class="term" style="--c:var(--orange)">target market</span>, <span class="kw" style="--c:var(--orange)">a set of buyers who share common needs or characteristics that the company decides to serve</span>. The deciding is part of the definition.</p>
+
+<figure style="--c:var(--orange)">
+  <div class="chain">
+    <span class="node">Undifferentiated</span><span class="arw">›</span>
+    <span class="node">Differentiated</span><span class="arw">›</span>
+    <span class="node">Concentrated</span><span class="arw">›</span>
+    <span class="node">Micromarketing</span>
+  </div>
+  <figcaption><b>Targeting broadly to targeting narrowly.</b> Learn the order itself, questions often ask for nothing else.</figcaption>
+</figure>
+
+<p><span class="term" style="--c:var(--orange)">Undifferentiated</span>, or mass, marketing ignores the divisions and goes at the whole market with one offer, <span class="kw" style="--c:var(--orange)">focusing on what is common in the needs of consumers rather than on what is different</span>. It survives in commodities, salt being the textbook case. <span class="term" style="--c:var(--orange)">Differentiated</span>, or segmented, marketing <span class="kw" style="--c:var(--orange)">targets several different market segments and designs separate offers for each</span>, aiming at <span class="kw" style="--c:var(--orange)">higher sales and a stronger position within each segment</span>, and the slides say plainly that it <span class="kw" style="--c:var(--orange)">costs more</span>, because several programmes have to be paid for. <span class="term" style="--c:var(--orange)">Concentrated</span>, or niche, marketing goes the other way for <span class="kw" style="--c:var(--orange)">a large share of one or a few smaller segments</span>, which suits <span class="kw" style="--c:var(--orange)">limited company resources</span>, since deep knowledge of one niche makes a small firm more effective and more efficient than it could ever be in the mass market. Lefty's, selling nothing but left handed goods, is the small perfect illustration.</p>
+
+<p><span class="term" style="--c:var(--orange)">Micromarketing</span> narrows further and splits in two. <span class="kw" style="--c:var(--orange)">Local marketing</span> tailors brands and promotion to cities, neighbourhoods, even single stores. <span class="kw" style="--c:var(--orange)">Individual marketing</span>, also called <span class="kw" style="--c:var(--orange)">one to one marketing</span> or <span class="kw" style="--c:var(--orange)">mass customization</span>, goes down to the single buyer, which is what happens when someone prints their own message on a bag of M and Ms.</p>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p><strong>One offer, some offers, one niche, one person.</strong></p></div>
+
+<p>Five factors decide which you pick: <span class="kw" style="--c:var(--orange)">company resources</span>, <span class="kw" style="--c:var(--orange)">product variability</span>, <span class="kw" style="--c:var(--orange)">product life cycle stage</span>, <span class="kw" style="--c:var(--orange)">market variability</span>, and <span class="kw" style="--c:var(--orange)">competitors' marketing strategies</span>. Note the third, which quietly links this lecture to the next: a product in introduction usually gets one version, a mature product in a crowded market usually gets many. Finally, the lecture puts a limit on all of it. <span class="term" style="--c:var(--orange)">Socially responsible targeting</span> raises two issues, the targeting of <span class="kw" style="--c:var(--orange)">vulnerable or disadvantaged consumers</span> and the marketing of <span class="kw" style="--c:var(--orange)">controversial or potentially harmful products</span>. Precision is a capability, and capabilities can be pointed in the wrong direction.</p>
+
+<p class="trail">Slides absorbed: evaluating market segments, target market, the four targeting strategies with examples, choosing a strategy, socially responsible targeting.</p>
+
+<h3 class="sec" id="s5" style="--c:var(--violet)"><span class="num">Section five</span>Owning a place in the mind</h3>
+
+<p>The second half of the strategy opens with an uncomfortable idea: the company does not decide what its product is, customers do. A <span class="term" style="--c:var(--violet)">product position</span> is <span class="kw" style="--c:var(--violet)">the way the product is defined by consumers on important attributes</span>, the place it holds in their minds relative to rivals. So the job is not to state a position but to earn one, and that job is <span class="term" style="--c:var(--violet)">positioning</span>, <span class="kw" style="--c:var(--violet)">the act of designing the company's offering and image to occupy a distinctive place in the mind of the target market</span>.</p>
+
+<p>To see where a brand currently stands, marketers draw a <span class="term" style="--c:var(--violet)">positioning map</span>, showing <span class="kw" style="--c:var(--violet)">consumer perceptions of a marketer's brand versus competing products on important buying dimensions</span>, the car market on price against quality being the slide example. It is instructive because not every gap is an opportunity. Some empty space is empty because nobody wants what would sit there.</p>
+
+<figure style="--c:var(--violet)">
+  <div class="chain">
+    <span class="node">Identify advantages</span><span class="arw">›</span>
+    <span class="node">Choose the right ones</span><span class="arw">›</span>
+    <span class="node">Select a strategy</span><span class="arw">›</span>
+    <span class="node">Communicate and deliver</span>
+  </div>
+  <figcaption><b>Choosing a differentiation and positioning strategy.</b> Find every possible advantage, keep only the ones worth having, turn them into a value proposition, then prove it.</figcaption>
+</figure>
+
+<p>Advantage comes from five places: <span class="kw" style="--c:var(--violet)">product</span>, <span class="kw" style="--c:var(--violet)">services</span>, <span class="kw" style="--c:var(--violet)">channels</span>, <span class="kw" style="--c:var(--violet)">people</span> and <span class="kw" style="--c:var(--violet)">image</span>. Miele differentiating on sheer durability is product. An airline differentiating on who greets you is people, and much harder to copy. Step two then throws most candidates away, since an advantage is worth building on only if it is <span class="kw" style="--c:var(--violet)">important</span>, <span class="kw" style="--c:var(--violet)">distinctive</span>, <span class="kw" style="--c:var(--violet)">superior</span>, <span class="kw" style="--c:var(--violet)">communicable</span>, <span class="kw" style="--c:var(--violet)">preemptive</span>, <span class="kw" style="--c:var(--violet)">affordable</span> and <span class="kw" style="--c:var(--violet)">profitable</span>. Seven filters, all of which must clear.</p>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p><strong>I D S C P A P.</strong> Important, Distinctive, Superior, Communicable, Preemptive, Affordable, Profitable.</p></div>
+
+<p>Step three turns survivors into a <span class="term" style="--c:var(--violet)">value proposition</span>, <span class="kw" style="--c:var(--violet)">the full mix of benefits upon which a brand is positioned</span>. There are only so many honest combinations of benefits and price, and the grid holds all of them.</p>
+
+<figure style="--c:var(--violet)">
+  <div class="grid" style="grid-template-columns:1.05fr 1fr 1fr 1fr">
+    <div class="cell ax"></div><div class="cell ax">Higher price</div><div class="cell ax">Same price</div><div class="cell ax">Lower price</div>
+    <div class="cell ax" style="justify-content:flex-start">More benefits</div>
+    <div class="cell win">More for more</div><div class="cell win">More for the same</div><div class="cell win">More for less</div>
+    <div class="cell ax" style="justify-content:flex-start">Same benefits</div>
+    <div class="cell lose">Losing</div><div class="cell mid">Same for the same</div><div class="cell win">The same for less</div>
+    <div class="cell ax" style="justify-content:flex-start">Fewer benefits</div>
+    <div class="cell lose">Losing</div><div class="cell lose">Losing</div><div class="cell win">Less for much less</div>
+  </div>
+  <figcaption><b>The value proposition grid.</b> Note the survivor in the bottom row. Fewer benefits can still win, but only when the price falls far enough to make the trade obviously fair.</figcaption>
+</figure>
+
+<p>The chosen position is then written in a form the whole company can act on: <span class="kw" style="--c:var(--violet)">To (target segment and need) our (brand) is (concept) that (point of difference)</span>. Evernote's own statement follows it exactly, naming busy multitaskers who need help remembering things, then the brand, then the category it claims, then the difference, capture and recall across computer, phone, tablet and web. Step four is where the failures happen, and the lecture is blunt: choosing a position is <span class="kw" style="--c:var(--violet)">easier than implementing it</span>, establishing or changing one takes <span class="kw" style="--c:var(--violet)">a long time</span>, and holding it demands <span class="kw" style="--c:var(--violet)">consistent performance and communication</span>. A position is a promise kept repeatedly, in public, for years.</p>
+
+<p class="trail">Slides absorbed: product position, positioning, positioning maps, the four steps, sources of competitive advantage, the seven criteria, value proposition grid, positioning statement and Evernote, communicating and delivering the position.</p>
+
+<div class="casewrap" id="c1" style="--c:var(--magenta)">
+  <div class="clab">Case file · Lecture 5</div>
+  <h3>The airline that refused to fight on price</h3>
+  <p>Every concept in Lecture 5 has a cost attached. Virgin America is useful because it shows a company paying those costs deliberately.</p>
+  <p>The American domestic market in the late 2000s was badly crowded at one end. Southwest had spent decades owning value and customer friendliness, and the rest of the industry was fighting over the same ground with fares. Run that through the seven filters and the conclusion is immediate: low price was neither <strong>distinctive</strong> nor <strong>preemptive</strong> for a new entrant. Whatever Virgin America became, it could not be another cheap airline.</p>
+  <p>It chose <strong>concentrated marketing</strong>, and the classification is worth getting right because the case confuses people. Virgin America was not small in ambition and eventually flew a national map. What makes it concentrated is that it built <em>one</em> offer for <em>one</em> well defined segment rather than separate offers for several. Describe that segment with the four bases and section two comes back whole. Geographic, the Bay Area and the routes that matter to it. Demographic, younger professionals with money. Psychographic, a lifestyle treating design and technology as ordinary expectations. Behavioural, frequent fliers whose benefit sought is connectivity and control rather than the lowest fare.</p>
+  <p>Differentiation followed the five sources almost line by line. <strong>Product</strong>, a young fleet with custom seating and mood lighting. <strong>Services</strong>, fleetwide Wi Fi and an in seat entertainment and ordering system. <strong>Image</strong>, safety videos people watched voluntarily. <strong>People</strong>, a frequent flier panel feeding ideas back into the airline. On the grid this is <strong>more for more</strong>, the premium cell, chosen precisely because the cells below were occupied by a stronger incumbent.</p>
+  <p>The objection always raised is whether a niche can pay in a fixed cost industry. In this case the niche is what made the economics work. A slightly higher fare the segment accepted, loyalty that lowered the cost of winning each booking, one consistent product cheaper to operate than several, and nothing spent courting travellers it was never going to convert. It reached profitability faster than any airline before it.</p>
+</div>
+
+<div class="bridge">
+  <span class="blab">Bridge</span>
+  <p>So the company knows who it serves and what it has promised them. Nothing has been built. A position is a liability until something exists to discharge it, which is where the next lecture starts, and it starts with money rather than creativity.</p>
+</div>
+
+<!-- =================== PART TWO =================== -->
+<section class="partbreak" style="--c:var(--cyan)">
+  <div class="plabel">Part two · Lecture 6 · Chapter 9</div>
+  <h2>Building the asset</h2>
+  <p class="pdek">Eight gates, each more expensive than the last, and then a life cycle that behaves remarkably like a holding period.</p>
+</section>
+
+<h3 class="sec" id="s7" style="--c:var(--blue)"><span class="num">Section seven</span>Buy it, or build it</h3>
+
+<p class="lede" style="--c:var(--blue)">There are exactly two ways to obtain a new product, and anyone who has looked at a corporate development function knows both. <span class="term" style="--c:var(--blue)">Acquisition</span> means buying <span class="kw" style="--c:var(--blue)">a whole company, a patent, or a licence</span> to produce someone else's product: nothing is created, a right is purchased. <span class="term" style="--c:var(--blue)">New product development</span> covers <span class="kw" style="--c:var(--blue)">original products, product improvements, product modifications and new brands</span> developed through the firm's <span class="kw" style="--c:var(--blue)">own research and development</span>.</p>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p><strong>Buy it or build it.</strong> Note how wide the build definition is. An improvement to a product you already sell is still new product development.</p></div>
+
+<p>The lecture then explains why building is dangerous. New products fail often, and the reasons are a list exam questions hide scenarios inside: the <span class="kw" style="--c:var(--blue)">market size was overestimated</span>, the product was <span class="kw" style="--c:var(--blue)">poorly designed</span>, <span class="kw" style="--c:var(--blue)">incorrectly positioned</span> or <span class="kw" style="--c:var(--blue)">priced too high</span>, <span class="kw" style="--c:var(--blue)">development costs ran higher than expected</span>, <span class="kw" style="--c:var(--blue)">advertising was ineffective</span>, or management <span class="kw" style="--c:var(--blue)">pushed the idea despite poor research findings</span>. Fat free Pringles, the Pepsi Diet Skinny Can, boo.com, the Apple Pippin. None of them died for lack of funding.</p>
+
+<p>Which gives one conclusion, and it is the hinge between the two lectures: success depends on understanding <span class="kw" style="--c:var(--blue)">customers, competitors and markets</span>, and on delivering <span class="kw" style="--c:var(--blue)">superior value</span>. Lecture 5 chose whose value. Lecture 6 is the discipline of producing it.</p>
+
+<p class="trail">Slides absorbed: two ways to obtain new products, NPD definition, why new products fail with examples.</p>
+
+<h3 class="sec" id="s8" style="--c:var(--cyan)"><span class="num">Section eight</span>Eight gates, and the money behind them</h3>
+
+<p>Eight stages in a fixed order, and the logic running through all of them is capital. Each stage costs more than the one before, so each exists to kill ideas before they reach the expensive part. Anyone who has seen a deal funnel will recognise the shape immediately: wide at origination, brutal at screening, and increasingly reluctant to walk away the more has been spent.</p>
+
+<figure style="--c:var(--cyan)">
+  <div class="chain">
+    <span class="node">Idea generation</span><span class="arw">›</span><span class="node">Idea screening</span><span class="arw">›</span>
+    <span class="node">Concept development and testing</span><span class="arw">›</span><span class="node">Marketing strategy development</span>
+  </div>
+  <div class="chain" style="margin-top:7px">
+    <span class="node">Business analysis</span><span class="arw">›</span><span class="node">Product development</span><span class="arw">›</span>
+    <span class="node">Test marketing</span><span class="arw">›</span><span class="node">Commercialization</span>
+  </div>
+  <figcaption><b>The new product development process.</b> One stage widens, six narrow, the last one launches.</figcaption>
+</figure>
+
+<p>It opens with <span class="term" style="--c:var(--cyan)">idea generation</span>, the <span class="kw" style="--c:var(--cyan)">systematic search for new product ideas</span>, deliberately lopsided in purpose: produce a <strong>large</strong> number, because everything after exists to <strong>reduce</strong> that number. A firm that generates twelve ideas has not been efficient, it has pushed its failure downstream where failure costs more.</p>
+
+<p>Then <span class="term" style="--c:var(--cyan)">idea screening</span>, the first cut, cheap by design, run through three questions, <span class="kw" style="--c:var(--cyan)">R W W</span>: <span class="kw" style="--c:var(--cyan)">is it real</span>, is there a genuine need and can the thing be made; <span class="kw" style="--c:var(--cyan)">can we win</span>, can this company compete and hold an advantage; <span class="kw" style="--c:var(--cyan)">is it worth doing</span>, given risk and return. Blunt questions, because at this stage the company knows too little for subtle ones.</p>
+
+<p>Survivors reach <span class="term" style="--c:var(--cyan)">concept development and testing</span>, where the idea is turned into something a buyer rather than an engineer can judge, then put in front of <span class="kw" style="--c:var(--cyan)">groups of target consumers</span> in symbolic or physical form. For many products a written description or a picture is enough.</p>
+
+<p>Then the commitment. <span class="term" style="--c:var(--cyan)">Marketing strategy development</span> means <span class="kw" style="--c:var(--cyan)">designing an initial marketing strategy for the new product based on the product concept</span>, producing a <span class="term" style="--c:var(--cyan)">marketing strategy statement</span> with three parts answering three questions. The <span class="kw" style="--c:var(--cyan)">target market description</span>, who they are and what they need. The <span class="kw" style="--c:var(--cyan)">value proposition planned</span>, the promise being made to them. And the <span class="kw" style="--c:var(--cyan)">sales, market share and marketing mix</span> intended in the first years. Before a single component is engineered, the firm has written down who the product is for, what it promises, and what it expects to earn. That is exactly why the next stage can be purely financial.</p>
+
+<p>Because it is. <span class="term" style="--c:var(--cyan)">Business analysis</span> is a <span class="kw" style="--c:var(--cyan)">review of the sales, costs and profit projections</span> to see whether they <span class="kw" style="--c:var(--cyan)">satisfy the company's objectives</span>. Sales are estimated first, usually from the history of comparable products and surveys of market opinion, because costs and profits cannot be judged without a revenue line to judge them against. This is the investment committee, and it is the last cheap gate.</p>
+
+<p>After it, <span class="term" style="--c:var(--cyan)">product development</span> turns the concept into a <span class="kw" style="--c:var(--cyan)">physical product</span>, proving the idea can become a workable market offering, and the investment curve bends sharply upward. <span class="term" style="--c:var(--cyan)">Test marketing</span> then puts the product <em>and its entire marketing programme</em> into <span class="kw" style="--c:var(--cyan)">realistic market settings</span>, with <span class="kw" style="--c:var(--cyan)">controlled</span> and <span class="kw" style="--c:var(--cyan)">simulated</span> test markets as cheaper alternatives. It is skipped when risk is low, for a simple line extension or a copy of a rival's product, and used when the investment is large or genuinely uncertain. Finally <span class="term" style="--c:var(--cyan)">commercialization</span>: <span class="kw" style="--c:var(--cyan)">when to launch</span> first, then <span class="kw" style="--c:var(--cyan)">where to launch</span>, then the planned rollout.</p>
+
+<div class="box trap ui"><span class="blab">Exam trap</span>
+<p><strong>Concept testing</strong> checks an idea, in words or pictures, before anything is built. <strong>Test marketing</strong> checks a finished product and its whole programme in a real market. The other frequent swap is <strong>marketing strategy development</strong> and <strong>business analysis</strong>, which run in that order: write the strategy, then test whether its numbers are acceptable.</p></div>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p><strong>Generate, Screen, Concept, Strategy, Business, Build, Test, Launch.</strong></p></div>
+
+<p class="trail">Slides absorbed: the eight stage figure, idea generation, idea screening with R W W, concept development and testing, marketing strategy development and its statement, business analysis, product development, test marketing and its alternatives, commercialization.</p>
+
+<h3 class="sec" id="s9" style="--c:var(--blue)"><span class="num">Section nine</span>Deal flow, and the three words people confuse</h3>
+
+<p>If stage one must produce volume, where does volume come from? <span class="term" style="--c:var(--blue)">Internal sources</span> are the firm's own <span class="kw" style="--c:var(--blue)">formal research and development</span>, its <span class="kw" style="--c:var(--blue)">management and staff</span>, including salespeople who watch customers struggle daily, and its <span class="kw" style="--c:var(--blue)">intrapreneurial programmes</span>, which exist so good ideas do not die inside a hierarchy. <span class="term" style="--c:var(--blue)">External sources</span> are wider, and the most important of them is explicitly <span class="kw" style="--c:var(--blue)">customers</span>, whose complaints and questions get analysed and who are increasingly turned into <span class="kw" style="--c:var(--blue)">co creators</span>. Then <span class="kw" style="--c:var(--blue)">competitors</span>, bought and taken apart, <span class="kw" style="--c:var(--blue)">distributors and suppliers</span>, who know the market and the materials, and <span class="kw" style="--c:var(--blue)">outside design firms, trade shows, magazines and seminars</span>. One honest caveat attaches to the first of those, and it matters for the case at the end of this part: customers cannot be relied upon to know what <strong>technical</strong> products they need. They are expert in their problems, not in solutions.</p>
+
+<p><span class="term" style="--c:var(--blue)">Crowdsourcing</span> is the modern extension, opening innovation to <span class="kw" style="--c:var(--blue)">broad communities of people</span>, customers, employees, independent researchers and the public at large. LEGO Ideas turns fan designs into shipped sets, InnoCentive posts research problems and pays whoever solves them. Both treat idea generation as a question of access rather than headcount.</p>
+
+<p>Three terms get confused constantly and separating them cleanly is worth easy marks. A <span class="term" style="--c:var(--blue)">product idea</span> is <span class="kw" style="--c:var(--blue)">an idea for a possible product the company could offer to the market</span>. A <span class="term" style="--c:var(--blue)">product concept</span> is <span class="kw" style="--c:var(--blue)">a detailed version of the idea stated in meaningful consumer terms</span>. A <span class="term" style="--c:var(--blue)">product image</span> is <span class="kw" style="--c:var(--blue)">the way consumers perceive an actual or potential product</span>, and it is the only one of the three the company does not control.</p>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p>The <strong>idea</strong> is what the firm could make. The <strong>concept</strong> is how it is described to the buyer. The <strong>image</strong> is what the buyer ends up believing.</p></div>
+
+<p class="trail">Slides absorbed: internal and external idea sources, crowdsourcing, product idea, concept and image.</p>
+
+<h3 class="sec" id="s10" style="--c:var(--green)"><span class="num">Section ten</span>How the work is organised</h3>
+
+<p>A process can be correct on paper and fail in a building, so the lecture adds three requirements. Development should be <span class="kw" style="--c:var(--green)">customer centered</span>, focused on solving customer problems and creating satisfying experiences; <span class="kw" style="--c:var(--green)">team based</span>, with cross functional teams working across overlapping stages; and <span class="kw" style="--c:var(--green)">systematic</span>, run through an innovation management system rather than left to a haphazard search.</p>
+
+<p>The middle one hides a trade off. Under <span class="term" style="--c:var(--green)">sequential development</span> each department finishes its stage and <span class="kw" style="--c:var(--green)">passes the product on</span>, which is easy to control and <strong>slow</strong>. Under <span class="term" style="--c:var(--green)">team based development</span>, cross functional teams <span class="kw" style="--c:var(--green)">overlap the stages</span>, which is faster and more effective but brings <span class="kw" style="--c:var(--green)">organisational confusion and tension</span>. Speed is bought with friction, and friction is the examinable drawback, not any loss of quality. The third requirement produces an artefact, the <span class="term" style="--c:var(--green)">innovation management system</span>, which collects, reviews and manages ideas, yielding a <span class="kw" style="--c:var(--green)">larger number of ideas</span> and an <span class="kw" style="--c:var(--green)">innovation oriented company culture</span>.</p>
+
+<p class="trail">Slides absorbed: managing new product development, customer centered, team based and systematic development, sequential versus team based, innovation management system.</p>
+
+<h3 class="sec" id="s11" style="--c:var(--orange)"><span class="num">Section eleven</span>The holding period</h3>
+
+<p>A product that launches has not finished, it has started. The <span class="term" style="--c:var(--orange)">product life cycle</span> describes the course it runs, and the useful way to read the table below is as a holding period: the money goes out first, comes back in the middle, and the exit question arrives at the end.</p>
+
+<figure style="--c:var(--orange)">
+  <div class="grid resp" style="grid-template-columns:1fr 1fr 1fr 1fr 1fr 1.25fr">
+    <div class="cell h">Stage</div><div class="cell h">Sales</div><div class="cell h">Profits</div><div class="cell h">Customers</div><div class="cell h">Competitors</div><div class="cell h">Objective</div>
+    <div class="cell b"><b>Introduction</b></div><div class="cell b">Low, slow</div><div class="cell b">None or tiny</div><div class="cell b">Innovators</div><div class="cell b">Few</div><div class="cell b">Create awareness and trial</div>
+    <div class="cell b"><b>Growth</b></div><div class="cell b">Rising fast</div><div class="cell b">Rising</div><div class="cell b">Early adopters</div><div class="cell b">Growing</div><div class="cell b">Maximise market share</div>
+    <div class="cell b"><b>Maturity</b></div><div class="cell b">Peak, slowing</div><div class="cell b">High, levelling</div><div class="cell b">Middle majority</div><div class="cell b">Stable, then falling</div><div class="cell b">Maximise profit, defend share</div>
+    <div class="cell b"><b>Decline</b></div><div class="cell b">Falling</div><div class="cell b">Falling</div><div class="cell b">Laggards</div><div class="cell b">Declining</div><div class="cell b">Cut spending, milk the brand</div>
+  </div>
+  <figcaption><b>The four market stages.</b> Before all of them sits <b>product development</b>, where sales are zero and investment costs mount. A question describing no sales at all means that stage.</figcaption>
+</figure>
+
+<p>Read the customer column downward and a second model appears inside the first: buyers arrive in order, <span class="kw" style="--c:var(--orange)">innovators</span>, <span class="kw" style="--c:var(--orange)">early adopters</span>, the <span class="kw" style="--c:var(--orange)">middle majority</span>, then <span class="kw" style="--c:var(--orange)">laggards</span>. The adoption curve and the life cycle are the same phenomenon from two sides, which is why the sales curve bends when it does.</p>
+
+<p>Maturity deserves its own note, since it is where most products in any market sit at any moment. It is the <strong>longest</strong> stage, holds the <strong>most</strong> products, and is hardest to manage, because industry overcapacity sharpens competition exactly when growth stops supplying new customers to fight over. In decline the arithmetic shifts again, and weak products start carrying <span class="kw" style="--c:var(--orange)">hidden costs</span> in management attention and inventory that never appear on the product's own line.</p>
+
+<p>Three shapes break the standard curve. A <span class="term" style="--c:var(--orange)">style</span> is <span class="kw" style="--c:var(--orange)">a basic and distinctive mode of expression</span> returning in <span class="kw" style="--c:var(--orange)">waves of renewed interest</span> across generations. A <span class="term" style="--c:var(--orange)">fashion</span> is <span class="kw" style="--c:var(--orange)">a currently accepted or popular style</span>, rising and falling gradually. A <span class="term" style="--c:var(--orange)">fad</span> brings <span class="kw" style="--c:var(--orange)">unusually high sales driven by consumer enthusiasm</span> and vanishes quickly. Tell them apart by shape alone.</p>
+
+<div class="box trap ui"><span class="blab">Exam trap</span>
+<p>The life cycle is a description, not an instruction, and the lecture is honest about its problems. Sales level, timing and curve shape are <strong>hard to forecast</strong>. Strategy is <strong>both a cause and a result</strong> of the cycle, so the reasoning is circular, a product declines partly because managers decided it was declining and cut the budget. Sometimes the right move is to <strong>defy the rules</strong> rather than follow the stage.</p></div>
+
+<p class="trail">Slides absorbed: the PLC curve and its five stages, sales and profit behaviour, customers and competitors by stage, style, fashion and fad, problems with the PLC concept.</p>
+
+<h3 class="sec" id="s12" style="--c:var(--violet)"><span class="num">Section twelve</span>Playing each stage</h3>
+
+<p>Each stage has a mix that fits it, and the pattern across the four is more memorable than any single one, because the variables move consistently as the product ages.</p>
+
+<p>At <span class="term" style="--c:var(--violet)">introduction</span>, the objective is to <span class="kw" style="--c:var(--violet)">create product awareness and trial</span>: a <span class="kw" style="--c:var(--violet)">basic product</span>, <span class="kw" style="--c:var(--violet)">cost based</span> price, <span class="kw" style="--c:var(--violet)">selective distribution</span>, advertising aimed at <span class="kw" style="--c:var(--violet)">early adopters and dealers</span>, and <span class="kw" style="--c:var(--violet)">heavy sales promotion to entice trial</span>. Nobody is buying yet, so the money buys first triers.</p>
+
+<p>At <span class="term" style="--c:var(--violet)">growth</span>, the objective becomes <span class="kw" style="--c:var(--violet)">maximise market share</span>: added <span class="kw" style="--c:var(--violet)">quality and features</span>, price set <span class="kw" style="--c:var(--violet)">to penetrate</span>, <span class="kw" style="--c:var(--violet)">intensive</span> distribution, advertising shifted to the <span class="kw" style="--c:var(--violet)">mass market</span>, and sales promotion <span class="kw" style="--c:var(--violet)">reduced</span>, because demand is already strong and a firm selling anyway does not need to pay for trial. This is where the classic trade off lives, between share now and profit now, since the spending that buys one costs the other.</p>
+
+<p>At <span class="term" style="--c:var(--violet)">maturity</span>, growth stops supplying new buyers and three responses remain. <span class="kw" style="--c:var(--violet)">Modify the market</span>, raising consumption through new users, new segments or heavier usage, which is WD 40 advertising dozens of uses for an unchanged can. <span class="kw" style="--c:var(--violet)">Modify the product</span>, changing quality, features, style or packaging, which is Heinz with EZ Squirt bottles and improbable ketchup colours. Or <span class="kw" style="--c:var(--violet)">modify the marketing mix</span>, cutting or matching prices, distributing more intensively, stressing brand differences, raising promotion to encourage brand switching.</p>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p>Maturity gives three M's, <strong>modify the Market, the Product, the Mix.</strong> WD 40 and Heinz keep the first two apart. Same product with new uses is market. New bottle and colour for the same job is product.</p></div>
+
+<p>At <span class="term" style="--c:var(--violet)">decline</span>, three choices. <span class="kw" style="--c:var(--violet)">Maintain</span>, hoping rivals quit first. <span class="kw" style="--c:var(--violet)">Harvest</span>, cutting plant, maintenance, research and advertising costs while hoping sales hold long enough to collect profit on the way down. Or <span class="kw" style="--c:var(--violet)">drop</span> it, selling it on or withdrawing it.</p>
+
+<div class="box exam ui"><span class="blab">What the exam does with this</span>
+<p>Questions here work by <strong>crossing the stages</strong>, offering a maturity strategy as a decline answer or a growth mix for introduction. Learn the objective of each stage first, because the mix follows from the objective: awareness and trial, then share, then profit with share defended, then cost reduction.</p></div>
+
+<p class="trail">Slides absorbed: introduction, growth, maturity and decline strategies, the three modification approaches with WD 40 and Heinz, the three decline options.</p>
+
+<div class="casewrap" id="c2" style="--c:var(--magenta)">
+  <div class="clab">Case file · Lecture 6 · a dissent</div>
+  <h3>The company that did not ask</h3>
+  <p>Lecture 6 states that successful development is <strong>customer centered</strong>. The Bose case is set against that sentence, which is why it was chosen, and the honest reading is more interesting than a simple contradiction.</p>
+  <p>Amar Bose built the company on one conviction, that better sound comes from research rather than from the market. Profits went back into research and development. Existing audio technologies were ignored in favour of starting from physics. The company stayed private so projects could run as long as the engineering required, which meant nineteen years of headphone development before the first profit, and more than thirty years and over a hundred million dollars on an automotive suspension. None of that survives a quarterly earnings call, which is the point of staying private, and is worth remembering whenever someone claims public markets and long horizon research mix comfortably.</p>
+  <p>What Bose did <em>not</em> do is the part the case wants noticed. It bypassed finding out what customers wanted, keeping research in the laboratory and aimed at technical specifications. Measured against the chapter, that is close to heresy.</p>
+  <p>The market punished it early. The 901 speakers, technically radical, flopped at first, because buyers judged speakers by cabinet size and the number of woofers, and the 901 had none to show. Excellent product, failed <strong>positioning and explanation</strong>, which places the failure precisely in the chapter's list of reasons new products fail. The response is what makes the case worth studying. Bose did not abandon the technology, it built a second competence alongside the engineering, identifying the right customers and demonstrating the product so people could hear what they could not see. Higher income buyers who were not audio experts but would pay for a result turned out to be the segment, which is Lecture 5 arriving to rescue Lecture 6.</p>
+  <p>The suspension project shows the same instinct applied to a decline decision. The technology worked, and was too heavy and too costly for cars, which under the standard options meant harvest or drop. Bose did neither, finding a different market where the same technology created value, a seat system for heavy trucks, where weight matters less and driver fatigue matters more. The generalisable lesson is to check whether the <em>technology</em> failed or only the <em>market</em> it was pointed at, which is also the question behind most turnaround theses.</p>
+  <p>So must innovation start with the customer? The defensible answer, and the one that earns marks, is that it need not start there but cannot avoid ending there. Bose shows technology led development creating categories research would never have requested, since customers are expert in problems rather than solutions. The 901 shows that a product nobody can evaluate fails regardless of quality. The customer work skipped at the front had to be done at the back, under worse conditions, with the product already built.</p>
+</div>
+
+<div class="bridge">
+  <span class="blab">Bridge</span>
+  <p>Two lectures in, the company has chosen a market and built something for it. Neither lecture has yet asked what the thing actually consists of. That question turns out to have a layered answer, and the most valuable layer is the one you cannot touch.</p>
+</div>
+
+<!-- =================== PART THREE =================== -->
+<section class="partbreak" style="--c:var(--blue)">
+  <div class="plabel">Part three · Lecture 7 · Chapter 8</div>
+  <h2>What the thing actually is</h2>
+  <p class="pdek">A dissection, from the core benefit outward to the brand, taking in the awkward fact that some products cannot be touched at all.</p>
+</section>
+
+<h3 class="sec" id="s14" style="--c:var(--blue)"><span class="num">Section fourteen</span>Three layers, from the inside out</h3>
+
+<p class="lede" style="--c:var(--blue)">Start with the widest definition in the course. A <span class="term" style="--c:var(--blue)">product</span> is <span class="kw" style="--c:var(--blue)">anything that can be offered in a market for attention, acquisition, use or consumption</span> that might satisfy a need or want. Wide enough to include a hotel night, a politician and a public health campaign, and that breadth is deliberate.</p>
+
+<p>Inside it sits a special case. A <span class="term" style="--c:var(--blue)">service</span> is a product consisting of <span class="kw" style="--c:var(--blue)">activities, benefits or satisfactions</span> that is <span class="kw" style="--c:var(--blue)">essentially intangible</span> and <span class="kw" style="--c:var(--blue)">does not result in the ownership of anything</span>. Note the relationship: a service is a type of product, not its opposite. And beyond both, companies now differentiate by creating and managing <span class="kw" style="--c:var(--blue)">customer experiences</span> with their brands or company.</p>
+
+<p>Any product can then be cut into three layers, and the cut is the most reliable structure in this lecture.</p>
+
+<figure style="--c:var(--blue)">
+  <div class="grid resp" style="grid-template-columns:0.8fr 1fr 1.1fr">
+    <div class="cell h">Level</div><div class="cell h">What it is</div><div class="cell h">What sits there</div>
+    <div class="cell b"><b>Core customer value</b></div><div class="cell b">What the buyer is <em>really</em> buying</div><div class="cell b">The problem solving benefit. Ask, what is the buyer really buying?</div>
+    <div class="cell b"><b>Actual product</b></div><div class="cell b">The benefit made real</div><div class="cell b">Brand name, features, design, quality level, packaging</div>
+    <div class="cell b"><b>Augmented product</b></div><div class="cell b">What is wrapped around it</div><div class="cell b">Delivery and credit, after sale service, warranty, product support</div>
+  </div>
+  <figcaption><b>Three levels of a product.</b> Each level adds customer value, and most competition eventually migrates outward to the third.</figcaption>
+</figure>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p><strong>Core is why, actual is what, augmented is what else.</strong></p></div>
+
+<div class="box trap ui"><span class="blab">Exam trap</span>
+<p><strong>Warranty</strong> and <strong>after sale service</strong> feel like parts of the product, but they belong to the <strong>augmented</strong> layer. <strong>Packaging</strong> and <strong>brand name</strong> belong to the <strong>actual</strong> layer. Questions mix these two lists constantly.</p></div>
+
+<p class="trail">Slides absorbed: product definition, service definition, customer experiences, the three levels figure.</p>
+
+<h3 class="sec" id="s15" style="--c:var(--orange)"><span class="num">Section fifteen</span>Sorting the shelf</h3>
+
+<p>Products split first by who buys them. <span class="term" style="--c:var(--orange)">Consumer products</span> are <span class="kw" style="--c:var(--orange)">bought by final consumers for personal consumption</span>, and divide into four classes whose entire marketing mix follows from how the buyer shops.</p>
+
+<figure style="--c:var(--orange)">
+  <div class="grid resp" style="grid-template-columns:0.72fr 1.5fr 0.6fr 1fr 1.2fr">
+    <div class="cell h">Class</div><div class="cell h">Buying behaviour</div><div class="cell h">Price</div><div class="cell h">Distribution</div><div class="cell h">Promotion</div>
+    <div class="cell b"><b>Convenience</b></div><div class="cell b">Frequent, immediate, minimum comparison and effort</div><div class="cell b">Low</div><div class="cell b">Widespread, convenient</div><div class="cell b">Mass promotion by the producer</div>
+    <div class="cell b"><b>Shopping</b></div><div class="cell b">Less frequent, compared carefully on suitability, quality, price, style</div><div class="cell b">Higher</div><div class="cell b">Selective, fewer outlets</div><div class="cell b">Advertising and personal selling, producer and retailer</div>
+    <div class="cell b"><b>Specialty</b></div><div class="cell b">Unique characteristics or brand identification, worth a special purchase effort</div><div class="cell b">Highest</div><div class="cell b">Exclusive, only a few outlets</div><div class="cell b">Carefully targeted advertising</div>
+    <div class="cell b"><b>Unsought</b></div><div class="cell b">Does not know about it, or knows but does not think of buying</div><div class="cell b">Varies</div><div class="cell b">Varies</div><div class="cell b">Aggressive advertising and personal selling</div>
+  </div>
+  <figcaption><b>The four consumer product classes.</b> Learn the rows across, not the labels down. Questions give you a shopping scenario and ask for the class, or give you a mix and ask the same.</figcaption>
+</figure>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p><strong>Grab it, compare it, hunt it, avoid it.</strong></p></div>
+
+<p><span class="term" style="--c:var(--orange)">Industrial products</span> are <span class="kw" style="--c:var(--orange)">purchased for further processing or for use in conducting a business</span>, and come in three groups: <span class="kw" style="--c:var(--orange)">materials and parts</span>, <span class="kw" style="--c:var(--orange)">capital items</span>, meaning installations and accessory equipment, and <span class="kw" style="--c:var(--orange)">supplies and services</span>. The same physical object can sit in either family depending on the buyer, which is the point: classification follows purpose, not form.</p>
+
+<p>Finally, the definition stretches past objects entirely. <span class="kw" style="--c:var(--orange)">Organization marketing</span> works on attitudes and behavior toward <strong>an organization</strong>. <span class="kw" style="--c:var(--orange)">Person marketing</span> does it for <strong>particular people</strong>, which is the formal name for what an athlete with a sponsorship portfolio is doing. <span class="kw" style="--c:var(--orange)">Place marketing</span> does it for <strong>particular places</strong>, which is why cities run investment promotion agencies. And <span class="term" style="--c:var(--orange)">social marketing</span> uses <span class="kw" style="--c:var(--orange)">commercial marketing concepts and tools in programs designed to influence individuals' behavior to improve their well being and that of society</span>.</p>
+
+<div class="box trap ui"><span class="blab">Exam trap</span>
+<p><strong>Social marketing</strong> means improving wellbeing, for example anti drink driving campaigns. It is not social media marketing, and it is not <strong>internal marketing</strong>, which arrives in the next section and points at employees.</p></div>
+
+<p class="trail">Slides absorbed: product and service classifications, the four consumer classes with their mixes, industrial products and their three groups, organization, person, place and social marketing.</p>
+
+<h3 class="sec" id="s16" style="--c:var(--green)"><span class="num">Section sixteen</span>When the product is a performance</h3>
+
+<p>Services break the assumptions behind everything above, because there is no object to inspect, store or standardise. They are produced by three kinds of organisation, <span class="kw" style="--c:var(--green)">government</span>, <span class="kw" style="--c:var(--green)">private not for profit organizations</span> and <span class="kw" style="--c:var(--green)">business organizations</span>, and they carry four characteristics that drive every decision a service firm makes.</p>
+
+<figure style="--c:var(--green)">
+  <div class="grid resp" style="grid-template-columns:0.75fr 1.4fr 1.3fr">
+    <div class="cell h">Characteristic</div><div class="cell h">Meaning</div><div class="cell h">So the firm must</div>
+    <div class="cell b"><b>Intangibility</b></div><div class="cell b">Cannot be seen, tasted, felt, heard or smelled before purchase</div><div class="cell b">Make quality visible through tangible signals</div>
+    <div class="cell b"><b>Inseparability</b></div><div class="cell b">Cannot be separated from their providers</div><div class="cell b">Manage the encounter, since both parties shape it</div>
+    <div class="cell b"><b>Variability</b></div><div class="cell b">Quality depends on who provides them and when, where and how</div><div class="cell b">Set standards, train, monitor satisfaction</div>
+    <div class="cell b"><b>Perishability</b></div><div class="cell b">Cannot be stored for later sale or use</div><div class="cell b">Match supply and demand, an empty seat is gone</div>
+  </div>
+  <figcaption><b>The four service characteristics.</b> Perishability is the one with the hardest financial edge, and it reappears in Part four as the reason cruise cabins and airline seats get priced the way they do.</figcaption>
+</figure>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p><strong>I I V P.</strong> Intangibility, Inseparability, Variability, Perishability.</p></div>
+
+<p>Because the service is made in front of the customer, marketing cannot all point outward. The lecture splits it three ways. <span class="term" style="--c:var(--green)">Internal marketing</span> runs from company to employees, training and motivating contact staff. <span class="term" style="--c:var(--green)">External marketing</span> runs from company to customers, making the promise. <span class="term" style="--c:var(--green)">Interactive marketing</span> runs between employees and customers, and is where the promise is kept or broken.</p>
+
+<div class="box trap ui"><span class="blab">Exam trap</span>
+<p><strong>Inseparability</strong> and <strong>variability</strong> are the swapped pair. Inseparability is that the service cannot exist apart from its provider. Variability is that its quality changes from one delivery to the next. Also note the fake fifth characteristic, <strong>indivisibility</strong>, which does not exist.</p></div>
+
+<p class="trail">Slides absorbed: types of service industries, four service characteristics, three types of services marketing.</p>
+
+<h3 class="sec" id="s17" style="--c:var(--cyan)"><span class="num">Section seventeen</span>Five decisions, one at a time</h3>
+
+<p>Having defined what a product is, the lecture turns to what a company decides about it, in order.</p>
+
+<figure style="--c:var(--cyan)">
+  <div class="chain">
+    <span class="node">Product attributes</span><span class="arw">›</span><span class="node">Branding</span><span class="arw">›</span>
+    <span class="node">Packaging</span><span class="arw">›</span><span class="node">Labeling and logos</span><span class="arw">›</span><span class="node">Product support services</span>
+  </div>
+  <figcaption><b>Individual product and service decisions.</b> Attributes come first because they are what communicates and delivers the benefit.</figcaption>
+</figure>
+
+<p>The attributes themselves are four. <span class="term" style="--c:var(--cyan)">Quality</span> is <span class="kw" style="--c:var(--cyan)">the characteristics of a product or service that bear on its ability to satisfy stated or implied customer needs</span>, and it has two dimensions, quality <strong>level</strong>, the performance the product is positioned to deliver, and quality <strong>consistency</strong>, meaning freedom from defects and hitting that level every time. <span class="term" style="--c:var(--cyan)">Features</span> are a <span class="kw" style="--c:var(--cyan)">competitive tool for differentiating a product from competitors' products</span>, and each candidate feature is judged by weighing its value to customers against its cost to the company, which is a straightforward return calculation wearing marketing clothes. <span class="term" style="--c:var(--cyan)">Style</span> <span class="kw" style="--c:var(--cyan)">describes the appearance of the product</span>. <span class="term" style="--c:var(--cyan)">Design</span> <span class="kw" style="--c:var(--cyan)">contributes to a product's usefulness as well as to its looks</span>.</p>
+
+<div class="box trap ui"><span class="blab">Exam trap</span>
+<p><strong>Design is the larger concept.</strong> Style is appearance only, and a sensational style can grab attention without improving performance. Design goes to the heart of the product and makes it work better. Statements reversing these two are a standard true or false item.</p></div>
+
+<p>Then <span class="term" style="--c:var(--cyan)">branding</span>, where a <span class="term" style="--c:var(--violet)">brand</span> is <span class="kw" style="--c:var(--violet)">a name, term, sign, symbol or design, or a combination of these, that identifies the maker or seller of a product or service</span>. Then <span class="term" style="--c:var(--cyan)">packaging</span>, <span class="kw" style="--c:var(--cyan)">designing and producing the container or wrapper for a product</span>, which matters more than it sounds because so many decisions are made in store that the pack is often the last chance to influence a buyer. Then <span class="term" style="--c:var(--cyan)">labels</span>, which <span class="kw" style="--c:var(--cyan)">identify the product or brand, describe attributes, and provide promotion</span>. And last, <span class="term" style="--c:var(--cyan)">product support services</span>, which <span class="kw" style="--c:var(--cyan)">augment actual products</span>, returning us neatly to the third layer from section fourteen.</p>
+
+<p class="trail">Slides absorbed: individual product decisions figure, quality, features, style and design, brand, packaging, labels, product support services.</p>
+
+<h3 class="sec" id="s18" style="--c:var(--cyan)"><span class="num">Section eighteen</span>Lines, and the mix above them</h3>
+
+<p>One product is rarely the unit of management. A <span class="term" style="--c:var(--cyan)">product line</span> is <span class="kw" style="--c:var(--cyan)">a group of products that are closely related because they function in a similar manner, are sold to the same customer groups, are marketed through the same types of outlets, or fall within given price ranges</span>. Its <span class="term" style="--c:var(--cyan)">length</span> is simply <span class="kw" style="--c:var(--cyan)">the number of items in the product line</span>, and there are two ways to add to it: <span class="kw" style="--c:var(--cyan)">line stretching</span>, lengthening the line <strong>beyond</strong> its current range, upward, downward or both, and <span class="kw" style="--c:var(--cyan)">line filling</span>, adding items <strong>within</strong> the present range.</p>
+
+<p>Above the lines sits the <span class="term" style="--c:var(--cyan)">product mix</span>, <span class="kw" style="--c:var(--cyan)">all the product lines and items that a particular seller offers for sale</span>, measured on four dimensions. <span class="kw" style="--c:var(--cyan)">Width</span> counts the different lines. <span class="kw" style="--c:var(--cyan)">Length</span> counts total items across them. <span class="kw" style="--c:var(--cyan)">Depth</span> counts versions of each product, Crest in thirteen varieties being the example. <span class="kw" style="--c:var(--cyan)">Consistency</span> measures how closely related the lines are in end use, production, distribution or anything else. Anyone who has looked at a portfolio company's SKU list knows why these four get measured: width without consistency is a conglomerate, depth without demand is working capital sitting in a warehouse.</p>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p><strong>W L D C.</strong> Width counts lines, Length counts items, Depth counts versions, Consistency measures how related they are.</p></div>
+
+<p class="trail">Slides absorbed: product line, product line length, line stretching and filling, product mix and its four dimensions.</p>
+
+<h3 class="sec" id="s19" style="--c:var(--violet)"><span class="num">Section nineteen</span>The asset that does not appear on the factory floor</h3>
+
+<p>Here the lecture reaches the only part of a product that regularly outlives the company's factories, and the vocabulary splits in a way worth being precise about. <span class="term" style="--c:var(--violet)">Brand equity</span> is <span class="kw" style="--c:var(--violet)">the differential effect that knowing the brand name has on customer response to the product or its marketing</span>. <span class="term" style="--c:var(--violet)">Brand value</span> is <span class="kw" style="--c:var(--violet)">the total financial value of a brand</span>.</p>
+
+<div class="box fin ui"><span class="blab">Worth noticing</span>
+<p>Equity is a behavioural measure, value is a monetary one. One shows up in how buyers respond, the other shows up when somebody buys the company and has to book the difference between net assets and the price paid. If you have ever wondered what sits inside goodwill on an acquisition balance sheet, a large part of the answer is this slide.</p></div>
+
+<p>Building a brand takes four decisions, in order, because each constrains the next.</p>
+
+<figure style="--c:var(--violet)">
+  <div class="chain">
+    <span class="node">Brand positioning</span><span class="arw">›</span><span class="node">Brand name selection</span><span class="arw">›</span>
+    <span class="node">Brand sponsorship</span><span class="arw">›</span><span class="node">Brand development</span>
+  </div>
+  <figcaption><b>Major brand strategy decisions.</b> Position first, because the name, the ownership and the extensions all have to carry whatever the position claims.</figcaption>
+</figure>
+
+<p><span class="term" style="--c:var(--violet)">Brand positioning</span> can be taken at three heights. The lowest is <span class="kw" style="--c:var(--violet)">attributes</span>, the weakest ground available, easily copied and not what buyers ultimately care about. Above it sit <span class="kw" style="--c:var(--violet)">benefits</span>, which translate an attribute into something the buyer gets. Highest and strongest is <span class="kw" style="--c:var(--violet)">beliefs and values</span>, where the brand stops arguing about the product and engages emotion.</p>
+
+<p><span class="term" style="--c:var(--violet)">Brand name selection</span> then looks for six qualities. The name should <span class="kw" style="--c:var(--violet)">suggest benefits and qualities</span>, be <span class="kw" style="--c:var(--violet)">easy to pronounce, recognize and remember</span>, be <span class="kw" style="--c:var(--violet)">distinctive</span>, be <span class="kw" style="--c:var(--violet)">extendable</span>, be <span class="kw" style="--c:var(--violet)">translatable for the global economy</span>, and be <span class="kw" style="--c:var(--violet)">capable of registration and legal protection</span>. The last one is the one lawyers care about and students forget, and a name that cannot be protected is a name that will eventually be abandoned.</p>
+
+<p><span class="term" style="--c:var(--violet)">Brand sponsorship</span> asks whose name the product carries, with four answers: the <span class="kw" style="--c:var(--violet)">manufacturer's brand</span>, a reseller's own <span class="kw" style="--c:var(--violet)">private brand</span>, also called a store brand, a <span class="kw" style="--c:var(--violet)">licensed brand</span> rented from another owner for a fee, or a <span class="kw" style="--c:var(--violet)">co brand</span>, where two established names of different companies appear on the same product, Milka and Oreo on one bar being the slide example.</p>
+
+<p>And <span class="term" style="--c:var(--violet)">brand development</span> asks where the name goes next. Four strategies, which are not four unrelated tactics but the four cells produced by two questions.</p>
+
+<figure style="--c:var(--violet)">
+  <div class="grid resp" style="grid-template-columns:0.62fr 1fr 1fr">
+    <div class="cell ax"></div><div class="cell ax">Existing category</div><div class="cell ax">New category</div>
+    <div class="cell ax" style="justify-content:flex-start">Existing brand</div>
+    <div class="cell b"><b>Line extension</b><br>More items in the same category under the same name, new flavours, forms, colours, sizes</div>
+    <div class="cell b"><b>Brand extension</b><br>A successful name used to launch products in a new category</div>
+    <div class="cell ax" style="justify-content:flex-start">New brand</div>
+    <div class="cell b"><b>Multibrands</b><br>Extra brands in the same category, each risking only a small share</div>
+    <div class="cell b"><b>New brands</b><br>A new name for a new category, used when existing names are losing power</div>
+  </div>
+  <figcaption><b>Brand development strategies.</b> Two questions produce all four, is the name new, is the category new.</figcaption>
+</figure>
+
+<div class="box trap ui"><span class="blab">Exam trap</span>
+<p><strong>Line filling</strong> and <strong>line extension</strong> sound alike and belong to different parts of the lecture. Line filling is a product line decision about adding items within the present range. Line extension is a brand development decision about using the same name in the same category.</p></div>
+
+<p class="trail">Slides absorbed: brand equity and brand value, the four brand strategy decisions, brand positioning levels, six brand name criteria, brand sponsorship options, brand development strategies.</p>
+
+<div class="casewrap" id="c3" style="--c:var(--magenta)">
+  <div class="clab">Case file · Lecture 7 · an operations study</div>
+  <h3>270 rules and the freedom inside them</h3>
+  <p>Four Seasons is the cleanest illustration in the course of a firm engineering its way around <strong>variability</strong>, and it is best read as a control system rather than a story.</p>
+  <p>The promise is specific: high quality, personalised service that lets guests maximise the value of their time, however the guest defines that. Note that the promise is about the guest's definition, not the company's, which immediately creates a management problem. You cannot script a service whose content changes with each customer, yet you cannot let thousands of staff across dozens of countries improvise freely either.</p>
+  <p>The answer is two layers. The first is cultural and short enough to memorise, seven service culture standards expected of all staff everywhere at all times, covering smiling, eye contact, using the guest's name, tone of voice, being informed enough not to pass the guest elsewhere, appearance, and the catch all that everyone, everywhere, all the time shows care. The second is operational, 270 core worldwide standards, cut down from 800 in 1998 when international growth had turned the rule book into a thicket of exceptions. The example given for why is unimprovable: a rule specifying bread roll varieties at dinner is pointless in a country where bread is not eaten at dinner.</p>
+  <p>What makes it work is the deliberate gap left inside the rules. Standards set <strong>minimum</strong> expectations and staff are told to exceed them when they can. Exceptions are permitted where they make local sense, which is why the coffee pot left on the breakfast table, read as attentive in some markets and as neglect in France, was amended there. Uniforms must be immaculate, but nothing specifies what they look like, so Bali and Chicago differ. Compliance is checked by both external and internal auditors.</p>
+  <p>Read against Lecture 7, almost every service concept is doing visible work. <strong>Variability</strong> is the problem the whole apparatus addresses. <strong>Inseparability</strong> explains the insistence that the distance between employee and guest must be small, since the two create the service together. <strong>Intangibility</strong> is handled with tangible cues, the custom mattresses and marble bathrooms, and so convincingly that the company ended up selling its pillows and beds to guests who asked. And because intelligent service cannot be scripted, the firm is forced into <strong>internal marketing</strong>: it needs employees capable of adapting, which is a hiring and training strategy, not a slogan.</p>
+  <p>The strategic phrase to keep is <em>diversity and singularity</em>. The process for opening and operating a hotel is identical everywhere, while each property is tailor made to its location, explicitly unlike a cookie cutter chain. Universal standards for <strong>what</strong> is delivered, local freedom for <strong>how</strong>, which is the general answer to every standardisation versus adaptation question you will be asked.</p>
+</div>
+
+<div class="bridge">
+  <span class="blab">Bridge</span>
+  <p>Three lectures have been spent creating value: a market chosen, a product built, an offer defined down to its packaging and its brand. Not one of them has brought in a euro. Every element of the marketing mix so far is a cost. The last lecture is about the only element that is not.</p>
+</div>
+
+<!-- =================== PART FOUR =================== -->
+<section class="partbreak" style="--c:var(--violet)">
+  <div class="plabel">Part four · Lecture 8 · Chapter 10</div>
+  <h2>Capturing the value</h2>
+  <p class="pdek">A negotiation with two hard edges. Below one you make no profit, above the other you make no sales, and everything interesting happens in between.</p>
+</section>
+
+<h3 class="sec" id="s21" style="--c:var(--blue)"><span class="num">Section twenty one</span>The only element that brings money in</h3>
+
+<p class="lede" style="--c:var(--blue)">Everything so far has been spending. A <span class="term" style="--c:var(--blue)">price</span> is <span class="kw" style="--c:var(--blue)">the amount of money charged for a product or service</span>, or more completely, <span class="kw" style="--c:var(--blue)">the sum of all the values that customers exchange for the benefits of having or using the product or service</span>. The second half of that definition is the part that earns marks, because it refuses to treat price as a number and treats it as an exchange.</p>
+
+<p>Price also sits in a structurally different position from everything in Parts one to three. Product, promotion and distribution all consume cash. Price is where it returns, which is why a few percent of pricing accuracy can matter more to an operating margin than a large cost programme, and why it is usually the first thing examined in any serious commercial review.</p>
+
+<figure style="--c:var(--blue)">
+  <div class="band">
+    <div class="edge floor"><b>Product costs</b>Price floor, no profits below this price</div>
+    <div class="mid2"><b>Competition and other external factors</b>Competitors' strategies and prices · marketing strategy, objectives and mix · nature of the market and demand</div>
+    <div class="edge ceil"><b>Consumer perceptions of value</b>Price ceiling, no demand above this price</div>
+  </div>
+  <figcaption><b>The pricing band.</b> Costs set the floor, perceived value sets the ceiling, and the three external factors in the middle decide where inside the band the number lands.</figcaption>
+</figure>
+
+<div class="box hook ui"><span class="blab">Remember</span>
+<p><strong>Floor is costs, ceiling is value perceptions.</strong> Name them the wrong way round and the rest of the lecture inverts.</p></div>
+
+<p class="trail">Slides absorbed: what is a price, major pricing strategies floor and ceiling figure with the external factors.</p>
+
+<h3 class="sec" id="s22" style="--c:var(--violet)"><span class="num">Section twenty two</span>Three ways to set a price, and one of them is backwards</h3>
+
+<p>Three strategies, and the lecture presents the first two as mirror images running in opposite directions.</p>
+
+<figure style="--c:var(--violet)">
+  <div class="chain" style="--c:var(--red)">
+    <span class="node">Design a good product</span><span class="arw">›</span><span class="node">Determine product costs</span><span class="arw">›</span>
+    <span class="node">Set price based on cost</span><span class="arw">›</span><span class="node">Convince buyers of value</span>
+  </div>
+  <div class="chain" style="--c:var(--green);margin-top:8px">
+    <span class="node">Assess customer needs and value perceptions</span><span class="arw">›</span><span class="node">Set target price to match perceived value</span><span class="arw">›</span>
+    <span class="node">Determine costs that can be incurred</span><span class="arw">›</span><span class="node">Design product to deliver value at target price</span>
+  </div>
+  <figcaption><b>Cost based pricing, above, and customer value based pricing, below.</b> Same four kinds of activity, opposite order. In the first, cost is an input and value is an argument made afterwards. In the second, value is the input and cost becomes a constraint to engineer against.</figcaption>
+</figure>
+
+<p><span class="term" style="--c:var(--green)">Customer value based pricing</span> starts from the buyer. Within it, <span class="term" style="--c:var(--green)">good value pricing</span> means <span class="kw" style="--c:var(--green)">offering just the right combination of quality and good service at a fair price</span>, and it runs in two retail flavours that are worth telling apart. <span class="kw" style="--c:var(--green)">Everyday low pricing</span>, or EDLP, charges <span class="kw" style="--c:var(--green)">a constant everyday low price with few or no temporary discounts</span>. <span class="kw" style="--c:var(--green)">High low pricing</span> charges <span class="kw" style="--c:var(--green)">higher prices on an everyday basis but runs frequent promotions to lower prices temporarily on selected items</span>, which is the supermarket weekly offer leaflet in one sentence. The other variant, <span class="term" style="--c:var(--green)">value added pricing</span>, <span class="kw" style="--c:var(--green)">attaches value added features and services to differentiate the company's offers and thus support higher prices</span>, which is the alternative to discounting when a market turns price competitive.</p>
+
+<p><span class="term" style="--c:var(--red)">Cost based pricing</span> runs the other way, <span class="kw" style="--c:var(--red)">setting prices based on the costs for producing, distributing and selling the product plus a fair rate of return for effort and risk</span>. It needs three cost concepts. <span class="kw" style="--c:var(--red)">Fixed costs</span> <span class="kw" style="--c:var(--red)">do not vary with production or sales level</span>, rent, heat, interest and executive salaries. <span class="kw" style="--c:var(--red)">Variable costs</span> <span class="kw" style="--c:var(--red)">vary with the level of production</span>, packaging and raw materials. <span class="kw" style="--c:var(--red)">Total costs</span> are <span class="kw" style="--c:var(--red)">the sum of the fixed and variable costs for any given level of production</span>. From there, <span class="term" style="--c:var(--red)">cost plus pricing</span> <span class="kw" style="--c:var(--red)">adds a standard markup to the cost of the product</span>, and <span class="term" style="--c:var(--red)">break even pricing</span>, also called <span class="kw" style="--c:var(--red)">target return pricing</span>, means <span class="kw" style="--c:var(--red)">setting price to break even on costs or to make a target return</span>, which is the familiar chart where the total revenue line crosses total cost and everything above the crossing is profit.</p>
+
+<p>The third strategy, <span class="term" style="--c:var(--orange)">competition based pricing</span>, means <span class="kw" style="--c:var(--orange)">setting prices based on competitors' strategies, costs, prices and market offerings</span>. It is the default in markets where buyers can compare easily, which, as Part four's case will show, increasingly means all of them.</p>
+
+<div class="box trap ui"><span class="blab">Exam trap</span>
+<p>Cost plus is popular and the lecture is openly sceptical of it, because it ignores demand and competitor prices entirely. Expect a question asking why marketers still use a method that is not the best one. The answer is simplicity and the illusion of fairness, not accuracy.</p></div>
+
+<p class="trail">Slides absorbed: the cost based and value based sequences, good value pricing with EDLP and high low, value added pricing, cost based pricing, types of costs, cost plus pricing, break even and target return pricing, competition based pricing.</p>
+
+<h3 class="sec" id="s23" style="--c:var(--green)"><span class="num">Section twenty three</span>Everything else pressing on the number</h3>
+
+<p>Inside the band, other forces push. The first is the firm's own <span class="kw" style="--c:var(--green)">overall marketing strategy, objectives and mix</span>, which produces one technique worth knowing by name. <span class="term" style="--c:var(--green)">Target costing</span> <span class="kw" style="--c:var(--green)">starts with an ideal selling price based on consumer value considerations and then targets costs that will ensure that the price is met</span>. The Tata Nano is the slide's illustration, a car designed backwards from a price point, with the engineering, materials and feature list treated as variables to be solved for. It is value based pricing taken to its logical end, and it is also how most successful low cost entrants are built.</p>
+
+<p>Then the outside world, in four pressures: <span class="kw" style="--c:var(--green)">economic conditions</span>, the <span class="kw" style="--c:var(--green)">reseller's response to price</span>, <span class="kw" style="--c:var(--green)">government</span>, and <span class="kw" style="--c:var(--green)">social concerns</span>. Anyone following interest rates and consumer confidence already knows how quickly the first can move a whole category's willingness to pay, and the other three set limits that a spreadsheet will not show you.</p>
+
+<p class="trail">Slides absorbed: overall marketing strategy, objectives and mix, target costing with the Tata example, the economy and other external factors.</p>
+
+<h3 class="sec" id="s24" style="--c:var(--orange)"><span class="num">Section twenty four</span>New products, portfolios and adjustments</h3>
+
+<p>With the logic of a single price established, the lecture widens in three steps: pricing something new, pricing a range, and adjusting a price for circumstances.</p>
+
+<h4 class="sub" style="--c:var(--orange)">A new product, two directions</h4>
+<p><span class="term" style="--c:var(--orange)">Market skimming pricing</span> <span class="kw" style="--c:var(--orange)">sets high initial prices to skim revenue layers from the market</span>, taking the most willing buyers first and stepping down over time. It works only under two conditions the slides state explicitly: <span class="kw" style="--c:var(--orange)">product quality and image must support the price</span>, and <span class="kw" style="--c:var(--orange)">buyers must want the product at that price</span>. <span class="term" style="--c:var(--orange)">Market penetration pricing</span> does the opposite, <span class="kw" style="--c:var(--orange)">setting a low price for a new product in order to attract a large number of buyers and a large market share</span>, which is the model behind a fifteen euro unlimited mobile plan and most subscription entrants.</p>
+
+<h4 class="sub" style="--c:var(--orange)">A range, five ways</h4>
+<figure style="--c:var(--orange)">
+  <div class="grid resp" style="grid-template-columns:0.85fr 1.8fr">
+    <div class="cell h">Strategy</div><div class="cell h">What it sets, and the slide example</div>
+    <div class="cell b"><b>Product line pricing</b></div><div class="cell b">Price steps across a line, accounting for cost differences, customer evaluations of features, and competitors' prices. Nikon bodies from entry to professional</div>
+    <div class="cell b"><b>Optional product pricing</b></div><div class="cell b">Prices for optional or accessory products sold alongside the main one</div>
+    <div class="cell b"><b>Captive product pricing</b></div><div class="cell b">Prices for products that must be used with the main product. The Nespresso machine and its capsules</div>
+    <div class="cell b"><b>By product pricing</b></div><div class="cell b">A price for by products so the main product's price can be more competitive</div>
+    <div class="cell b"><b>Product bundle pricing</b></div><div class="cell b">Several products combined at a reduced price, the camera sold with film, case and album</div>
+  </div>
+  <figcaption><b>Product mix pricing strategies.</b> Captive product pricing is the one with the strongest economics behind it: a modest margin on the device, a durable high margin annuity on the consumable.</figcaption>
+</figure>
+
+<h4 class="sub" style="--c:var(--orange)">An existing price, adjusted</h4>
+<p>Seven adjustment strategies. <span class="term" style="--c:var(--orange)">Discount and allowance pricing</span> <span class="kw" style="--c:var(--orange)">reduces prices to reward customer responses such as making volume purchases, paying early, or promoting the product</span>. <span class="term" style="--c:var(--orange)">Segmented pricing</span> means <span class="kw" style="--c:var(--orange)">selling a product or service at two or more prices, where the difference in prices is not based on differences in costs</span>, and it comes in four forms, <span class="kw" style="--c:var(--orange)">customer segment pricing</span>, <span class="kw" style="--c:var(--orange)">product form pricing</span>, <span class="kw" style="--c:var(--orange)">location based pricing</span> and <span class="kw" style="--c:var(--orange)">time based pricing</span>. A theatre seating plan priced in eight bands is all four at once.</p>
+
+<div class="box fin ui"><span class="blab">Four conditions for segmented pricing</span>
+<p>The market must be <strong>segmentable</strong>, the segments must <strong>show different degrees of demand</strong>, the <strong>costs of segmenting cannot exceed the extra revenue</strong> it brings, and it <strong>must be legal</strong>. That third condition is the one that kills most clever schemes in practice.</p></div>
+
+<p><span class="term" style="--c:var(--orange)">Psychological pricing</span> <span class="kw" style="--c:var(--orange)">considers the psychology of prices and not simply the economics</span>, using the price to say something about the product, and it leans on <span class="term" style="--c:var(--orange)">reference prices</span>, <span class="kw" style="--c:var(--orange)">prices that buyers carry in their minds and refer to when they look at a given product</span>. <span class="term" style="--c:var(--orange)">Promotional pricing</span> means <span class="kw" style="--c:var(--orange)">temporarily pricing products below the list price, and sometimes even below cost, to increase short run sales</span>, through special event pricing, limited time offers, cash rebates, low interest financing, extended warranties or free maintenance. <span class="term" style="--c:var(--orange)">Geographical pricing</span> is <span class="kw" style="--c:var(--orange)">used for customers in different parts of the country or the world</span>. <span class="term" style="--c:var(--orange)">Dynamic pricing</span> involves <span class="kw" style="--c:var(--orange)">adjusting prices continually to meet the characteristics and needs of individual customers and situations</span>, surge pricing being the obvious case. And <span class="term" style="--c:var(--orange)">international pricing</span> is <span class="kw" style="--c:var(--orange)">deciding what prices to charge in different countries</span>.</p>
+
+<p class="trail">Slides absorbed: market skimming with its two conditions, market penetration, the five product mix pricing strategies with examples, the seven price adjustment strategies, segmented pricing forms and its four effectiveness conditions, psychological pricing and reference prices, promotional, geographical, dynamic and international pricing.</p>
+
+<h3 class="sec" id="s25" style="--c:var(--cyan)"><span class="num">Section twenty five</span>Moving the price, and surviving someone else moving theirs</h3>
+
+<p>Prices do not stay still. The lecture gives two reasons for each direction. Firms cut prices because of <span class="kw" style="--c:var(--cyan)">excess capacity</span> or to win <span class="kw" style="--c:var(--cyan)">increased market share</span>. They raise prices because of <span class="kw" style="--c:var(--cyan)">cost inflation</span> or <span class="kw" style="--c:var(--cyan)">increased demand</span>. Both cuts are defensive in origin and both increases are responses to conditions rather than ambitions, which is worth noting, since the lecture nowhere suggests that raising price for its own sake is a strategy.</p>
+
+<p>Responding to somebody else's cut is the more interesting problem, and the slide gives a decision sequence rather than an answer. First, <strong>has the competitor actually cut?</strong> If not, hold the current price and keep monitoring. If yes, <strong>will the lower price damage our share and profits?</strong> If not, hold. If yes, <strong>can and should effective action be taken?</strong> If not, hold. Only when all three answers point the same way does the firm act, and then it has four moves: <span class="kw" style="--c:var(--cyan)">reduce price</span>, <span class="kw" style="--c:var(--cyan)">raise perceived value</span>, <span class="kw" style="--c:var(--cyan)">improve quality and increase price</span>, or <span class="kw" style="--c:var(--cyan)">launch a low price fighter brand</span>.</p>
+
+<div class="box exam ui"><span class="blab">What the exam does with this</span>
+<p>Notice that three of the four responses do <strong>not</strong> involve matching the cut, and that two of them move in the opposite direction. The fighter brand is the elegant one: it defends the low end without dragging the main brand's price, and therefore its positioning, down with it. Everything you learned in Part one about how slowly a position can be rebuilt is the reason that distinction matters.</p></div>
+
+<p class="trail">Slides absorbed: initiating price changes, price cuts and increases, responding to price changes decision figure with its four responses.</p>
+
+<div class="casewrap" id="c4" style="--c:var(--magenta)">
+  <div class="clab">Case file · Lecture 8 · a pricing teardown</div>
+  <h3>The cheapest cabin on the ship</h3>
+  <p>MSC Cruises is the most quantitative case in the course, and it rewards being read as a set of unit economics rather than a company story.</p>
+  <p>The history matters for one reason. Gianluigi Aponte founded the Mediterranean Shipping Company in 1970 with a single second hand ship and five thousand dollars, and built the world's second largest container operator. When the group entered cruising, it discovered by 2003 that the second hand, low cost approach that had won in containers would not win in passenger cruising, and switched to a substantial new ship investment programme. That is a clean example of a firm correctly concluding that a strategy which works in one market is not transferable to another, and it is the decision that made everything below necessary.</p>
+  <p>The industry had already reinvented itself, repositioning cruise ships from transportation into <strong>mobile holiday destinations</strong> once aircraft took the transport role in the 1960s. That is a positioning change in the Lecture 5 sense, and the payoff was volume: under four million cruise passengers worldwide in 1990, nine million by 2004, an estimated twenty four million by 2016, helped by larger ships, more destinations, word of mouth, and lower prices as scale economies arrived.</p>
+  <div class="box fin ui"><span class="blab">The numbers that drive the pricing</span>
+  <p>Industry operating margin averages around <strong>10 percent</strong>, on industry revenue approaching <strong>40 billion dollars</strong>, so roughly <strong>4 billion</strong> of net income. Only <strong>70 to 75 percent</strong> of revenue comes from ticket sales, the rest from beverages, excursions, shops, casino, internet, spa, photography and premium dining. Ships cost <strong>500 million to 1 billion dollars</strong> each and depreciate, interest on that capital is a second fixed cost, and MSC, being privately owned with no access to public equity funds, funds expansion through <strong>borrowing and reinvested profit</strong>.</p></div>
+  <p>Now the pricing logic writes itself. A cruise line is a <strong>high fixed cost, low marginal cost</strong> business where each cabin is perishable inventory, exactly the service characteristic from Part three. The cost of carrying one more passenger in an already sailing ship is small, so an unsold cabin is pure lost contribution, and the rational objective is to fill the ship at the best achievable price rather than to protect a headline rate. Demand is seasonal and buyer types differ sharply, from price sensitive early planners through holiday seekers who are not price sensitive to last minute bargain hunters. That mixture is the textbook precondition for <strong>dynamic</strong> and <strong>segmented</strong> pricing, and the case says so: raise prices on popular high season sailings, make special offers on weak ones, and target those offers through particular countries or agencies so the discount is not visible to the whole market. That last detail is the fencing mechanism which stops segmented pricing from collapsing into a general price cut.</p>
+  <p>MSC's own approach is to advertise a headline price based on the cheapest interior cabins, then up sell through as many as twenty cabin categories by deck, size, view and position, before layering on beverage packages, excursions, internet, shop purchases, casino and a compulsory daily service charge in place of tipping. In the lecture's vocabulary this is <strong>product form</strong> and <strong>location based</strong> segmented pricing on the cabin, <strong>optional product pricing</strong> on the extras, and something close to <strong>captive product pricing</strong> once a passenger is at sea with no alternative supplier. The strength is obvious: a low advertised entry point wins the price comparison, and profitability is recovered from the 25 to 30 percent of revenue that sits outside the ticket. The weakness is equally clear and the case names it, that first time customers who assumed the fare covered everything can finish the week with an unexpectedly large bill, which is a satisfaction and repeat purchase problem rather than a pricing one.</p>
+  <p>The strategic bind is the one the case wants you to argue. Consolidation has left roughly 80 percent of the market with three corporations, and MSC holds about 5 percent as the fourth largest, operating its whole fleet under one brand unlike rivals with ten. Meanwhile review sites and comparison tools have made first time buyers, who have no brand loyalty and may assume all cruise lines are broadly the same, highly price sensitive, and cruises compete not only with each other but with flight and resort packages. Pure <strong>competition based pricing</strong> in that environment is a race MSC cannot win against larger operators with better scale economics, and pure <strong>cost based pricing</strong> ignores what buyers will actually pay for a floating resort. The defensible answer, and the one the case is steering you toward, is <strong>customer value based pricing</strong> supported by differentiation, the all inclusive multi country holiday with something for every member of a family, priced against the alternative holiday rather than against the next cruise line, with segmented and dynamic pricing used to fill the remaining cabins without advertising a lower number to everyone.</p>
+</div>
+
+<!-- =================== CLOSING =================== -->
+<section class="partbreak" style="--c:var(--cyan)">
+  <div class="plabel">Closing</div>
+  <h2>The whole argument on one page</h2>
+  <p class="pdek">If you remember nothing else the night before, remember the shape.</p>
+</section>
+
+<h3 class="sec" id="s27" style="--c:var(--cyan)"><span class="num">Section twenty seven</span>Four decisions, one chain</h3>
+
+<p>The four lectures are a single sequence, and seeing it as one chain is worth more than any individual list, because it tells you what a question is really about before you read the options.</p>
+
+<figure style="--c:var(--cyan)">
+  <div class="grid resp" style="grid-template-columns:0.5fr 0.95fr 1.5fr">
+    <div class="cell h">Lecture</div><div class="cell h">The decision</div><div class="cell h">The one line to keep</div>
+    <div class="cell b"><b>5</b></div><div class="cell b">Who do we serve, and what do we promise them?</div><div class="cell b">Segment, target, differentiate, position. Select them, then serve them</div>
+    <div class="cell b"><b>6</b></div><div class="cell b">How do we build it, and manage it over its life?</div><div class="cell b">Eight gates that get more expensive, then a life cycle whose stage dictates the mix</div>
+    <div class="cell b"><b>7</b></div><div class="cell b">What is the thing, exactly?</div><div class="cell b">Three layers, four consumer classes, four service characteristics, and a brand that behaves like an asset</div>
+    <div class="cell b"><b>8</b></div><div class="cell b">How much of the value do we keep?</div><div class="cell b">Costs set the floor, perceived value sets the ceiling, everything else decides where inside the band</div>
+  </div>
+  <figcaption><b>The chain.</b> Three lectures create value and one captures it, which is also why price is the only mix element that is not a cost.</figcaption>
+</figure>
+
+<p>Three connections run across the parts and are worth having ready, because they are what distinguishes a good case answer from a list of definitions. <strong>Targeting strategy depends on life cycle stage</strong>, which ties Part one to Part two. <strong>Perishability</strong> in Part three is the reason cabins and seats are priced dynamically in Part four. And the <strong>fighter brand</strong> response in Part four only makes sense because of how slowly a position can be rebuilt, which is Part one's closing point.</p>
+
+<p>Four cases, four different uses. <strong>Virgin America</strong> is concentrated targeting and a deliberate refusal of a crowded position. <strong>Bose</strong> is the counter example to customer centred development, and the answer to whether innovation must begin with the customer. <strong>Four Seasons</strong> is service variability brought under control without destroying local adaptation. <strong>MSC Cruises</strong> is pricing under high fixed costs, perishable inventory and transparent comparison. If a case question appears and you are unsure what it wants, ask which of those four problems it resembles.</p>
+
+<div class="box lens">
+<span class="blab">The lens, six questions to carry out of here</span>
+<p>The four decisions compose into something you can point at a company. Used on an unfamiliar business, in a pitch deck, an investor update or a shop you happen to walk into, these six expose within minutes whether there is a business underneath the story. Each one is a lecture concept wearing working clothes, which is also why answering them is revision.</p>
+<div class="lensq" style="--c:var(--blue)"><span class="n">1</span><q>Who is deliberately not a customer?</q>A firm that cannot name the segments it refused has either chosen undifferentiated marketing or never segmented at all, and from outside those two look identical until the first focused competitor arrives. Virgin America could answer this in one breath. A clear position always implies an exclusion, so ask for the exclusion.</div><div class="lensq" style="--c:var(--violet)"><span class="n">2</span><q>What is the promise in one sentence, and could the main competitor say that same sentence?</q>If the competitor could, the value proposition exists on paper only. This is the more for the same against same for less grid asked honestly instead of recited, and it is the fastest way to tell a real differentiator from a feature list.</div><div class="lensq" style="--c:var(--orange)"><span class="n">3</span><q>Where is this in its life cycle, and does the spending match the stage?</q>Introduction spending in a mature market is value destruction with a marketing budget attached, and maturity discipline applied too early starves a product that was still winning share. Stage dictates objective, objective dictates mix, and the mix is visible in the accounts.</div><div class="lensq" style="--c:var(--cyan)"><span class="n">4</span><q>What is actually being sold at the augmented layer?</q>The core benefit is almost never the moat. Warranty, after sale service, delivery, installation and credit are where switching cost lives, which is why defensible margin tends to sit in the augmented layer rather than in the product everyone can copy.</div><div class="lensq" style="--c:var(--green)"><span class="n">5</span><q>Does the price come off the cost sheet or out of the customer's head?</q>A cost plus answer tells you the firm does not know what its own value is worth, and the lecture's scepticism about it is the same scepticism a serious review brings. Costs are only the floor. Ask what sets the ceiling, and ask who measured it.</div><div class="lensq" style="--c:var(--red)"><span class="n">6</span><q>If the largest competitor cut price fifteen per cent tomorrow, what happens?</q>Four responses exist and three of them do not involve matching the cut. A firm with no answer to this is competing on price without ever having decided to, and that decision is usually made for it by whoever is most desperate that quarter.</div>
+<p style="margin-top:16px">None of this needs a calculation. These are simply the questions the four lectures leave you able to ask, and they are the reason the material is worth more than the exam it was written for.</p>
+</div>
+
+<div class="endnote ui">
+  <h4>Method note</h4>
+  <p>Every slide across the four decks is accounted for in the trails beneath each section, each stated definition appears in the lecture's own wording, and slide examples are used as illustrations rather than as a separate list to memorise. The cases are not reproduced, they are argued through the lecture's concepts, which is how a case answer is marked.</p>
+  <p>Each part is written in a different shape on purpose: Part one as an argument, Part two as a funnel, Part three as a dissection, Part four as a negotiation between a floor and a ceiling. If a section ever feels like it is restating the one before it, that is a fault in the writing, not in your attention.</p>
+</div>
+
+</div>
+
+<script>
+const TKEY = "pm_longread_theme";
+function setTheme(t){
+  try{ localStorage.setItem(TKEY, t); }catch(e){}
+  document.body.classList.toggle("dark", t === "dark");
+  const b = document.getElementById("themeBtn");
+  if(b) b.textContent = (t === "dark") ? "Solarized dark" : "Solarized light";
+}
+let saved = "light";
+try{ saved = localStorage.getItem(TKEY) || "light"; }catch(e){}
+setTheme(saved);
+document.getElementById("themeBtn").addEventListener("click", ()=>{
+  setTheme(document.body.classList.contains("dark") ? "light" : "dark");
+});
+const bar = document.getElementById("bar");
+function progress(){
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+}
+document.addEventListener("scroll", progress, {passive:true});
+progress();
+</script>
+</body>
+</html>
