@@ -99,7 +99,7 @@ strong{color:var(--strong);font-weight:700;}
 /* ------------------------------ mock midterm ---------------------------- */
 .mockbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;}
 .clock{font-size:1.5rem;font-weight:700;letter-spacing:.04em;padding:4px 12px;border-radius:8px;
-  border:1px solid var(--line);color:var(--ink);background:var(--panel);}
+  border:1px solid var(--line);color:var(--strong);background:var(--panel);}
 .clock.hot{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 55%,transparent);}
 .clock.crit{color:var(--red);border-color:color-mix(in srgb,var(--red) 70%,transparent);
   animation:tick 1s steps(2,end) infinite;}
@@ -107,11 +107,11 @@ strong{color:var(--strong);font-weight:700;}
 .meter.thin{height:4px;margin-bottom:18px;}
 .mockcard{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blue);
   border-radius:12px;padding:22px 24px;margin-bottom:16px;}
-.mocktype{color:var(--muted);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;}
-.mockq{font-size:1.14rem;line-height:1.5;margin:0 0 18px;font-weight:650;color:var(--ink);}
+.mocktype{color:var(--text);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;}
+.mockq{font-size:1.14rem;line-height:1.5;margin:0 0 18px;font-weight:650;color:var(--strong);}
 .tfrow{display:flex;gap:12px;}
 .tfbtn{flex:1;padding:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);
-  color:var(--ink);font:inherit;font-weight:650;font-size:1rem;cursor:pointer;transition:.12s;}
+  color:var(--strong);font:inherit;font-weight:650;font-size:1rem;cursor:pointer;transition:.12s;}
 .tfbtn:hover{border-color:var(--blue);}
 .tfbtn.picked{background:color-mix(in srgb,var(--blue) 16%,transparent);
   border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);}
@@ -121,22 +121,22 @@ strong{color:var(--strong);font-weight:700;}
 .gridwrap{margin:22px 0 14px;padding-top:16px;border-top:1px solid var(--line);}
 .grid30{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
 .gcell{width:30px;height:30px;border-radius:7px;border:1px solid var(--line);background:var(--bg);
-  color:var(--muted);font-size:.7rem;cursor:pointer;padding:0;transition:.12s;}
-.gcell:hover{border-color:var(--blue);color:var(--ink);}
-.gcell.filled{background:color-mix(in srgb,var(--blue) 24%,transparent);color:var(--ink);
+  color:var(--text);font-size:.7rem;cursor:pointer;padding:0;transition:.12s;}
+.gcell:hover{border-color:var(--blue);color:var(--strong);}
+.gcell.filled{background:color-mix(in srgb,var(--blue) 24%,transparent);color:var(--strong);
   border-color:color-mix(in srgb,var(--blue) 45%,transparent);}
 .gcell.flag{border-color:var(--orange);color:var(--orange);}
-.gcell.here{outline:2px solid var(--ink);outline-offset:1px;}
+.gcell.here{outline:2px solid var(--strong);outline-offset:1px;}
 .submitrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;
   padding-top:16px;border-top:1px solid var(--line);}
-.submitrow .tiny{color:var(--muted);max-width:430px;}
+.submitrow .tiny{color:var(--text);max-width:430px;}
 .resulthead{text-align:center;padding:26px 0 18px;}
 .resulthead h1{font-size:2.4rem;margin:0 0 2px;}
-.resulthead .big{font-size:1.1rem;color:var(--muted);margin:0 0 10px;}
+.resulthead .big{font-size:1.1rem;color:var(--text);margin:0 0 10px;}
 .resulthead .warn{color:var(--orange);font-weight:600;}
 .restable{width:100%;border-collapse:collapse;margin:0 0 6px;}
 .restable td{padding:9px 12px;border-bottom:1px solid var(--line);font-size:.9rem;}
-.restable td:last-child{text-align:right;color:var(--muted);}
+.restable td:last-child{text-align:right;color:var(--text);}
 .revhead{font-size:1.05rem;margin:26px 0 12px;padding-top:18px;border-top:1px solid var(--line);}
 .review{display:flex;flex-direction:column;gap:12px;}
 .rcard{border:1px solid var(--line);border-left:3px solid var(--line);border-radius:10px;
@@ -144,14 +144,33 @@ strong{color:var(--strong);font-weight:700;}
 .rcard.good{border-left-color:var(--green);}
 .rcard.bad{border-left-color:var(--red);}
 .rtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;}
-.rtop .mono.tiny{color:var(--muted);}
+.rtop .mono.tiny{color:var(--text);}
 .verdict{margin-left:auto;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;}
 .rcard.good .verdict{color:var(--green);}
 .rcard.bad .verdict{color:var(--red);}
 .rprompt{font-weight:600;margin:0 0 7px;line-height:1.45;}
-.rline{margin:0 0 3px;font-size:.88rem;color:var(--ink);}
-.rline .mono.tiny{color:var(--muted);margin-right:4px;}
-.rwhy{margin:8px 0 0;font-size:.88rem;line-height:1.55;color:var(--muted);}
+.rline{margin:0 0 3px;font-size:.88rem;color:var(--strong);}
+.rline .mono.tiny{color:var(--text);margin-right:4px;}
+.rwhy{margin:8px 0 0;font-size:.88rem;line-height:1.55;color:var(--text);}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.mockopt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--bg);
+  color:var(--strong);font:inherit;font-size:.95rem;line-height:1.45;cursor:pointer;transition:.12s;}
+.mockopt:hover{border-color:var(--blue);}
+.mockopt .okey{color:var(--text);font-size:.78rem;padding-top:3px;min-width:13px;flex:none;}
+.mockopt.picked{background:color-mix(in srgb,var(--blue) 15%,transparent);
+  border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);}
+.mockopt.picked .okey{color:var(--blue);font-weight:700;}
+.flagrow{display:flex;align-items:center;gap:8px;}
+.gcell.flag{background:color-mix(in srgb,var(--orange) 26%,transparent);
+  border-color:var(--orange);color:var(--orange);font-weight:700;}
+.gcell.flag.filled{background:color-mix(in srgb,var(--orange) 34%,transparent);}
+.flagdot{color:var(--orange);font-weight:700;}
+.revbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px;}
+.revbar .tiny{color:var(--text);}
+.rcard.flagged{box-shadow:inset 3px 0 0 var(--orange);}
+.flagtag{color:var(--orange);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;}
+.mistakehead{font-size:1.05rem;margin:0 0 4px;}
 .mockcardhome{grid-column:1 / -1;}
 .cardbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
 
@@ -2902,6 +2921,33 @@ const MOCK_SECONDS = 30 * 60;
 const MOCK_TF = 10, MOCK_MCQ = 20;
 
 function tfById(id){ return TF.find(t=>t.id === id); }
+
+/* True/False answers are remembered the same way multiple choice ones are,
+   so a statement you got wrong comes back at you in later papers. */
+const FKEY = "pm_mid2_tf_v1";
+function tfStats(){ try{ return JSON.parse(localStorage.getItem(FKEY)) || {}; }catch(e){ return {}; } }
+function tfRecord(id, ok){
+  try{
+    const st = tfStats();
+    const r = st[id] || {seen:0, right:0, wrong:0, streak:0};
+    r.seen++;
+    if(ok){ r.right++; r.streak++; } else { r.wrong++; r.streak = 0; }
+    st[id] = r;
+    localStorage.setItem(FKEY, JSON.stringify(st));
+  }catch(e){}
+}
+/* Wrong first, then never seen, then the ones already known. This is what
+   makes every new paper lean on the things you actually keep missing. */
+function pickWeighted(ids, want, statOf){
+  const wrong = [], fresh = [], known = [];
+  ids.forEach(id=>{
+    const st = statOf(id);
+    if(st && st.wrong > 0 && st.streak < 2) wrong.push(id);
+    else if(!st || !st.seen) fresh.push(id);
+    else known.push(id);
+  });
+  return shuffle(wrong).concat(shuffle(fresh), shuffle(known)).slice(0, want);
+}
 function mcqById(key, id){ return BANK[key] ? BANK[key].mcq.find(q=>q.id === id) : null; }
 
 /* Even coverage: 5 multiple choice from each lecture, and ten True/False
@@ -2911,13 +2957,15 @@ function buildMockItems(){
   const tfPer = shuffle([2,2,3,3]);
   ORDER.forEach((key, n)=>{
     const pool = TF.filter(t=>t.key === key).map(t=>t.id);
-    shuffle(pool).slice(0, tfPer[n]).forEach(id=>items.push({t:"tf", id, key}));
+    const st = tfStats();
+    pickWeighted(pool, tfPer[n], id=>st[id]).forEach(id=>items.push({t:"tf", id, key}));
   });
   const tf = shuffle(items).slice(0, MOCK_TF);
   const mc = [];
   ORDER.forEach(key=>{
     const mod = BANK[key]; if(!mod) return;
-    shuffle(mod.mcq.map(q=>q.id)).slice(0, MOCK_MCQ/ORDER.length).forEach(id=>{
+    const mstat = modProg(key).q || {};
+    pickWeighted(mod.mcq.map(q=>q.id), MOCK_MCQ/ORDER.length, id=>mstat[id]).forEach(id=>{
       const q = mcqById(key, id);
       mc.push({t:"mcq", id, key, order:shuffle(q.options.map((_,i)=>i))});
     });
@@ -3008,11 +3056,11 @@ function gradeMock(){
     const given = m.answers[it.id];
     if(it.t === "tf"){
       const t = tfById(it.id);
-      rows.push({n:n+1, type:"tf", key:it.key, id:it.id, prompt:t.s, given,
+      rows.push({n:n+1, type:"tf", key:it.key, id:it.id, prompt:t.s, given, flag:!!m.flags[it.id],
                  correct:t.a, ok: given === t.a, why:t.why, tag:t.tag});
     } else {
       const q = mcqById(it.key, it.id);
-      rows.push({n:n+1, type:"mcq", key:it.key, id:it.id, prompt:q.q, given,
+      rows.push({n:n+1, type:"mcq", key:it.key, id:it.id, prompt:q.q, given, flag:!!m.flags[it.id],
                  correct:q.correct, ok: given === q.correct, why:q.explain,
                  options:q.options, order:it.order, tag:q.tag});
     }
@@ -3023,7 +3071,10 @@ function gradeMock(){
 function submitMock(auto){
   stopClock();
   const m = S.mock, rows = gradeMock();
-  rows.forEach(r=>{ if(r.type === "mcq") recordAnswer(r.key, r.id, r.ok); });
+  rows.forEach(r=>{
+    if(r.type === "mcq") recordAnswer(r.key, r.id, r.ok);
+    else tfRecord(r.id, r.ok);
+  });
   const result = {
     at: new Date().toISOString(),
     seconds: Math.min(MOCK_SECONDS, Math.round((Date.now() - m.startedAt)/1000)),
@@ -3044,7 +3095,8 @@ function submitMock(auto){
 function render(){
   const app = document.getElementById("app");
   const views = {home:viewHome, recap:viewRecap, quiz:viewQuiz, roundend:viewRoundEnd,
-                 end:viewEnd, recall:viewRecall, mock:viewMock, mockend:viewMockEnd};
+                 end:viewEnd, recall:viewRecall, mock:viewMock, mockend:viewMockEnd,
+                 mistakes:viewMistakes};
   if(S.view !== "mock") stopClock();
   app.innerHTML = (views[S.view] || viewHome)();
   wire();
@@ -3065,6 +3117,7 @@ function viewMock(){
   const done = Object.keys(m.answers).length;
   const left = Math.max(0, m.endsAt - Date.now());
 
+  const flagged = m.items.filter(x=>m.flags[x.id]).length;
   const grid = m.items.map((x,k)=>{
     const cls = [ "gcell",
       (m.answers[x.id] !== undefined ? "filled" : ""),
@@ -3086,8 +3139,8 @@ function viewMock(){
     const q = mcqById(it.key, it.id), g = m.answers[it.id];
     const opts = it.order.map((real, disp)=>{
       const letter = String.fromCharCode(65+disp);
-      return `<button class="opt mockopt${g === real ? " picked" : ""}" data-pick="${real}">
-        <span class="letter mono">${letter}</span><span>${esc(q.options[real])}</span></button>`;
+      return `<button class="mockopt${g === real ? " picked" : ""}" data-pick="${real}">
+        <span class="okey mono">${letter}</span><span class="otext">${esc(q.options[real])}</span></button>`;
     }).join("");
     body = `<p class="mocktype mono">Multiple choice</p>
       <h2 class="mockq">${esc(q.q)}</h2>
@@ -3096,7 +3149,7 @@ function viewMock(){
 
   return `<div class="wrap narrow">${header("Mock midterm")}
   <div class="mockbar">
-    <span class="mono tiny">question ${m.i+1} of ${n} · ${done} answered</span>
+    <span class="mono tiny">question ${m.i+1} of ${n} · ${done} answered${flagged?` · <span class="flagdot">${flagged} flagged</span>`:""}</span>
     <span id="clock" class="clock mono${left<=300000?" hot":""}${left<=60000?" crit":""}">${clockText(left)}</span>
   </div>
   <div class="meter thin"><div class="meterfill" style="width:${Math.round((done/n)*100)}%"></div></div>
@@ -3105,12 +3158,13 @@ function viewMock(){
 
   <div class="mocknav">
     <button class="btn ghost" id="mPrev"${m.i===0?" disabled":""}>Back</button>
-    <button class="btn ghost" id="mFlag">${m.flags[it.id] ? "Unflag" : "Flag for review"}</button>
+    <button class="btn ghost" id="mFlag">${m.flags[it.id] ? "★ Flagged, unflag" : "☆ Flag for review"}</button>
+    ${flagged ? `<button class="btn ghost" id="mNextFlag">Next flagged (${flagged})</button>` : ""}
     <button class="btn" id="mNext"${m.i===n-1?" disabled":""}>Next</button>
   </div>
 
   <div class="gridwrap">
-    <p class="tiny mono">Jump to any question. Filled means answered, orange means flagged.</p>
+    <p class="tiny mono">Jump to any question. Filled means answered, orange means flagged.${flagged?` You have ${flagged} flagged.`:""}</p>
     <div class="grid30">${grid}</div>
   </div>
 
@@ -3131,7 +3185,19 @@ function viewMockEnd(){
       <td class="mono">${ok} / ${set.length}</td></tr>`;
   }).join("");
 
-  const review = rows.map(x=>{
+  const sortMode = S.revSort || "order";
+  let shown = rows.slice();
+  if(sortMode === "wrongfirst") shown.sort((a,b)=>(a.ok?1:0)-(b.ok?1:0) || a.n-b.n);
+  else if(sortMode === "wrongonly") shown = shown.filter(x=>!x.ok);
+  else if(sortMode === "flagged") shown = shown.filter(x=>x.flag);
+  const wrongN = rows.filter(x=>!x.ok).length, flagN = rows.filter(x=>x.flag).length;
+  const sortBar = `<div class="revbar">
+    ${[["order","In paper order",rows.length],["wrongfirst","Wrong first",rows.length],
+       ["wrongonly","Only what I got wrong",wrongN],["flagged","Only what I flagged",flagN]]
+      .map(([k,lab,cnt])=>`<button class="btn ghost${sortMode===k?" solid":""}" data-rev="${k}"${cnt?"":" disabled"}>${lab} (${cnt})</button>`).join("")}
+  </div>`;
+
+  const review = shown.map(x=>{
     const chip = TAGS[x.tag] ? `<span class="chip ${TAGS[x.tag].c}">${TAGS[x.tag].label}</span>` : "";
     let detail;
     if(x.type === "tf"){
@@ -3143,9 +3209,10 @@ function viewMockEnd(){
       detail = `<p class="rline"><span class="mono tiny">your answer</span> ${g}</p>
         <p class="rline"><span class="mono tiny">correct</span> ${esc(x.options[x.correct])}</p>`;
     }
-    return `<article class="rcard ${x.ok ? "good" : "bad"}">
+    return `<article class="rcard ${x.ok ? "good" : "bad"}${x.flag ? " flagged" : ""}">
       <div class="rtop"><span class="mono tiny">${x.n}. ${x.type === "tf" ? "True or false" : "Multiple choice"} · ${x.key}</span>
-        ${chip}<span class="verdict mono">${x.ok ? "correct" : (x.given === undefined ? "blank" : "wrong")}</span></div>
+        ${chip}${x.flag ? `<span class="flagtag mono">★ flagged</span>` : ""}
+        <span class="verdict mono">${x.ok ? "correct" : (x.given === undefined ? "blank" : "wrong")}</span></div>
       <p class="rprompt">${esc(x.prompt)}</p>
       ${detail}
       <p class="rwhy">${fmt(x.why)}</p>
@@ -3169,16 +3236,72 @@ function viewMockEnd(){
 
   <div class="mocknav">
     <button class="btn solid" data-act="mock">Another paper</button>
+    <button class="btn ghost" data-act="mistakes">What I keep missing</button>
     <button class="btn ghost" data-act="home">Back to the lectures</button>
   </div>
 
   <h2 class="revhead">Every question, with the reasoning</h2>
-  <div class="review">${review}</div>
+  ${sortBar}
+  <div class="review">${review || `<p class="sub">Nothing in that group.</p>`}</div>
 
   <div class="mocknav">
     <button class="btn solid" data-act="mock">Another paper</button>
     <button class="btn ghost" data-act="home">Back to the lectures</button>
   </div></div>`;
+}
+
+/* Everything still unlearned: wrong at least once and not yet right twice
+   in a row. Clearing this list is the whole point of the mock. */
+function openMistakes(){ go("mistakes"); }
+function mistakeRows(){
+  const out = [], st = tfStats();
+  TF.forEach(t=>{
+    const r = st[t.id];
+    if(r && r.wrong > 0 && r.streak < 2)
+      out.push({type:"tf", key:t.key, prompt:t.s, correct:t.a ? "True" : "False",
+                why:t.why, tag:t.tag, wrong:r.wrong});
+  });
+  ORDER.forEach(key=>{
+    const mod = BANK[key]; if(!mod) return;
+    const q = modProg(key).q || {};
+    mod.mcq.forEach(x=>{
+      const r = q[x.id];
+      if(r && r.wrong > 0 && r.streak < 2)
+        out.push({type:"mcq", key, prompt:x.q, correct:x.options[x.correct],
+                  why:x.explain, tag:x.tag, wrong:r.wrong});
+    });
+  });
+  return out.sort((a,b)=> b.wrong - a.wrong || ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
+}
+function viewMistakes(){
+  const rows = mistakeRows();
+  const byKey = ORDER.map(k=>{
+    const c = rows.filter(r=>r.key===k).length;
+    return c ? `<span class="chip c-red">${k} · ${c}</span>` : `<span class="chip c-green">${k} · clear</span>`;
+  }).join(" ");
+  const list = rows.map(r=>{
+    const chip = TAGS[r.tag] ? `<span class="chip ${TAGS[r.tag].c}">${TAGS[r.tag].label}</span>` : "";
+    return `<article class="rcard bad">
+      <div class="rtop"><span class="mono tiny">${r.key} · ${r.type === "tf" ? "True or false" : "Multiple choice"}
+        · missed ${r.wrong}×</span>${chip}</div>
+      <p class="rprompt">${esc(r.prompt)}</p>
+      <p class="rline"><span class="mono tiny">correct</span> ${esc(r.correct)}</p>
+      <p class="rwhy">${fmt(r.why)}</p>
+    </article>`;
+  }).join("");
+  return `<div class="wrap narrow">${header("Everything I keep missing")}
+    <section class="resulthead">
+      <h1 class="mistakehead">${rows.length} still unlearned</h1>
+      <p class="sub">Wrong at least once, and not yet right twice in a row. Each new mock paper
+        pulls from this list first, so getting them right twice is what clears them.</p>
+      <p class="legend" style="justify-content:center;margin-top:10px">${byKey}</p>
+    </section>
+    <div class="mocknav">
+      <button class="btn solid" data-act="mock">Sit a paper now</button>
+      <button class="btn ghost" data-act="home">Back</button>
+    </div>
+    <div class="review">${list || `<p class="sub">Nothing outstanding. Sit a paper to find the next gap.</p>`}</div>
+  </div>`;
 }
 
 function mockHomeCard(){
@@ -3194,11 +3317,14 @@ function mockHomeCard(){
     <h3>The real format, under the real clock</h3>
     <p class="sub">30 questions in 30 minutes. 10 true or false, then 20 multiple choice, drawn across all four lectures and their cases. No feedback until you submit.</p>
     ${last ? `<p class="tiny mono">last ${last.score}/30 · best ${best}/30</p>` : `<p class="tiny mono">not attempted yet</p>`}
+    ${(()=>{ const mk = mistakeRows().length;
+       return mk ? `<p class="weakline"><span class="chip c-red">${mk} still unlearned</span></p>` : ""; })()}
     ${pending ? `<p class="weakline"><span class="chip c-red">a paper is still running</span></p>` : ""}
     <div class="cardbtns">
       ${pending ? `<button class="btn solid" id="mResume">Resume the paper</button>
                    <button class="btn ghost" id="mDrop">Discard it</button>`
                 : `<button class="btn solid" data-act="mock">Start the mock midterm</button>`}
+      ${mistakeRows().length ? `<button class="btn ghost" data-act="mistakes">What I keep missing</button>` : ""}
     </div>
   </article>`;
 }
@@ -3726,7 +3852,8 @@ function wire(){
       else if(a === "recap") openRecap(k);
       else if(a === "recall") openRecall(k);
       else if(a === "home"){ S.confirmReset = null; go("home"); }
-      else if(a === "mock") startMock();
+      else if(a === "mock"){ S.revSort = "order"; startMock(); }
+      else if(a === "mistakes") openMistakes();
     });
   });
   if(S.view === "quiz"){
@@ -3762,6 +3889,16 @@ function wire(){
   if(id("mNext"))   id("mNext").addEventListener("click", ()=>mockGo(S.mock.i+1));
   if(id("mFlag"))   id("mFlag").addEventListener("click", mockFlag);
   if(id("mSubmit")) id("mSubmit").addEventListener("click", ()=>submitMock(false));
+  if(id("mNextFlag")) id("mNextFlag").addEventListener("click", ()=>{
+    const m = S.mock, n = m.items.length;
+    for(let k=1;k<=n;k++){
+      const j = (m.i + k) % n;
+      if(m.flags[m.items[j].id]){ mockGo(j); return; }
+    }
+  });
+  document.querySelectorAll("[data-rev]").forEach(b=>{
+    b.addEventListener("click", ()=>{ S.revSort = b.dataset.rev; render(); });
+  });
   document.querySelectorAll("[data-tf]").forEach(b=>{
     b.addEventListener("click", ()=>mockSet(b.dataset.tf === "true"));
   });
