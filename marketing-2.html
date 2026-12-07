@@ -96,6 +96,65 @@ button{font-family:inherit;font-size:1rem;color:inherit;-webkit-appearance:none;
 .kw{background:color-mix(in srgb,var(--c,var(--cyan)) var(--tint),transparent);
   color:var(--c,var(--cyan));font-weight:600;font-style:normal;border-radius:4px;padding:1px 5px;}
 strong{color:var(--strong);font-weight:700;}
+/* ------------------------------ mock midterm ---------------------------- */
+.mockbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;}
+.clock{font-size:1.5rem;font-weight:700;letter-spacing:.04em;padding:4px 12px;border-radius:8px;
+  border:1px solid var(--line);color:var(--ink);background:var(--panel);}
+.clock.hot{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 55%,transparent);}
+.clock.crit{color:var(--red);border-color:color-mix(in srgb,var(--red) 70%,transparent);
+  animation:tick 1s steps(2,end) infinite;}
+@keyframes tick{50%{opacity:.45;}}
+.meter.thin{height:4px;margin-bottom:18px;}
+.mockcard{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blue);
+  border-radius:12px;padding:22px 24px;margin-bottom:16px;}
+.mocktype{color:var(--muted);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;}
+.mockq{font-size:1.14rem;line-height:1.5;margin:0 0 18px;font-weight:650;color:var(--ink);}
+.tfrow{display:flex;gap:12px;}
+.tfbtn{flex:1;padding:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);
+  color:var(--ink);font:inherit;font-weight:650;font-size:1rem;cursor:pointer;transition:.12s;}
+.tfbtn:hover{border-color:var(--blue);}
+.tfbtn.picked{background:color-mix(in srgb,var(--blue) 16%,transparent);
+  border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);}
+.mockopt.picked{background:color-mix(in srgb,var(--blue) 14%,transparent);
+  border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);}
+.mocknav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0;}
+.gridwrap{margin:22px 0 14px;padding-top:16px;border-top:1px solid var(--line);}
+.grid30{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.gcell{width:30px;height:30px;border-radius:7px;border:1px solid var(--line);background:var(--bg);
+  color:var(--muted);font-size:.7rem;cursor:pointer;padding:0;transition:.12s;}
+.gcell:hover{border-color:var(--blue);color:var(--ink);}
+.gcell.filled{background:color-mix(in srgb,var(--blue) 24%,transparent);color:var(--ink);
+  border-color:color-mix(in srgb,var(--blue) 45%,transparent);}
+.gcell.flag{border-color:var(--orange);color:var(--orange);}
+.gcell.here{outline:2px solid var(--ink);outline-offset:1px;}
+.submitrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  padding-top:16px;border-top:1px solid var(--line);}
+.submitrow .tiny{color:var(--muted);max-width:430px;}
+.resulthead{text-align:center;padding:26px 0 18px;}
+.resulthead h1{font-size:2.4rem;margin:0 0 2px;}
+.resulthead .big{font-size:1.1rem;color:var(--muted);margin:0 0 10px;}
+.resulthead .warn{color:var(--orange);font-weight:600;}
+.restable{width:100%;border-collapse:collapse;margin:0 0 6px;}
+.restable td{padding:9px 12px;border-bottom:1px solid var(--line);font-size:.9rem;}
+.restable td:last-child{text-align:right;color:var(--muted);}
+.revhead{font-size:1.05rem;margin:26px 0 12px;padding-top:18px;border-top:1px solid var(--line);}
+.review{display:flex;flex-direction:column;gap:12px;}
+.rcard{border:1px solid var(--line);border-left:3px solid var(--line);border-radius:10px;
+  padding:14px 16px;background:var(--panel);}
+.rcard.good{border-left-color:var(--green);}
+.rcard.bad{border-left-color:var(--red);}
+.rtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;}
+.rtop .mono.tiny{color:var(--muted);}
+.verdict{margin-left:auto;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;}
+.rcard.good .verdict{color:var(--green);}
+.rcard.bad .verdict{color:var(--red);}
+.rprompt{font-weight:600;margin:0 0 7px;line-height:1.45;}
+.rline{margin:0 0 3px;font-size:.88rem;color:var(--ink);}
+.rline .mono.tiny{color:var(--muted);margin-right:4px;}
+.rwhy{margin:8px 0 0;font-size:.88rem;line-height:1.55;color:var(--muted);}
+.mockcardhome{grid-column:1 / -1;}
+.cardbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+
 </style>
 </head>
 <body>
@@ -105,9 +164,10 @@ strong{color:var(--strong);font-weight:700;}
 /* =========================================================================
    MARKETING MIDTERM 2 STUDY ENGINE
 
-   HOW TO ADD A LECTURE
-   Copy the TEMPLATE at the bottom of BANK, rename the key to L6, L7 or L8,
-   fill in recap, mcq and recall. Nothing else in the file needs editing.
+   STRUCTURE
+   All four lectures, L5 to L8, are built. Each entry in BANK holds recap,
+   mcq and recall. To add or change one, edit that entry alone. Nothing
+   else in the file needs touching.
 
    TEXT MARKUP inside any string
      *term*      renders as a colour highlighted keyword in that block's hue
@@ -146,6 +206,16 @@ const TAGS = {
   services:    {label:"Services",     c:"c-green"},
   decisions:   {label:"Product decisions", c:"c-cyan"},
   branding:    {label:"Branding",     c:"c-violet"},
+  pricebasics: {label:"Price basics",      c:"c-blue"},
+  valuebased:  {label:"Value based",       c:"c-violet"},
+  costbased:   {label:"Cost based",        c:"c-cyan"},
+  costtypes:   {label:"Types of cost",     c:"c-orange"},
+  compbased:   {label:"Competition based", c:"c-green"},
+  external:    {label:"Other factors",     c:"c-green"},
+  newprice:    {label:"New product price", c:"c-violet"},
+  mixprice:    {label:"Product mix",       c:"c-orange"},
+  adjust:      {label:"Adjustments",       c:"c-orange"},
+  pricechange: {label:"Price changes",     c:"c-cyan"},
   casework:    {label:"Case",         c:"c-magenta"}
 };
 
@@ -1586,19 +1656,1037 @@ const BANK = {
     ]
   }
 
-  /* ========================= TEMPLATE, COPY FOR L8 =========================
   ,L8:{
-    title:"Pricing",
+    title:"Pricing, Understanding and Capturing Customer Value",
     lecture:"Lecture 8",
-    chapter:"Chapter 10",
+    chapter:"Chapter 10, Pricing: Understanding and Capturing Customer Value",
     caseName:"MSC Cruises",
     unlocked:true,
-    recap:[ {heading:"", c:"c-blue", items:[ {t:'def', term:'', text:''} ]} ],
-    mcq:[ {id:"L8q01", tag:"product", q:"", options:["","","","",""], correct:0, explain:""} ],
-    recall:[ {prompt:"", answer:""} ]
+
+    recap:[
+      {
+        heading:"What a price is, and the band it has to sit in",
+        c:"c-blue",
+        items:[
+          {t:'def', term:'Price', text:'The *amount of money charged for a product or service*, or **the sum of all the values that customers exchange** for the benefits of having or using it.'},
+          {t:'key', text:'Memory hook. Price is the **only element of the marketing mix that produces revenue**. Every other element represents a cost. That single sentence is the reason this lecture exists, and it is asked directly.'},
+          {t:'table',
+           head:['Boundary','What sets it','What happens if you cross it'],
+           rows:[
+             ['Price ceiling, the top','*Consumer perceptions of value*','No demand. Nobody buys above what they think it is worth'],
+             ['Price floor, the bottom','*Product costs*','No profit. You sell below what it cost you to make'],
+             ['The space between','*Competitors strategies and prices*, plus other internal and external factors','This is where the actual decision is made']
+           ]},
+          {t:'trap', text:'The classic swap. **Costs set the floor, perceptions of value set the ceiling.** Costs are at the bottom because you cannot go lower and survive. Value is at the top because you cannot go higher and sell. If you remember which word means bottom you have the question.'},
+          {t:'key', text:'Underpricing is not the safe option. An underpriced product sells well but *produces less revenue than it would have at the perceived value level*. Charging more than perceived value means sales suffer. Both errors are tested.'}
+        ]
+      },
+      {
+        heading:"The three major pricing strategies",
+        c:"c-violet",
+        items:[
+          {t:'list', label:'The three, and this list is the backbone of the whole lecture', points:[
+            '*Customer value based pricing*, the price comes from what buyers think it is worth',
+            '*Cost based pricing*, the price comes from what it cost plus a fair return',
+            '*Competition based pricing*, the price comes from competitors strategies, costs, prices and market offerings']},
+          {t:'def', term:'Customer value based pricing', text:'Uses *buyers perceptions of what a product is worth*, **not the seller cost**, as the key to pricing. Price is considered along with the other mix variables **before** the marketing programme is set.'},
+          {t:'flow', steps:['Assess customer needs and value perceptions','Set target price to match perceived value','Determine costs that can be incurred','Design product to deliver desired value at target price'], note:'Value based pricing. It starts at the customer and ends at the product.'},
+          {t:'flow', steps:['Design a good product','Determine product costs','Set price based on cost','Convince buyers of the value'], note:'Cost based pricing. It starts at the product and ends at the customer, which is the exact reverse.'},
+          {t:'trap', text:'**Value based pricing is the reverse process of cost based pricing.** Any question asking which is the reverse of which, or which considers price before the programme is set, is testing these two arrows and nothing else.'},
+          {t:'def', term:'Good value pricing', text:'Offering *just the right combination of quality and good service at a fair price*. It has two forms, below.'},
+          {t:'table',
+           head:['Form','What it does','Who it suits'],
+           rows:[
+             ['*Everyday low pricing*, EDLP','A **constant everyday low price** with few or no temporary discounts','Walmart, Trader Joes. Buyers with no time or patience for specials and coupons'],
+             ['*High low pricing*','**Higher prices every day** but frequent promotions temporarily lowering selected items','Department stores. Buyers who enjoy hunting for the deal']
+           ]},
+          {t:'def', term:'Value added pricing', text:'Attaching *value added features and services to differentiate* the company offers, and **thus support charging higher prices** rather than cutting price to match competitors.'},
+          {t:'def', term:'Pricing power', text:'A company *power to escape price competition and to justify higher prices and margins*. To maintain or increase it a firm must **retain or build the value of its marketing offer**.'},
+          {t:'key', text:'Memory hook for the value family. *Good value* is right quality at a fair price, aimed down. *Value added* is extra features to justify a higher price, aimed up. Same word, opposite direction.'}
+        ]
+      },
+      {
+        heading:"Cost based pricing and the three types of cost",
+        c:"c-cyan",
+        items:[
+          {t:'def', term:'Cost based pricing', text:'Setting prices based on *the costs for producing, distributing and selling the product*, **plus a fair rate of return for the company effort and risk**.'},
+          {t:'table',
+           head:['Cost type','Definition','Slide examples'],
+           rows:[
+             ['*Fixed costs*, overhead','Costs that **do not vary** with production or sales level','Rent, heat, interest, executive salaries'],
+             ['*Variable costs*','Costs that **vary directly with the level of production**','Packaging, raw materials'],
+             ['*Total costs*','The **sum of the fixed and variable costs** for any given level of production','Both of the above together']
+           ]},
+          {t:'key', text:'Memory hook. Fixed costs stay the same in total as volume rises, which means they **fall per unit**. That is the whole reason economies of scale exist, and it is why the MSC case works the way it does.'},
+          {t:'def', term:'Cost plus pricing, markup pricing', text:'Adding a *standard markup to the cost of the product*. It is **the simplest pricing method**, used by lawyers, accountants and other professionals.'},
+          {t:'def', term:'Break even pricing, target return pricing', text:'Setting price *to break even on costs, or to make a target return*. It uses a **break even chart** showing total cost and total revenue at different volumes, and break even volume is where **the two lines intersect**.'},
+          {t:'list', label:'Why cost plus survives, and why it should not', points:[
+            'It survives because sellers are *more certain about costs than about demand*, it simplifies pricing, and when everyone uses it prices are similar so **price competition is minimised**',
+            'It fails because it **ignores demand and competitor prices entirely**, which is the single most examinable drawback',
+            'Many people feel it is *fairer to both sides*, since sellers earn a fair return without exploiting strong demand']},
+          {t:'trap', text:'The question *why is markup pricing not practical* has one answer, **it ignores demand**. Every other option in that question is a reason it is popular, not a reason it is impractical. Read the direction of the question before the options.'},
+          {t:'list', label:'From the book, behind the cost curves, worth knowing', points:[
+            '*Short run average cost*, SRAC, is average cost at different levels of production in a fixed plant',
+            '*Long run average cost*, LRAC, tells the producer **how large a plant should be** to be most efficient',
+            '*The experience curve, learning curve*, is the fall in **average cost with accumulated production experience**, as workers become better organised and more familiar with equipment',
+            'A firm building strategy on the experience curve prices **low**, to buy volume and ride cost down. The risk is that **aggressive pricing gives the product a cheap image** and customers lose interest']}
+        ]
+      },
+      {
+        heading:"Competition based pricing, and the other considerations",
+        c:"c-green",
+        items:[
+          {t:'def', term:'Competition based pricing', text:'Setting prices based on *competitors strategies, costs, prices and market offerings*. The question to ask is how the company offer compares in **customer value** against the nearest competitor.'},
+          {t:'def', term:'Target costing', text:'Starts with an *ideal selling price based on consumer value considerations*, and **then targets costs that will ensure the price is met**. The order is reversed on purpose.'},
+          {t:'trap', text:'*Target costing* and *cost plus* run in opposite directions. Target costing: **price first, then force the cost to fit**. Cost plus: **cost first, then add a markup**. P and G and the Spinbrush is the target costing example, because the segment and the price came before the product.'},
+          {t:'list', label:'External factors affecting price decisions', points:[
+            'The nature of the *market and demand*, which sets the ceiling',
+            '*Competitors strategies and prices*',
+            '*Economic conditions*, boom, recession, inflation, interest rates',
+            'The *reseller response to price*. Resellers must be left a fair profit',
+            '*Government* and *social concerns*']},
+          {t:'table',
+           head:['Market type','Structure','Pricing freedom'],
+           rows:[
+             ['*Pure competition*','Many buyers and sellers, a **uniform commodity** such as wheat, copper, securities','Almost none. Charge above the going price and you lose the business'],
+             ['*Monopolistic competition*','Many buyers and sellers trading **over a range of prices**, not one price','Real, because offers are differentiated'],
+             ['*Oligopolistic competition*','**A few sellers**, each highly sensitive to the others pricing and strategy','Real but dangerous, every move is answered'],
+             ['*Pure monopoly*','A **single seller**','Full, but restrained by fear of regulation, of attracting competition, and by the wish to penetrate faster']
+           ]},
+          {t:'def', term:'Price elasticity of demand', text:'How *responsive demand is to a change in price*. It is **percent change in quantity demanded divided by percent change in price**. *Inelastic* means demand hardly changes when price changes. *Elastic* means demand changes greatly.'},
+          {t:'key', text:'Memory hook. **The less elastic the demand, the more it pays to raise the price.** Inelastic demand is a licence to charge more, which is why pricing power and differentiation are worth building.'},
+          {t:'trap', text:'Buyers are **less** price sensitive when the product is unique, of high quality or prestige, when substitutes are hard to find, and when the total expenditure is **low relative to their income**. A *high* expenditure relative to income makes them **more** sensitive, which is the odd one out in that question.'},
+          {t:'key', text:'The *prestige goods exception*. For prestige products a higher price can make the item **seem more desirable**, so demand can rise with price. Gibson lowered its guitar prices and sold fewer guitars, because customers stopped distinguishing its superiority.'}
+        ]
+      },
+      {
+        heading:"Pricing a new product, the two choices",
+        c:"c-violet",
+        items:[
+          {t:'table',
+           head:['Strategy','What it does','What it needs'],
+           rows:[
+             ['*Market skimming pricing*','Sets a **high initial price** to skim revenue layers from the market, lowering it later','Product **quality and image must support the price**, and buyers must want the product at that price'],
+             ['*Market penetration pricing*','Sets a **low price** for a new product','To attract **a large number of buyers and a large market share**']
+           ]},
+          {t:'key', text:'Memory hook. Skim takes the cream off the top, a thin layer at a time, so it is the high price. Penetration drives in deep and wide, so it is the low price and the share grab.'},
+          {t:'trap', text:'Skimming is not just a high price, it is a **high price that comes down in layers over time**. A permanently high price supported by image is premium positioning, not skimming. And penetration is chosen for **share**, not for revenue.'}
+        ]
+      },
+      {
+        heading:"Product mix pricing, the five",
+        c:"c-orange",
+        items:[
+          {t:'table',
+           head:['Strategy','What it prices','The test'],
+           rows:[
+             ['*Product line pricing*','Price steps **between products in a line**','Based on cost differences, customer evaluations of features, and competitors prices'],
+             ['*Optional product pricing*','**Optional or accessory** products sold with the main product','The buyer can say no and still have a working product'],
+             ['*Captive product pricing*','Products that **must be used along with** the main product','The buyer cannot say no. Razor and blades, printer and cartridges'],
+             ['*By product pricing*','A price for **by products**','So the main product price can be more competitive'],
+             ['*Product bundle pricing*','**Several products combined** at a reduced price','The bundle costs less than the parts bought separately']
+           ]},
+          {t:'trap', text:'*Optional* against *captive* is the pair they separate you on. Optional is a choice, a sunroof on a car. Captive is a requirement, the cartridge for the printer. Ask whether the main product still works without it.'},
+          {t:'key', text:'Captive product pricing is a modest margin on the device and a durable annuity on the consumable. Once you see the shape you will recognise it everywhere.'}
+        ]
+      },
+      {
+        heading:"Price adjustment, the seven",
+        c:"c-orange",
+        items:[
+          {t:'list', label:'The seven, and the exam expects the list', points:[
+            '*Discount and allowance pricing*',
+            '*Segmented pricing*',
+            '*Psychological pricing*',
+            '*Promotional pricing*',
+            '*Geographical pricing*',
+            '*Dynamic pricing*',
+            '*International pricing*']},
+          {t:'def', term:'Discount and allowance pricing', text:'*Reducing prices to reward customer responses* such as **making volume purchases, paying early, or promoting the product**.'},
+          {t:'def', term:'Segmented pricing', text:'Selling a product or service at *two or more prices*, where **the difference in prices is not based on differences in costs**. That last clause is the whole definition and is where the question hides.'},
+          {t:'table',
+           head:['The four forms','What varies'],
+           rows:[
+             ['*Customer segment pricing*','Who is buying, for example a student or senior rate'],
+             ['*Product form pricing*','The version of the product, priced apart from its cost'],
+             ['*Location based pricing*','Where it is sold or used, for example seats in a theatre'],
+             ['*Time based pricing*','When it is bought, by season, day or hour']
+           ]},
+          {t:'list', label:'Four conditions for segmented pricing to work', points:[
+            'The market must be *segmentable*',
+            'Segments must show *different degrees of demand*',
+            'The *costs of segmenting cannot exceed the extra revenue* earned',
+            'It must be *legal*']},
+          {t:'def', term:'Psychological pricing', text:'Considering *the psychology of prices and not simply the economics*. The price is used **to say something about the product**.'},
+          {t:'def', term:'Reference prices', text:'Prices that *buyers carry in their minds* and **refer to when they look at a given product**.'},
+          {t:'def', term:'Promotional pricing', text:'*Temporarily pricing products below the list price, and sometimes even below cost*, to **increase short run sales**. Examples are special event pricing, limited time offers, cash rebates, low interest financing, extended warranties and free maintenance.'},
+          {t:'table',
+           head:['The last three','What it decides'],
+           rows:[
+             ['*Geographical pricing*','What to charge customers **in different parts of the country or the world**'],
+             ['*Dynamic pricing*','**Adjusting prices continually** to meet the characteristics and needs of individual customers and situations'],
+             ['*International pricing*','What prices to charge **in different countries**']
+           ]},
+          {t:'trap', text:'*Promotional* against *segmented*. Promotional is **temporary and for everybody**, a sale. Segmented is **ongoing and different prices for different buyers**, with no cost difference behind it. A matinee ticket is segmented. A one week sale is promotional.'},
+          {t:'trap', text:'*Discount and allowance* against *segmented*. A discount rewards a **buyer behaviour**, buying in volume or paying early. Segmented pricing charges different prices for **who, what form, where or when**, with no behaviour required.'}
+        ]
+      },
+      {
+        heading:"Price changes, initiating and responding",
+        c:"c-cyan",
+        items:[
+          {t:'table',
+           head:['Move','Why a firm makes it'],
+           rows:[
+             ['*Price cuts*','**Excess capacity**, or a drive for **increased market share**'],
+             ['*Price increases*','**Cost inflation**, or **increased demand**']
+           ]},
+          {t:'flow', steps:['Has a competitor cut its price?','Will a lower price affect our market share and profit?','Can and should effective action be taken?','Choose one of the four responses'], note:'Responding to competitor price changes. Notice that three questions come before any action.'},
+          {t:'list', label:'The four responses, and only one of them is matching', points:[
+            '*Reduce price*',
+            '*Raise perceived value*',
+            '*Improve quality and increase price*',
+            '*Launch a low price fighter brand*']},
+          {t:'trap', text:'**Three of the four responses do not involve matching the cut, and two of them move in the opposite direction.** The fighter brand is the elegant one, because it defends the low end without dragging the main brand price, and therefore its positioning, down with it.'},
+          {t:'key', text:'When a competitor goes high price and high margin, rivals are **drawn in to compete**. When a competitor goes low price and low margin, rivals **may be unable to compete and leave the market**. The direction of the price move decides whether you attract or repel entry.'}
+        ]
+      },
+      {
+        heading:"Case file, MSC Cruises",
+        c:"c-magenta",
+        items:[
+          {t:'def', term:'The situation', text:'Founded 1970 by Gianluigi Aponte with *one second hand ship and 5,000 dollars*. Entered cruising in 1989, and by 2003 recognised the **second hand low cost approach would not work in cruising**, so it began a new ship investment programme. Now the **fourth largest** cruise line with about **5 percent share**, running its entire fleet **under one brand**, aiming to be third by 2025.'},
+          {t:'key', text:'The industry reinvented itself by **repositioning cruise ships from transport vehicles into mobile holiday destinations**. That is a positioning move from Lecture 5 and it is why value based pricing became possible at all. Passengers went from under 4 million in 1990 to about 24 million in 2016.'},
+          {t:'table',
+           head:['The numbers that drive the pricing','Figure'],
+           rows:[
+             ['Average industry operating profit margin','About **10 percent**'],
+             ['Industry revenue, and so industry net income','Approaching **40 billion dollars**, giving about **4 billion**'],
+             ['Share of revenue from passenger tickets','Only **70 to 75 percent**. The rest is drinks, excursions, shops, casino, internet, spa, photos, premium dining'],
+             ['Cost of a new ship','**500 million to 1 billion dollars**, plus later refurbishment'],
+             ['Cabin categories offered','Up to **20**, by deck, size, view, interior or exterior, mid or end ship']
+           ]},
+          {t:'list', label:'Why each of the three strategies has a case here', points:[
+            '*Cost based*. **Very high fixed costs**, ship depreciation, interest expense, maintenance. MSC is **privately owned**, has no access to public equity, and relies on borrowing and profit reinvestment, so cost recovery matters',
+            '*Competitor based*. The internet and review sites such as TripAdvisor made comparison easy, first time cruisers have **no brand loyalty** and may think all lines are the same, so similar cruises get judged on price',
+            '*Value based*. The cruise is **the destination itself**, a completely packaged experience, accommodation, food, entertainment, casinos, spas, kids clubs, several countries in one week, which no flight and resort package matches directly']},
+          {t:'def', term:'The MSC pricing approach', text:'Advertise a *headline price based on the cheapest interior cabin*, then **up sell** through better cabins and service packages during booking, and **maximise the other revenue streams** on board, drinks packages, excursions, internet, shops, a daily service charge in place of tipping.'},
+          {t:'key', text:'Why dynamic pricing is unavoidable here. **High fixed cost, near zero marginal cost for one more occupied cabin, perishable inventory, seasonal demand**, and buyers who range from price sensitive early planners to last minute deal hunters. An unsold cabin earns nothing forever, so a low price beats an empty berth.'},
+          {t:'key', text:'The clean way to discount without destroying the price everywhere. MSC offers special deals **in certain countries or through selected travel agencies**, which is location based and channel based segmented pricing rather than a public price cut.'},
+          {t:'trap', text:'The weakness of the low headline price. A first time customer who assumed **almost everything was paid for at the start** can be unsettled by the final bill. The strength is an attractive entry price and high ancillary margin. Expect to be asked for **both** sides.'},
+          {t:'list', label:'Segmentation in the case, five demographic segments', points:[
+            '*Families*, who want flexible dining, on board service and activities. MSC targets them for **shorter cruises**, with children travel free, kids clubs and a family games room',
+            '*Seniors*, **more price sensitive** because they are more likely to be repeat passengers, and more interested in entertainment. MSC targets them for **longer cruises**',
+            '*Singles*, who look for social spaces and group activities',
+            '*Honeymoon or romantic couples*',
+            '*The disabled*']}
+        ]
+      }
+    ],
+    mcq:[
+      {id:"L8q01", tag:"pricebasics",
+       q:"Price is defined in the lecture as the amount of money charged, and also as which broader quantity?",
+       options:[
+         "The sum of all the values customers exchange for the benefits of using it",
+         "The sum of all the costs a firm absorbs in producing and distributing it",
+         "The margin left to the seller once distribution and promotion are deducted",
+         "The share of the customer total budget the category can reasonably claim",
+         "The amount a reseller is willing to pay before adding a standard markup"],
+       correct:0,
+       explain:"The slide gives both halves. Price is the amount of money charged, *or the sum of all the values that customers exchange for the benefits of having or using the product or service*. The broader half is about what customers give up, not about what the seller spends."},
+
+      {id:"L8q02", tag:"pricebasics",
+       q:"What makes price unique among the elements of the marketing mix?",
+       options:[
+         "It is the only element that produces revenue, the rest represent costs",
+         "It is the only element that can be changed without redesigning the offer",
+         "It is the only element the customer evaluates before any purchase is made",
+         "It is the only element regulated by government in most national markets",
+         "It is the only element a reseller can adjust without the producer consent"],
+       correct:0,
+       explain:"This is the single most quoted sentence of the lecture. *Price is the only element in the marketing mix that produces revenue*, and the only one that does not represent costs. Several of the other options are true in some situations, which is exactly why they are offered."},
+
+      {id:"L8q03", tag:"pricebasics",
+       q:"Consumer perceptions of the product value set which boundary for the price?",
+       options:[
+         "The ceiling, because above it there is no demand for the product",
+         "The floor, because below it the firm cannot recover what it spent",
+         "The midpoint, around which competitor prices are then arranged",
+         "The break even volume, at which revenue and total costs are equal",
+         "The target return, which the firm needs to justify the investment"],
+       correct:0,
+       explain:"Perceived value sits at the **top**. Price above it means no demand. Costs sit at the **bottom**, the floor, because below them there is no profit. Between the two sit competitors strategies and prices, and the other internal and external factors."},
+
+      {id:"L8q04", tag:"pricebasics",
+       q:"Product costs set which boundary for the price?",
+       options:[
+         "The floor, because below it the product produces no profit at all",
+         "The ceiling, because above it buyers will refuse to pay the price",
+         "The reference point buyers carry in mind when judging the offer",
+         "The going rate that competitors in the industry tend to converge on",
+         "The elastic range within which demand responds strongly to changes"],
+       correct:0,
+       explain:"Costs are the floor. This is the mirror of the previous question and the pair is deliberately swapped in exams. Costs at the bottom, perceived value at the top, everything else decides where inside the band you sit."},
+
+      {id:"L8q05", tag:"pricebasics",
+       q:"A company prices a product below the level customers perceive it to be worth. What is the predicted result?",
+       options:[
+         "It sells very well but earns less revenue than a higher price would",
+         "It sells very well and earns the maximum revenue the market allows",
+         "It sells poorly because a low price signals poor quality to buyers",
+         "It sells poorly because resellers refuse to carry a low margin item",
+         "It sells steadily and shifts the perceived value upward over time"],
+       correct:0,
+       explain:"Underpriced products sell very well, *but they produce less revenue than they would have if price were raised to the perceived value level*. The opposite error, charging more than perceived value, makes sales suffer. Both directions are tested."},
+
+      {id:"L8q06", tag:"pricebasics",
+       q:"Which of these is the customer oriented approach among the major pricing strategies?",
+       options:[
+         "Value based pricing, which starts from buyers perceptions of worth",
+         "Break even pricing, which starts from the volume needed to cover costs",
+         "Target return pricing, which starts from the profit the firm requires",
+         "Cost plus pricing, which starts from a standard markup over unit cost",
+         "Going rate pricing, which starts from what the nearest rivals charge"],
+       correct:0,
+       explain:"Only value based pricing starts at the customer. Break even, target return and cost plus are all cost based, and going rate is competition based. The grouping matters more than the individual definitions."},
+
+      {id:"L8q07", tag:"valuebased",
+       q:"Value based pricing uses which input as the key to setting the price?",
+       options:[
+         "Buyers perceptions of what the product is worth to them",
+         "The seller accumulated cost of producing and distributing it",
+         "The average of the prices charged by the closest competitors",
+         "The rate of return the firm has promised to its own investors",
+         "The reseller margin requirement for carrying the product line"],
+       correct:0,
+       explain:"The definition is explicit that it uses buyers perceptions of worth *and not the seller cost*. The other four inputs all belong to cost based or competition based pricing, which is the distinction being tested."},
+
+      {id:"L8q08", tag:"valuebased",
+       q:"Value based pricing is described as the reverse process of which approach?",
+       options:[
+         "Cost based pricing, which designs first and convinces buyers last",
+         "Competition based pricing, which reads rival prices before deciding",
+         "Promotional pricing, which cuts below list price for a short period",
+         "Segmented pricing, which charges different buyers different prices",
+         "Target costing, which fixes the selling price and squeezes the cost"],
+       correct:0,
+       explain:"Cost based runs product, cost, price, value. Value based runs customers, value, price, cost, product. They are the same four stages read in opposite directions. Target costing is a close relative of value based, not its reverse, which is why it is offered here."},
+
+      {id:"L8q09", tag:"valuebased",
+       q:"In which approach is price considered alongside the other mix variables before the marketing programme is set?",
+       options:[
+         "Value based pricing, because the target price comes first",
+         "Cost based pricing, because the product design comes first",
+         "Markup pricing, because the standard margin is fixed in advance",
+         "Break even pricing, because the volume target is fixed in advance",
+         "Going rate pricing, because the industry price is known in advance"],
+       correct:0,
+       explain:"The slide states this of value based pricing. The price is treated as a planning input, not an output calculated once the product exists. In cost based pricing the price cannot be known until the design and the costs are settled."},
+
+      {id:"L8q10", tag:"valuebased",
+       q:"Good value pricing is best described as which combination?",
+       options:[
+         "The right combination of quality and good service at a fair price",
+         "The widest range of features offered at the lowest possible price",
+         "Premium quality and premium service at a correspondingly high price",
+         "Reduced quality and reduced service at a very aggressive low price",
+         "Standard quality offered with extra services at a slightly higher price"],
+       correct:0,
+       explain:"The definition is *just the right combination of quality and good service at a fair price*. The last option describes value added pricing, and the third describes a premium position, which are the two most common wrong answers here."},
+
+      {id:"L8q11", tag:"valuebased",
+       q:"A retailer charges a constant low price all year with few or no temporary discounts. What is this?",
+       options:[
+         "Everyday low pricing, the first form of good value pricing",
+         "High low pricing, which runs frequent promotions on selected items",
+         "Promotional pricing, which drops below list price for a short period",
+         "Penetration pricing, which buys share with a low launch price",
+         "Value added pricing, which justifies a price with extra services"],
+       correct:0,
+       explain:"EDLP charges a constant everyday low price with few or no temporary discounts, which is Walmart and Trader Joes. High low is the opposite pattern, higher prices every day with frequent temporary promotions on selected items."},
+
+      {id:"L8q12", tag:"valuebased",
+       q:"Which buyer is the natural customer for everyday low pricing rather than high low pricing?",
+       options:[
+         "One with little time or patience for watching specials and coupons",
+         "One who enjoys tracking promotions and timing a purchase carefully",
+         "One who buys rarely and researches each purchase in great detail",
+         "One who is loyal to a brand and barely notices the price charged",
+         "One who buys in volume and negotiates an allowance on each order"],
+       correct:0,
+       explain:"EDLP removes the need to hunt. The buyer who does enjoy the hunt is served by high low pricing, and the last option describes discount and allowance pricing, which is a different adjustment strategy altogether."},
+
+      {id:"L8q13", tag:"valuebased",
+       q:"A game console bundles a free magazine subscription with every game to differentiate its offer. What is this?",
+       options:[
+         "Value added pricing, attaching services to support a higher price",
+         "Product bundle pricing, combining several items at a reduced price",
+         "Optional product pricing, pricing an accessory beside the main item",
+         "Promotional pricing, cutting below list price to lift short run sales",
+         "Good value pricing, offering fair quality and service at a fair price"],
+       correct:0,
+       explain:"Value added pricing attaches features and services to differentiate the offer and **support a higher price** rather than cutting price to match rivals. A bundle would reduce the combined price, which is the opposite direction, and that is the distractor doing the work here."},
+
+      {id:"L8q14", tag:"valuebased",
+       q:"What is pricing power?",
+       options:[
+         "A company power to escape price competition and justify higher margins",
+         "A company ability to force resellers to accept a lower trade discount",
+         "A company freedom to change list prices without government approval",
+         "A company advantage in production cost over every rival in the market",
+         "A company influence over the going rate the whole industry settles on"],
+       correct:0,
+       explain:"Pricing power is the power to escape price competition and to justify higher prices and margins. To maintain or increase it, the firm must retain or build **the value of its marketing offer**, which is why it belongs to the value based family and not to the cost family."},
+
+      {id:"L8q15", tag:"costbased",
+       q:"Cost based pricing sets prices based on the costs of producing, distributing and selling, plus what?",
+       options:[
+         "A fair rate of return for the company effort and risk",
+         "A margin equal to the one the nearest competitor earns",
+         "A premium reflecting the value perceived by the target buyer",
+         "An allowance covering the promotional spending planned for the year",
+         "A reserve against the demands resellers make for trade discounts"],
+       correct:0,
+       explain:"The definition closes with *plus a fair rate of return for effort and risk*. Each wrong option replaces that with an input from a different pricing strategy, which is the pattern to expect in a definition question."},
+
+      {id:"L8q16", tag:"costtypes",
+       q:"Rent, heat, interest and executive salaries are given on the slide as examples of which cost?",
+       options:[
+         "Fixed costs, which do not vary with production or sales level",
+         "Variable costs, which vary directly with the level of production",
+         "Total costs, the sum of both categories at a given output level",
+         "Unit costs, the cost attached to each individual item produced",
+         "Target costs, the level a firm must reach to meet a set price"],
+       correct:0,
+       explain:"Those four are the slide examples of fixed costs, also called overhead. Packaging and raw materials are the slide examples of variable costs. Note that interest is fixed, which matters directly in the MSC case."},
+
+      {id:"L8q17", tag:"costtypes",
+       q:"What happens to fixed costs in total as the number of units produced increases?",
+       options:[
+         "They remain the same, so the fixed cost per unit falls",
+         "They increase in proportion, so the cost per unit holds steady",
+         "They decrease in total, so the cost per unit falls even faster",
+         "They increase at a diminishing rate as capacity is approached",
+         "They fall by half once the break even volume has been passed"],
+       correct:0,
+       explain:"Fixed costs do not vary with production level, so the total stays put and the amount carried by each unit falls. That single mechanism is what economies of scale are, and it is why high fixed cost industries chase volume so hard."},
+
+      {id:"L8q18", tag:"costtypes",
+       q:"Total costs are defined as which quantity at a given level of production?",
+       options:[
+         "The sum of the fixed costs and the variable costs",
+         "The sum of the variable costs and the target return",
+         "The sum of the fixed costs and the standard markup",
+         "The sum of the unit costs and the distribution costs",
+         "The sum of the production costs and the selling price"],
+       correct:0,
+       explain:"Total costs are simply fixed plus variable for any given output level. The question is usually written with three blanks, which makes it look harder than it is, so read it as one addition."},
+
+      {id:"L8q19", tag:"costbased",
+       q:"Adding a standard markup to the cost of the product is which method?",
+       options:[
+         "Cost plus pricing, the simplest of the pricing methods",
+         "Target return pricing, which aims at a set profit level",
+         "Break even pricing, which aims to cover total costs exactly",
+         "Value based pricing, which starts from perceived worth",
+         "Going rate pricing, which follows the industry average"],
+       correct:0,
+       explain:"Cost plus, also called markup pricing, is the simplest method and the one lawyers, accountants and other professionals typically use. Break even and target return are the other cost based methods and they work from a volume chart, not a markup."},
+
+      {id:"L8q20", tag:"costbased",
+       q:"What is the main reason markup pricing is criticised as impractical?",
+       options:[
+         "It ignores demand entirely when the price is being decided",
+         "It leaves sellers uncertain about the costs they will incur",
+         "It produces prices that differ sharply between rival firms",
+         "It prevents sellers from earning a fair return on investment",
+         "It makes overcharging obvious to consumers who compare it"],
+       correct:0,
+       explain:"The drawback is that it ignores demand, and with it competitor prices. Every other option here is either the reverse of a known advantage or simply false, which is how this question is built in the bank. Read the direction of the question before the options."},
+
+      {id:"L8q21", tag:"costbased",
+       q:"Why does cost plus pricing remain popular despite that criticism?",
+       options:[
+         "Sellers are more certain about costs than they are about demand",
+         "Sellers can respond faster to a competitor cutting its list price",
+         "Sellers can charge more when buyer demand becomes unusually strong",
+         "Sellers can tie the price directly to the perceived value delivered",
+         "Sellers can vary the markup freely between one customer and another"],
+       correct:0,
+       explain:"Certainty about cost is the stated reason. It also simplifies pricing and, when every firm in an industry uses it, prices end up similar and **price competition is minimised**. Note that the third option is precisely what cost plus avoids doing, which is why some call it fairer."},
+
+      {id:"L8q22", tag:"costbased",
+       q:"Break even pricing, in its target profit variation, relies on which tool?",
+       options:[
+         "A break even chart of total cost and total revenue at each volume",
+         "A demand curve plotting quantity bought against each price level",
+         "An experience curve plotting average cost against output to date",
+         "A long run average cost curve showing the most efficient plant size",
+         "A value map plotting perceived benefits against the price charged"],
+       correct:0,
+       explain:"The break even chart shows total cost and total revenue expected at different sales volumes, and the break even volume is **where the two lines intersect**. The other four curves are all real tools from this chapter, which is what makes them usable as distractors."},
+
+      {id:"L8q23", tag:"costbased",
+       q:"A firm has fixed costs of 100,000 and a variable cost of 8 per unit, and sells at 12. What is the break even volume?",
+       options:[
+         "25,000 units, since the contribution per unit is 4",
+         "20,000 units, since the contribution per unit is 5",
+         "12,500 units, since the contribution per unit is 8",
+         "50,000 units, since the contribution per unit is 2",
+         "Not enough information, since demand is not given"],
+       correct:0,
+       explain:"Fixed costs divided by price minus variable cost. 100,000 divided by 12 minus 8, which is 100,000 over 4, giving 25,000 units. The contribution per unit is the only number you need to find first, and each wrong option uses a wrong contribution."},
+
+      {id:"L8q24", tag:"costbased",
+       q:"As a manufacturer raises its price, what happens to the break even volume?",
+       options:[
+         "It drops, because each unit sold now contributes more to fixed cost",
+         "It rises, because fewer customers are willing to buy at that price",
+         "It holds, because fixed costs have not changed at the new price",
+         "It drops, because the variable cost per unit falls with the increase",
+         "It rises, because total revenue grows more slowly than total cost"],
+       correct:0,
+       explain:"Higher price means a bigger contribution per unit, so fewer units are needed to cover the same fixed costs. The second option confuses break even volume with expected sales volume, which is the trap. Break even is arithmetic, not a forecast."},
+
+      {id:"L8q25", tag:"compbased",
+       q:"Competition based pricing sets prices on the basis of what?",
+       options:[
+         "The strategies, costs, prices and market offerings of rival firms",
+         "The firm own costs plus a return matched to the industry",
+         "Buyers perceptions of the value relative to a leading substitute",
+         "The target price the firm needs to reach its stated profit goal",
+         "The going rate set by the largest reseller in the channel"],
+       correct:0,
+       explain:"The definition lists four things about rivals, strategies, costs, prices and market offerings. The question to ask is how the company offer compares on **customer value** against the nearest competitor, which is why this strategy still needs value thinking."},
+
+      {id:"L8q26", tag:"external",
+       q:"Target costing works in which order?",
+       options:[
+         "Set an ideal selling price first, then target the costs that fit it",
+         "Establish the product cost first, then add a standard markup to it",
+         "Identify the target market first, then build the whole marketing mix",
+         "Design the product first, then determine what it will cost to make",
+         "Read competitor prices first, then match the industry going rate"],
+       correct:0,
+       explain:"Target costing starts with an ideal selling price based on consumer value and then targets the costs that will ensure the price is met. The P and G Spinbrush is the example, because the unserved segment and the price came before the product existed."},
+
+      {id:"L8q27", tag:"external",
+       q:"Which of these is an external factor affecting pricing decisions?",
+       options:[
+         "The reaction of competitors to the price the firm sets",
+         "The salaries paid to the production management team each month",
+         "The cost of cleaning and maintaining the production equipment used",
+         "The rate of return the board has set this year",
+         "The design decisions that were already taken about the product"],
+       correct:0,
+       explain:"External factors are the nature of the market and demand, competitors strategies and prices, the economy, resellers, government and social concerns. Everything in the other four options sits inside the firm, which makes them internal."},
+
+      {id:"L8q28", tag:"external",
+       q:"Which of these is NOT a reason companies set prices low?",
+       options:[
+         "To prepare for an easy exit from the market later on",
+         "To prevent competitors from entering the market at all",
+         "To stabilise a market that has become unpredictable",
+         "To create excitement and interest around a product",
+         "To match a price a competitor has already set"],
+       correct:0,
+       explain:"Four of these are stated reasons for pricing low. Preparing an easy exit is not one of them, and a low price makes exit harder rather than easier, because it suppresses the margin you would be leaving behind."},
+
+      {id:"L8q29", tag:"external",
+       q:"A market with many buyers and sellers trading a uniform commodity such as wheat or copper is which type?",
+       options:[
+         "Pure competition, where no seller can charge above the going price",
+         "Monopolistic competition, where sellers trade over a range of prices",
+         "Oligopolistic competition, where a few sellers watch each other closely",
+         "A pure monopoly, where a single seller faces no direct rival at all",
+         "A regulated monopoly, where the state approves the price that is set"],
+       correct:0,
+       explain:"Uniform commodity plus many buyers and sellers is pure competition, and the seafood street in the case question works the same way. Monopolistic competition is many sellers but **differentiated** offers, hence a range of prices rather than one."},
+
+      {id:"L8q30", tag:"external",
+       q:"Price elasticity of demand is calculated as which ratio?",
+       options:[
+         "Percent change in quantity demanded over percent change in price",
+         "Percent change in price over percent change in quantity demanded",
+         "Change in total revenue over the change in the quantity supplied",
+         "Change in quantity demanded over the change in disposable income",
+         "Change in the going price over the change in the asking price"],
+       correct:0,
+       explain:"Quantity on top, price underneath. If demand falls 1 percent when price rises 2 percent, elasticity is minus one half and demand is **inelastic**, because the quantity moved less than the price did."},
+
+      {id:"L8q31", tag:"external",
+       q:"Demand hardly changes when price changes. What follows for the seller?",
+       options:[
+         "Demand is inelastic, and it pays the seller to raise the price",
+         "Demand is elastic, and it pays the seller to lower the price",
+         "Demand is inelastic, and the seller should hold the price steady",
+         "Demand is elastic, and the seller should hold the price steady",
+         "Demand is unit elastic, and revenue is unchanged by any move"],
+       correct:0,
+       explain:"The rule on the slide is that **the less elastic the demand, the more it pays for the seller to raise the price**. Inelastic demand is what pricing power buys you, which is the link back to differentiation and positioning."},
+
+      {id:"L8q32", tag:"external",
+       q:"In which situation are buyers MORE sensitive to price?",
+       options:[
+         "When the total spend is high relative to the buyer income",
+         "When the product they are buying is unique in the market",
+         "When substitute products are hard for the buyer to find anywhere",
+         "When the product carries a high quality or a prestige value",
+         "When the item is a specialty product they seek out deliberately"],
+       correct:0,
+       explain:"The other four all reduce price sensitivity. A high spend relative to income raises it, which makes it the odd one out in the standard exception question. Watch the word EXCEPT in the original wording, since it inverts the whole item."},
+
+      {id:"L8q33", tag:"newprice",
+       q:"Market skimming pricing is best described as which move?",
+       options:[
+         "A high initial price that skims revenue layers from the market",
+         "A low initial price that attracts a large number of early buyers",
+         "A price matched to the going rate the market already accepts",
+         "A price set so the firm exactly covers its total costs at launch",
+         "A price cut repeated at intervals to defend an existing share"],
+       correct:0,
+       explain:"Skimming sets a high initial price and takes revenue in layers, lowering the price over time. Two conditions must hold, **the product quality and image must support the price**, and buyers must want the product at that price."},
+
+      {id:"L8q34", tag:"newprice",
+       q:"Market penetration pricing sets a low price for a new product in order to achieve what?",
+       options:[
+         "A large number of buyers and a large market share",
+         "A fast recovery of the development cost already spent",
+         "A quality image strong enough to support later increases",
+         "A margin equal to the one earned by the nearest rival",
+         "A price point the main distribution channel will accept"],
+       correct:0,
+       explain:"Penetration buys **share**, not margin and not image. It is the opposite move to skimming, and the two are the only new product pricing strategies on the slides, so any new product question is choosing between these two."},
+
+      {id:"L8q35", tag:"newprice",
+       q:"Which condition must hold for market skimming to work?",
+       options:[
+         "The product quality and its image must support the higher price",
+         "The production process must show clear economies of scale at volume",
+         "The market must contain a large number of price sensitive buyers",
+         "The distribution channel must be as wide as possible at launch",
+         "The firm must hold a cost advantage over its closest rivals"],
+       correct:0,
+       explain:"Quality and image must support the price, and enough buyers must want the product at that price. The second, third and fourth options are the conditions that favour **penetration** instead, which is why they read plausibly."},
+
+      {id:"L8q36", tag:"mixprice",
+       q:"Setting the price steps between different products in a line, taking account of cost differences, customer evaluations and competitor prices, is which strategy?",
+       options:[
+         "Product line pricing",
+         "Optional product pricing",
+         "Captive product pricing",
+         "Product bundle pricing",
+         "Segmented pricing"],
+       correct:0,
+       explain:"Product line pricing is about the steps between items in the same line. Note that segmented pricing also involves several prices, but for the **same** product sold to different buyers, not for different products in a range."},
+
+      {id:"L8q37", tag:"mixprice",
+       q:"A printer manufacturer prices cartridges that the printer cannot run without. What is this?",
+       options:[
+         "Captive product pricing, for a product that must be used with the main one",
+         "Optional product pricing, for an accessory the buyer may choose to add",
+         "By product pricing, for an output created alongside the main product",
+         "Product bundle pricing, for several products combined at a lower price",
+         "Product line pricing, for the steps between items in the same range"],
+       correct:0,
+       explain:"Captive means the buyer cannot decline it and still use the main product. The test is simple, ask whether the main product still works without the item. A sunroof is optional, a cartridge is captive."},
+
+      {id:"L8q38", tag:"mixprice",
+       q:"By product pricing sets a price for by products in order to achieve what?",
+       options:[
+         "To make the main product price more competitive",
+         "To open an additional segment for the main product",
+         "To cover the fixed costs of the main production line",
+         "To discourage competitors from entering the category",
+         "To raise the perceived value of the main product range"],
+       correct:0,
+       explain:"The stated purpose is to make the main product price more competitive, because revenue from the by product relieves the price the main product has to carry. Several options here are true effects in general, but only one is the definition."},
+
+      {id:"L8q39", tag:"mixprice",
+       q:"Product bundle pricing is best described as which arrangement?",
+       options:[
+         "Several products combined and sold together at a reduced price",
+         "Several versions of one product priced apart from their real costs",
+         "An accessory priced separately alongside the main product sold",
+         "A required consumable priced to follow the sale of the device",
+         "A set of price steps running across the products within a line"],
+       correct:0,
+       explain:"A bundle combines several products at a reduced price. The second option is product form pricing, a form of segmented pricing, and the third and fourth are optional and captive product pricing, so every distractor is a real neighbouring concept."},
+
+      {id:"L8q40", tag:"adjust",
+       q:"Reducing prices to reward buyers for volume purchases, early payment or promoting the product is which strategy?",
+       options:[
+         "Discount and allowance pricing",
+         "Segmented pricing",
+         "Promotional pricing",
+         "Dynamic pricing",
+         "Geographical pricing"],
+       correct:0,
+       explain:"Discounts and allowances reward a **buyer behaviour**. Segmented pricing, by contrast, charges different prices for who, what form, where or when, with no behaviour required of the buyer and no cost difference behind the gap."},
+
+      {id:"L8q41", tag:"adjust",
+       q:"What is the defining feature of segmented pricing?",
+       options:[
+         "Two or more prices where the gap is not based on cost",
+         "Two or more prices where the gap reflects a delivery cost",
+         "One price temporarily reduced below the normal list for a while",
+         "One price that is adjusted continually as each situation changes",
+         "One price set differently in each country the firm sells in"],
+       correct:0,
+       explain:"The clause *the difference in prices is not based on differences in costs* is the definition, and it is where the question always hides. The last two options describe dynamic and international pricing, which are separate adjustment strategies."},
+
+      {id:"L8q42", tag:"adjust",
+       q:"A theatre charges more for seats near the stage than for seats at the back. Which form of segmented pricing is this?",
+       options:[
+         "Location based pricing",
+         "Customer segment pricing",
+         "Product form pricing",
+         "Time based pricing",
+         "Promotional pricing"],
+       correct:0,
+       explain:"The four forms are customer segment, product form, location based and time based. Here the variable is **where** the seat is, so it is location based. A student rate would be customer segment, a matinee would be time based."},
+
+      {id:"L8q43", tag:"adjust",
+       q:"Which of these is NOT one of the conditions for segmented pricing to be effective?",
+       options:[
+         "The segments must all generate an equal volume of demand",
+         "The market must be capable of being segmented at all",
+         "The segments must show different degrees of demand",
+         "The cost of segmenting must not exceed the extra revenue",
+         "The practice must be legal in the market concerned"],
+       correct:0,
+       explain:"The four conditions are segmentable, **different** degrees of demand, costs below the extra revenue, and legal. Equal demand is the opposite of what is required, since identical demand would remove the reason to split the price at all."},
+
+      {id:"L8q44", tag:"adjust",
+       q:"What are reference prices?",
+       options:[
+         "Prices buyers carry in their minds and refer to when judging an offer",
+         "Prices a firm publishes as a list before any discount is applied",
+         "Prices competitors charge that a firm uses to set its own level",
+         "Prices a reseller quotes to a producer before taking the product",
+         "Prices recorded in the past that regulators use to assess fairness"],
+       correct:0,
+       explain:"Reference prices live in the buyer head, which is why they belong to **psychological** pricing. Psychological pricing considers the psychology of prices rather than simply the economics, and uses price to say something about the product."},
+
+      {id:"L8q45", tag:"adjust",
+       q:"Temporarily pricing a product below its list price, and sometimes below cost, to lift short run sales is which strategy?",
+       options:[
+         "Promotional pricing",
+         "Segmented pricing",
+         "Penetration pricing",
+         "Dynamic pricing",
+         "Value based pricing"],
+       correct:0,
+       explain:"Promotional pricing is temporary and open to everybody. Examples given are special event pricing, limited time offers, cash rebates, low interest financing, extended warranties and free maintenance. Penetration is also a low price but it is a **launch** strategy for a new product."},
+
+      {id:"L8q46", tag:"adjust",
+       q:"Adjusting prices continually to meet the characteristics and needs of individual customers and situations is which strategy?",
+       options:[
+         "Dynamic pricing",
+         "Segmented pricing",
+         "Geographical pricing",
+         "Promotional pricing",
+         "International pricing"],
+       correct:0,
+       explain:"Dynamic pricing moves continually and reacts to the individual situation. Segmented pricing also varies by buyer, but it works through stable categories rather than continuous adjustment, which is the distinction the two words carry."},
+
+      {id:"L8q47", tag:"pricechange",
+       q:"Which pair of conditions leads a firm to initiate a price cut?",
+       options:[
+         "Excess capacity, or a drive for increased market share",
+         "Cost inflation, or an increase in demand for the product",
+         "Excess capacity, or an increase in demand for the product",
+         "Cost inflation, or a drive for increased market share",
+         "Falling demand, or an increase in the cost of raw materials"],
+       correct:0,
+       explain:"Cuts come from excess capacity and from wanting share. Increases come from cost inflation and from increased demand. The wrong options deliberately cross the pairs, so learn them as two clean couples rather than four loose reasons."},
+
+      {id:"L8q48", tag:"pricechange",
+       q:"A competitor has cut its price. What does the framework ask before any action is chosen?",
+       options:[
+         "Whether the lower price will affect our market share and profit",
+         "Whether our own costs allow us to match the new lower price",
+         "Whether the competitor can sustain the lower price over time",
+         "Whether our resellers will accept a reduced trade margin",
+         "Whether the market is currently elastic at the prevailing price"],
+       correct:0,
+       explain:"The sequence runs, has a competitor cut price, will the lower price affect our share and profit, can and should effective action be taken, and only then choose a response. Three questions come before any move, which is the point of the figure."},
+
+      {id:"L8q49", tag:"pricechange",
+       q:"Which of these is one of the four responses to a competitor price cut?",
+       options:[
+         "Improve quality and increase the price",
+         "Increase promotional spending across the range",
+         "Withdraw the product from the market",
+         "Renegotiate terms with the main suppliers",
+         "Wait for the competitor price to recover"],
+       correct:0,
+       explain:"The four are reduce price, raise perceived value, improve quality and increase price, and launch a low price fighter brand. **Three of the four do not involve matching the cut, and two move in the opposite direction**, which is the examinable surprise."},
+
+      {id:"L8q50", tag:"pricechange",
+       q:"Why is launching a low price fighter brand an attractive response to a price cut?",
+       options:[
+         "It defends the low end without dragging the main brand price down",
+         "It costs less to run than any other response available to the firm",
+         "It forces the competitor to withdraw its cut within a short period",
+         "It converts the firm from cost based pricing to value based pricing",
+         "It removes the need to monitor competitor prices in that segment"],
+       correct:0,
+       explain:"The fighter brand fights on price in its own name, so the main brand keeps its price and therefore its positioning. Everything you know about how slowly a position is rebuilt is the reason this matters more than it first appears."},
+
+      {id:"L8q51", tag:"casework",
+       q:"In the MSC case, what share of total cruise industry revenue comes from passenger ticket sales?",
+       options:[
+         "About 70 to 75 percent, with the rest from on board spending",
+         "About 90 to 95 percent, with the rest from on board spending",
+         "About 50 to 55 percent, with the rest from on board spending",
+         "About 80 to 85 percent, with the rest from travel agent fees",
+         "About 60 to 65 percent, with the rest from travel agent fees"],
+       correct:0,
+       explain:"Only 70 to 75 percent comes from tickets. The remainder is beverages, excursions, shops, casino, internet, laundry, spa, photos and premium dining, which is exactly why the headline cabin price can be set so low."},
+
+      {id:"L8q52", tag:"casework",
+       q:"Why does the case argue that cruise pricing has to be dynamic?",
+       options:[
+         "High fixed costs and perishable cabins meet seasonal and mixed demand",
+         "Competitors change their advertised prices several times each season",
+         "Government rules require published fares to be reviewed each quarter",
+         "Fuel and port charges move constantly and must be passed on quickly",
+         "Travel agents demand a different commission for every single sailing"],
+       correct:0,
+       explain:"Each cabin is inventory that expires when the ship sails, the cost of one more occupied cabin is low, demand is seasonal, and buyers range from price sensitive early planners to last minute deal hunters. An unsold cabin earns nothing, ever."},
+
+      {id:"L8q53", tag:"casework",
+       q:"How does MSC discount without cutting the price for the whole market?",
+       options:[
+         "It offers special deals in certain countries or through selected agencies",
+         "It offers a lower price only to passengers who have sailed with it before",
+         "It reduces the advertised fare only during the final week before sailing",
+         "It removes the service charge instead of reducing the published fare",
+         "It upgrades passengers to better cabins rather than lowering the price"],
+       correct:0,
+       explain:"Targeting the deal by country or channel is segmented pricing, location and channel based, rather than a public price cut. It reaches the price sensitive buyer without telling everybody else that the fare has fallen."},
+
+      {id:"L8q54", tag:"casework",
+       q:"Which fixed cost does the case single out as a consequence of MSC being privately owned?",
+       options:[
+         "Interest expense, since it borrows rather than raising public equity",
+         "Ship depreciation, since its vessels are newer than its rivals ships",
+         "Crew wages, since it employs more passenger contact staff than rivals",
+         "Port charges, since it calls at more destinations than its competitors",
+         "Refurbishment, since it refits its ships more often than its competitors"],
+       correct:0,
+       explain:"MSC has no access to public equity funds, so it relies on borrowing and profit reinvestment, and the interest on each ship capital cost becomes a major fixed cost. Crew wages, fuel, port charges and food are named as **variable** costs."},
+
+      {id:"L8q55", tag:"casework",
+       q:"What is the main weakness of MSC approach of a low headline price plus heavy on board charges?",
+       options:[
+         "First time customers may expect almost everything to be included",
+         "Repeat customers eventually learn to avoid every on board purchase",
+         "Travel agencies refuse to promote a fare with so many extra charges",
+         "The low headline price pushes the brand below its rivals positioning",
+         "The approach leaves no room for dynamic pricing later in the season"],
+       correct:0,
+       explain:"The case names the risk precisely, a first time passenger who assumed the fare covered nearly everything can be unsettled by the final bill. The strength is an attractive entry price with high margin ancillary revenue, and the exam expects both sides."}
+    ],
+    recall:[
+      {prompt:"Draw the price band. Say what sets the top, what sets the bottom, what decides the position in between, and what happens if you cross either boundary.",
+       answer:"The ceiling is set by consumer perceptions of value, and above it there is no demand. The floor is set by product costs, and below it there is no profit. Between the two sit competitors strategies and prices, together with the other internal and external factors, and that space is where the decision is actually made. Underpricing is not safe either, because an underpriced product sells well but produces less revenue than it would have at the perceived value level, while charging more than perceived value makes sales suffer."},
+
+      {prompt:"Give the two pricing sequences, value based and cost based, in order, and say in one sentence how they differ.",
+       answer:"Value based runs: assess customer needs and value perceptions, set a target price to match perceived value, determine the costs that can be incurred, then design the product to deliver that value at that price. Cost based runs: design a good product, determine the product costs, set the price based on cost, then convince buyers of the value. They are the same four stages in opposite order, which is why value based pricing is described as the reverse process of cost based pricing. Value based also considers price alongside the other mix variables before the marketing programme is set."},
+
+      {prompt:"Name the three types of cost with the slide examples, then explain why high fixed costs push a firm towards volume.",
+       answer:"Fixed costs do not vary with production or sales level, and the examples are rent, heat, interest and executive salaries. Variable costs vary directly with the level of production, and the examples are packaging and raw materials. Total costs are the sum of fixed and variable at a given level of production. Because fixed costs stay the same in total as volume rises, the fixed cost carried by each unit falls, so greater volume lowers average cost. That is what economies of scale are, and it is why a cruise line with ships costing 500 million to 1 billion dollars will sell a cabin cheaply rather than sail with it empty."},
+
+      {prompt:"Explain cost plus pricing. Give three reasons it stays popular and the one reason it is criticised.",
+       answer:"Cost plus, or markup pricing, adds a standard markup to the cost of the product and is the simplest pricing method, used by lawyers, accountants and other professionals. It stays popular because sellers are more certain about costs than about demand, because tying price to cost simplifies pricing, and because when every firm in an industry uses it prices end up similar and price competition is minimised. Many people also feel it is fairer to both sides, since sellers earn a fair return without exploiting strong demand. The criticism is that it ignores demand, and with it competitor prices, which is the one answer the exam wants for why it is not practical."},
+
+      {prompt:"Define target costing and say how it differs from cost plus pricing. Give the slide example.",
+       answer:"Target costing starts with an ideal selling price based on consumer value considerations and then targets the costs that will ensure that price is met. Cost plus runs the other way, establishing the cost first and adding a markup to it. The example is P and G, which surveyed the market, identified an unserved segment of the electric toothbrush market and created the Spinbrush, so the segment and the price came before the product. Target costing therefore belongs with value based thinking even though it is a cost discipline."},
+
+      {prompt:"Name the two new product pricing strategies, the conditions attached to each, and the single sentence that separates them.",
+       answer:"Market skimming pricing sets a high initial price to skim revenue layers from the market, lowering it over time, and it requires that the product quality and image support the price and that buyers want the product at that price. Market penetration pricing sets a low price for a new product in order to attract a large number of buyers and a large market share. The sentence that separates them is that skimming takes margin first and share later, while penetration takes share first and margin later."},
+
+      {prompt:"List the five product mix pricing strategies and give the test that separates optional from captive product pricing.",
+       answer:"Product line pricing sets the price steps between products in a line, taking account of cost differences between them, customer evaluations of their features, and competitors prices. Optional product pricing prices optional or accessory products sold alongside the main product. Captive product pricing prices products that must be used along with the main product. By product pricing prices by products so that the main product price can be more competitive. Product bundle pricing combines several products at a reduced price. The test separating optional from captive is whether the main product still works if the buyer declines the extra. A sunroof is optional, a printer cartridge is captive."},
+
+      {prompt:"List the seven price adjustment strategies, then give the definition of segmented pricing, its four forms and its four conditions.",
+       answer:"The seven are discount and allowance pricing, segmented pricing, psychological pricing, promotional pricing, geographical pricing, dynamic pricing and international pricing. Segmented pricing is selling a product or service at two or more prices where the difference in prices is not based on differences in costs. The four forms are customer segment pricing, product form pricing, location based pricing and time based pricing. The four conditions are that the market must be segmentable, that segments must show different degrees of demand, that the costs of segmenting cannot exceed the extra revenue earned, and that it must be legal."},
+
+      {prompt:"Separate promotional pricing, discount and allowance pricing, and segmented pricing from one another, with an example of each.",
+       answer:"Promotional pricing temporarily prices products below the list price, and sometimes below cost, to increase short run sales. It is temporary and open to everyone, for example a limited time offer or a cash rebate. Discount and allowance pricing reduces prices to reward a customer response such as buying in volume, paying early or promoting the product, so the buyer has to do something to earn it. Segmented pricing charges two or more prices for the same product where the gap is not based on a cost difference, and it is ongoing rather than temporary, for example a matinee ticket or a student rate."},
+
+      {prompt:"Give the reasons a firm initiates a price cut and a price increase, then reconstruct the framework for responding to a competitor price cut.",
+       answer:"Price cuts come from excess capacity or a drive for increased market share. Price increases come from cost inflation or increased demand. When a competitor cuts its price the framework asks, has a competitor cut its price, will the lower price affect our market share and profit, and can and should effective action be taken. Only then are the four responses available: reduce price, raise perceived value, improve quality and increase price, or launch a low price fighter brand. Three of the four do not involve matching the cut and two move in the opposite direction, and the fighter brand is the elegant answer because it defends the low end without pulling the main brand price and positioning down."},
+
+      {prompt:"Using the MSC Cruises case, set out the case for each of the three pricing strategies and say which you would recommend given the company growth goal.",
+       answer:"Cost based has a case because the fixed cost structure is very high. Ships cost 500 million to 1 billion dollars and depreciate, interest expense is a second major fixed cost since MSC is privately owned and relies on borrowing and profit reinvestment rather than public equity, and maintenance and running costs are continuous, so cost recovery matters. Competitor based has a case because the internet and review sites such as TripAdvisor made comparison easy, first time cruisers have no brand loyalty and may believe all lines are much the same, and cruises also compete against flight and resort packages. Value based has a case because the industry repositioned ships from transport into mobile holiday destinations, so the cruise is the destination itself and offers a fully packaged experience across several countries. Given that MSC wants share growth and operates in a price transparent market as the fourth largest player, a defensible answer is value based pricing supported by segmented and dynamic pricing, using the value of the packaged experience to lift the ceiling while using targeted deals by country or agency to fill cabins without cutting the public price."},
+
+      {prompt:"Explain MSC pricing mechanics in detail, the headline price, the up sell, the ancillary revenue, and the strength and weakness of the approach.",
+       answer:"MSC advertises a headline price based on its cheapest interior cabins, then up sells during booking through improved cabin types and service packages, with up to 20 cabin categories by deck, size, view, interior or exterior and mid or end ship. On board, revenue comes from beverage packages, excursions and tours, shop sales, casino gaming, internet, laundry, spa and beauty, photos and premium dining, plus a daily service charge levied in place of tipping. Industry wide only 70 to 75 percent of revenue comes from tickets, the average operating margin is about 10 percent, and industry revenue approaching 40 billion dollars gives about 4 billion in net income. The strength is an attractive entry price that wins the comparison and a high margin annuity on board. The weakness is that a first time customer who assumed almost everything was included can be unsettled by the final bill, although the case notes this would not differ greatly from staying at a resort."}
+    ]
   }
-  ========================================================================= */
 };
+
+/* ============================ TRUE / FALSE BANK ============================
+   The real midterm is 10 True/False plus 20 multiple choice in 30 minutes.
+   Each statement below is either exactly right or wrong on one definite,
+   teachable point, never on a trick of wording.
+   ========================================================================= */
+const TF = [
+  // ---------- Lecture 5, segmentation, targeting, positioning ----------
+  {id:"T5a", key:"L5", tag:"segmentation", a:false,
+   s:"Market segmentation means dividing a market into smaller groups and then selecting which of them the company will serve.",
+   why:"Segmentation only divides the market into distinct groups with different needs, characteristics or behaviours. **Selecting which to serve is targeting**, the separate second step. Mixing the two definitions is the most common Lecture 5 error."},
+  {id:"T5b", key:"L5", tag:"segmentation", a:true,
+   s:"Dividing buyers into groups based on social class, lifestyle or personality characteristics is psychographic segmentation.",
+   why:"Those three are exactly the psychographic bases. Age, gender and income would be demographic, and occasions or usage rate would be behavioural."},
+  {id:"T5c", key:"L5", tag:"segmentation", a:false,
+   s:"Benefit segmentation divides buyers according to how frequently they use the product.",
+   why:"That is **usage rate**. Benefit segmentation groups buyers by the different benefits they seek from the product. Both are behavioural, which is why they are easy to swap."},
+  {id:"T5d", key:"L5", tag:"evaluation", a:false,
+   s:"To be useful, a market segment must be measurable, accessible, substantial, differentiable and profitable.",
+   why:"The fifth requirement is **actionable**, meaning effective programmes can be designed to serve the segment. Profitable sounds right and is not on the list, which is what makes this a good false statement."},
+  {id:"T5e", key:"L5", tag:"evaluation", a:true,
+   s:"A segment can be large and profitable and still be the wrong choice if it does not fit the company long run objectives and resources.",
+   why:"Segment size and growth and structural attractiveness are only two of the three criteria. The third is company objectives and resources, and it can veto an otherwise attractive segment."},
+  {id:"T5f", key:"L5", tag:"targeting", a:false,
+   s:"Undifferentiated marketing means offering a different product to each of several market segments.",
+   why:"Undifferentiated, or mass, marketing **ignores segment differences and targets the whole market with one offer**. Offering something different to each of several segments is differentiated marketing."},
+  {id:"T5g", key:"L5", tag:"targeting", a:true,
+   s:"Concentrated marketing can give a small firm a strong market position in a segment it serves, despite its limited resources.",
+   why:"That is precisely its appeal. By concentrating resources on one segment or a few, the firm achieves a strong position it could not reach across the whole market."},
+  {id:"T5h", key:"L5", tag:"targeting", a:false,
+   s:"Micromarketing is made up of local marketing and niche marketing.",
+   why:"Micromarketing is **local marketing and individual marketing**. Niche marketing is another name for concentrated marketing, a level above micromarketing, so the statement mixes two levels of the targeting ladder."},
+  {id:"T5i", key:"L5", tag:"positioning", a:true,
+   s:"A product position is the place the product occupies in the minds of consumers relative to competing products.",
+   why:"Position lives in the customer head, relative to rivals, not in the product specification. This is why positioning changes slowly and why repositioning is expensive."},
+  {id:"T5j", key:"L5", tag:"positioning", a:false,
+   s:"More for less is the only value proposition that cannot be sustained over the long run.",
+   why:"More for less wins in the short run but is **difficult to sustain**, so the direction of the statement is right. It is false because of the word **only**: less for much less and same for less are also exposed, and the lecture does not make that exclusive claim."},
+  {id:"T5k", key:"L5", tag:"positioning", a:true,
+   s:"A difference is worth promoting only if it is important, distinctive, superior, communicable, pre emptive, affordable and profitable.",
+   why:"Those are the seven criteria for a difference worth establishing. A real difference that fails any one of them is not worth building the position on."},
+  {id:"T5l", key:"L5", tag:"casework", a:false,
+   s:"Virgin America pursued a differentiated targeting strategy, offering a distinct service to every major passenger segment.",
+   why:"It pursued a **concentrated** strategy, aimed at tech literate, design conscious travellers on a limited set of routes. Its whole cost base depended on not trying to serve everyone."},
+
+  // ---------- Lecture 6, new products and the product life cycle ----------
+  {id:"T6a", key:"L6", tag:"npd", a:true,
+   s:"A company can obtain new products either by acquisition or by its own new product development efforts.",
+   why:"Those are the two routes. Acquisition buys a whole company, a patent or a licence. New product development creates originals, improvements, modifications and new brands in house."},
+  {id:"T6b", key:"L6", tag:"process", a:false,
+   s:"Idea screening comes after concept development and testing in the new product development process.",
+   why:"Screening is the **second** stage and concept development and testing is the third. Screening spots good ideas and drops poor ones as early as possible, precisely so that money is not spent developing a concept first."},
+  {id:"T6c", key:"L6", tag:"process", a:false,
+   s:"A product concept is the way consumers perceive an actual or potential product.",
+   why:"That is a product **image**. A product concept is a detailed version of the new product idea stated in meaningful consumer terms. A product idea is simply an idea for a possible product."},
+  {id:"T6d", key:"L6", tag:"process", a:true,
+   s:"Business analysis reviews the sales, cost and profit projections to see whether they satisfy the company objectives.",
+   why:"It is the last cheap gate. If the projections pass, the concept moves into product development, where spending rises steeply."},
+  {id:"T6e", key:"L6", tag:"process", a:false,
+   s:"Test marketing is the stage where the product concept is turned into a physical product for the first time.",
+   why:"That is **product development**. Test marketing introduces the product and its full marketing programme into realistic market settings, and it comes afterwards."},
+  {id:"T6f", key:"L6", tag:"managing", a:true,
+   s:"In team based new product development, company departments work closely together overlapping the steps to save time and increase effectiveness.",
+   why:"The alternative is the sequential approach, where each department finishes before passing the project on. Sequential is orderly but slow, and slow is expensive in a competitive market."},
+  {id:"T6g", key:"L6", tag:"plc", a:false,
+   s:"The product life cycle begins at the introduction stage, when the product is first launched.",
+   why:"It begins with **product development**, when the company finds and develops the idea. During that stage sales are zero and investment costs mount, which is exactly why it belongs on the curve."},
+  {id:"T6h", key:"L6", tag:"plc", a:true,
+   s:"Profits typically peak before sales do, usually towards the end of the growth stage.",
+   why:"Growth brings rising sales and rising profit, but competition and price pressure arrive before sales top out, so profit turns down first. Reading the two curves apart is a standard exam figure."},
+  {id:"T6i", key:"L6", tag:"plc", a:false,
+   s:"The maturity stage is normally the shortest stage of the product life cycle.",
+   why:"Maturity **normally lasts longer than the other stages** and poses the strongest challenges, since most products on the market are already in it."},
+  {id:"T6j", key:"L6", tag:"plc", a:true,
+   s:"A fad is a temporary period of unusually high sales driven by consumer enthusiasm and immediate product or brand popularity.",
+   why:"A style is a basic and distinctive mode of expression that can return. A fashion is a currently accepted style in a given field. A fad is the short, steep spike."},
+  {id:"T6k", key:"L6", tag:"plcstrat", a:false,
+   s:"In the introduction stage a firm should expect high profits because competition has not yet arrived.",
+   why:"Profits are **negative or low** in introduction, because sales are low while distribution and promotion spending is heavy. The absence of competition does not pay for the launch."},
+  {id:"T6l", key:"L6", tag:"casework", a:true,
+   s:"Bose competes on sound engineering and research rather than on price, which fits a more for more value proposition.",
+   why:"Its long research cycles and premium positioning are funded by the margin that proposition earns, and that is the link between Lecture 5 positioning and Lecture 6 development spending."},
+
+  // ---------- Lecture 7, products, services and brands ----------
+  {id:"T7a", key:"L7", tag:"product", a:false,
+   s:"The actual product is the core problem solving benefit that the consumer is really buying.",
+   why:"That is the **core customer value**, the innermost level. The actual product is the tangible expression of it, the features, design, quality level, brand name and packaging."},
+  {id:"T7b", key:"L7", tag:"product", a:true,
+   s:"Delivery, installation, after sale service and warranty belong to the augmented product level.",
+   why:"The augmented level surrounds the actual product with additional services and benefits, and it is usually where switching cost and defensible margin live."},
+  {id:"T7c", key:"L7", tag:"classify", a:false,
+   s:"A shopping product is one the customer buys frequently, immediately and with a minimum of comparison and buying effort.",
+   why:"That is a **convenience** product. A shopping product is bought less frequently and the customer compares carefully on suitability, quality, price and style."},
+  {id:"T7d", key:"L7", tag:"classify", a:true,
+   s:"An unsought product is one the consumer either does not know about, or knows about but does not normally think of buying.",
+   why:"Life insurance and preplanned funeral services are the standard examples, which is why they require heavy advertising and personal selling."},
+  {id:"T7e", key:"L7", tag:"services", a:false,
+   s:"Service variability means that services cannot be stored for later sale or use.",
+   why:"That is **perishability**. Variability means the quality of a service depends on who provides it and when, where and how it is provided."},
+  {id:"T7f", key:"L7", tag:"services", a:true,
+   s:"Service inseparability means services cannot be separated from their providers.",
+   why:"The provider is part of the product, so the employee becomes part of what the customer buys. That is the reason internal marketing exists."},
+  {id:"T7g", key:"L7", tag:"decisions", a:false,
+   s:"Product line stretching means adding more items within the present range of the line.",
+   why:"That is line **filling**. Stretching means lengthening the line **beyond its current range**, upward, downward or both ways."},
+  {id:"T7h", key:"L7", tag:"decisions", a:true,
+   s:"Product mix width refers to the number of different product lines the company carries.",
+   why:"Width is lines, length is total items across them, depth is versions of each product, and consistency is how closely related the lines are in use, production or distribution."},
+  {id:"T7i", key:"L7", tag:"branding", a:false,
+   s:"Brand equity is the financial amount a company would receive if it sold the brand.",
+   why:"That is brand **value**. Brand equity is the differential effect that knowing the brand name has on **customer response** to the product and its marketing."},
+  {id:"T7j", key:"L7", tag:"branding", a:true,
+   s:"The strongest brands are positioned on beliefs and values rather than on attributes alone.",
+   why:"Attributes are the least desirable level because they are easily copied and because customers care about what the attributes do for them. Benefits sit above attributes, and beliefs and values above both."},
+  {id:"T7k", key:"L7", tag:"branding", a:false,
+   s:"Introducing an existing brand name into a new product category is called a line extension.",
+   why:"That is a **brand extension**. A line extension keeps the same brand **within the same category**, adding a new flavour, form, colour, ingredient or package size."},
+  {id:"T7l", key:"L7", tag:"casework", a:true,
+   s:"Four Seasons relies on empowered employees because service quality cannot be fully standardised in advance.",
+   why:"That is service variability being managed through people rather than process. The service profit chain runs from internal service quality to employee satisfaction to customer value and on to profit."},
+
+  // ---------- Lecture 8, pricing ----------
+  {id:"T8a", key:"L8", tag:"pricebasics", a:true,
+   s:"Price is the only element of the marketing mix that produces revenue, while all the others represent costs.",
+   why:"This is the sentence the lecture opens on, and it is examined directly almost every year."},
+  {id:"T8b", key:"L8", tag:"pricebasics", a:false,
+   s:"Product costs set the ceiling for a product price, and consumer perceptions of value set the floor.",
+   why:"They are the other way round. **Costs are the floor**, below which there is no profit. **Perceived value is the ceiling**, above which there is no demand."},
+  {id:"T8c", key:"L8", tag:"valuebased", a:true,
+   s:"Value based pricing is the reverse process of cost based pricing.",
+   why:"Value based runs customers, value, price, cost, product. Cost based runs product, cost, price, value. Same four stages, opposite direction."},
+  {id:"T8d", key:"L8", tag:"valuebased", a:false,
+   s:"Everyday low pricing means charging higher prices day to day but running frequent promotions on selected items.",
+   why:"That describes **high low** pricing. EDLP charges a constant everyday low price with few or no temporary discounts."},
+  {id:"T8e", key:"L8", tag:"costtypes", a:false,
+   s:"Variable costs are costs that do not vary with the level of production or sales.",
+   why:"Those are **fixed** costs, the rent, heat, interest and executive salaries. Variable costs vary directly with production, such as packaging and raw materials."},
+  {id:"T8f", key:"L8", tag:"costbased", a:true,
+   s:"The main practical criticism of cost plus pricing is that it ignores demand.",
+   why:"And with demand, competitor prices. Everything else said about cost plus, its simplicity and the certainty of cost data, is a reason it stays popular rather than a flaw."},
+  {id:"T8g", key:"L8", tag:"external", a:false,
+   s:"Target costing begins by establishing the product cost and then adds a standard markup to reach the selling price.",
+   why:"That is cost plus. Target costing **starts from an ideal selling price based on consumer value** and then targets the costs that will meet it."},
+  {id:"T8h", key:"L8", tag:"external", a:true,
+   s:"The less elastic the demand, the more it pays for the seller to raise the price.",
+   why:"Inelastic demand means quantity barely moves when price moves, so the extra margin is not paid for in lost volume. That is what pricing power buys."},
+  {id:"T8i", key:"L8", tag:"newprice", a:false,
+   s:"Market penetration pricing sets a high initial price to skim maximum revenue layer by layer from the market.",
+   why:"That is market **skimming**. Penetration sets a **low** price to attract a large number of buyers and win a large market share."},
+  {id:"T8j", key:"L8", tag:"mixprice", a:true,
+   s:"Captive product pricing applies to products that must be used along with a main product, such as cartridges for a printer.",
+   why:"Optional product pricing is the one the buyer can decline, such as a sunroof. Ask whether the main product still works without the item."},
+  {id:"T8k", key:"L8", tag:"adjust", a:false,
+   s:"Segmented pricing means charging two or more prices where the difference reflects differences in cost.",
+   why:"The definition says the difference in prices is **not** based on differences in costs. That single clause is the whole definition, and reversing it is the standard false statement."},
+  {id:"T8l", key:"L8", tag:"pricechange", a:true,
+   s:"Launching a low price fighter brand is one of the four possible responses to a competitor price cut.",
+   why:"The four are reduce price, raise perceived value, improve quality and increase price, and launch a low price fighter brand. Three of them do not involve matching the cut."}
+];
 
 const ORDER = ["L5","L6","L7","L8"];
 const PLANNED = {
@@ -1802,11 +2890,162 @@ function finishRun(){
 function openRecap(key){ S.key = key; go("recap"); }
 function openRecall(key){ S.key = key; S.recallI = 0; S.revealed = false; go("recall"); }
 
+/* ========================== MOCK MIDTERM =================================
+   Built to the format Barbara Culiberg announced for midterm 2:
+   30 minutes, 30 questions, 10 True/False then 20 multiple choice,
+   lectures and tutorials 5 to 8 including the case studies.
+   No feedback during the paper. Everything is reviewed at the end.
+   ======================================================================== */
+const MKEY  = "pm_mid2_mock_v1";
+const MHIST = "pm_mid2_mockhist_v1";
+const MOCK_SECONDS = 30 * 60;
+const MOCK_TF = 10, MOCK_MCQ = 20;
+
+function tfById(id){ return TF.find(t=>t.id === id); }
+function mcqById(key, id){ return BANK[key] ? BANK[key].mcq.find(q=>q.id === id) : null; }
+
+/* Even coverage: 5 multiple choice from each lecture, and ten True/False
+   spread 2 or 3 per lecture, so no lecture can be skipped by luck. */
+function buildMockItems(){
+  const items = [];
+  const tfPer = shuffle([2,2,3,3]);
+  ORDER.forEach((key, n)=>{
+    const pool = TF.filter(t=>t.key === key).map(t=>t.id);
+    shuffle(pool).slice(0, tfPer[n]).forEach(id=>items.push({t:"tf", id, key}));
+  });
+  const tf = shuffle(items).slice(0, MOCK_TF);
+  const mc = [];
+  ORDER.forEach(key=>{
+    const mod = BANK[key]; if(!mod) return;
+    shuffle(mod.mcq.map(q=>q.id)).slice(0, MOCK_MCQ/ORDER.length).forEach(id=>{
+      const q = mcqById(key, id);
+      mc.push({t:"mcq", id, key, order:shuffle(q.options.map((_,i)=>i))});
+    });
+  });
+  return tf.concat(shuffle(mc));
+}
+
+function saveMock(){
+  try{
+    if(S.view === "mock" && S.mock) localStorage.setItem(MKEY, JSON.stringify(S.mock));
+    else localStorage.removeItem(MKEY);
+  }catch(e){}
+}
+function loadMock(){
+  try{
+    const m = JSON.parse(localStorage.getItem(MKEY));
+    if(!m || !Array.isArray(m.items) || m.items.length !== MOCK_TF + MOCK_MCQ) return null;
+    if(!m.endsAt || Date.now() >= m.endsAt) return null;
+    const ok = m.items.every(it => it.t === "tf" ? !!tfById(it.id) : !!mcqById(it.key, it.id));
+    return ok ? m : null;
+  }catch(e){ return null; }
+}
+function clearMock(){ try{ localStorage.removeItem(MKEY); }catch(e){} }
+
+function mockHistory(){
+  try{ return JSON.parse(localStorage.getItem(MHIST)) || []; }catch(e){ return []; }
+}
+function pushMockResult(r){
+  try{
+    const h = mockHistory(); h.unshift(r);
+    localStorage.setItem(MHIST, JSON.stringify(h.slice(0,20)));
+  }catch(e){}
+}
+
+function startMock(){
+  const now = Date.now();
+  S = {...S, view:"mock", mock:{
+    items: buildMockItems(), i:0, answers:{}, flags:{},
+    startedAt: now, endsAt: now + MOCK_SECONDS*1000
+  }};
+  saveMock(); render(); window.scrollTo(0,0); startClock();
+}
+function resumeMock(){
+  const m = loadMock(); if(!m){ render(); return; }
+  S = {...S, view:"mock", mock:m};
+  render(); window.scrollTo(0,0); startClock();
+}
+
+let CLOCK = null;
+function stopClock(){ if(CLOCK){ clearInterval(CLOCK); CLOCK = null; } }
+function startClock(){
+  stopClock();
+  CLOCK = setInterval(()=>{
+    if(S.view !== "mock" || !S.mock){ stopClock(); return; }
+    const left = Math.max(0, S.mock.endsAt - Date.now());
+    const el = document.getElementById("clock");
+    if(el){
+      el.textContent = clockText(left);
+      el.className = "clock mono" + (left <= 300000 ? " hot" : "") + (left <= 60000 ? " crit" : "");
+    }
+    if(left <= 0){ stopClock(); submitMock(true); }
+  }, 250);
+}
+function clockText(ms){
+  const s = Math.ceil(ms/1000);
+  return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+}
+
+function mockSet(val){
+  const m = S.mock, it = m.items[m.i];
+  m.answers[it.id] = val;
+  saveMock(); render();
+}
+function mockGo(n){
+  const m = S.mock;
+  m.i = Math.max(0, Math.min(m.items.length-1, n));
+  saveMock(); render(); window.scrollTo(0,0);
+}
+function mockFlag(){
+  const m = S.mock, it = m.items[m.i];
+  m.flags[it.id] = !m.flags[it.id];
+  saveMock(); render();
+}
+
+function gradeMock(){
+  const m = S.mock, rows = [];
+  m.items.forEach((it, n)=>{
+    const given = m.answers[it.id];
+    if(it.t === "tf"){
+      const t = tfById(it.id);
+      rows.push({n:n+1, type:"tf", key:it.key, id:it.id, prompt:t.s, given,
+                 correct:t.a, ok: given === t.a, why:t.why, tag:t.tag});
+    } else {
+      const q = mcqById(it.key, it.id);
+      rows.push({n:n+1, type:"mcq", key:it.key, id:it.id, prompt:q.q, given,
+                 correct:q.correct, ok: given === q.correct, why:q.explain,
+                 options:q.options, order:it.order, tag:q.tag});
+    }
+  });
+  return rows;
+}
+
+function submitMock(auto){
+  stopClock();
+  const m = S.mock, rows = gradeMock();
+  rows.forEach(r=>{ if(r.type === "mcq") recordAnswer(r.key, r.id, r.ok); });
+  const result = {
+    at: new Date().toISOString(),
+    seconds: Math.min(MOCK_SECONDS, Math.round((Date.now() - m.startedAt)/1000)),
+    auto: !!auto,
+    score: rows.filter(r=>r.ok).length,
+    tf: rows.filter(r=>r.type==="tf" && r.ok).length,
+    mcq: rows.filter(r=>r.type==="mcq" && r.ok).length,
+    blank: rows.filter(r=>r.given === undefined).length
+  };
+  pushMockResult(result);
+  clearMock();
+  S = {...S, view:"mockend", mockRows:rows, mockResult:result};
+  render(); window.scrollTo(0,0);
+}
+
+
 /* ============================== rendering =============================== */
 function render(){
   const app = document.getElementById("app");
   const views = {home:viewHome, recap:viewRecap, quiz:viewQuiz, roundend:viewRoundEnd,
-                 end:viewEnd, recall:viewRecall};
+                 end:viewEnd, recall:viewRecall, mock:viewMock, mockend:viewMockEnd};
+  if(S.view !== "mock") stopClock();
   app.innerHTML = (views[S.view] || viewHome)();
   wire();
 }
@@ -1817,6 +3056,151 @@ function header(sub){
     <span class="brand">${sub}</span>
     <button class="themebtn" id="themeBtn">${t}</button>
   </div>`;
+}
+
+
+/* --------------------------- mock midterm views -------------------------- */
+function viewMock(){
+  const m = S.mock, it = m.items[m.i], n = m.items.length;
+  const done = Object.keys(m.answers).length;
+  const left = Math.max(0, m.endsAt - Date.now());
+
+  const grid = m.items.map((x,k)=>{
+    const cls = [ "gcell",
+      (m.answers[x.id] !== undefined ? "filled" : ""),
+      (m.flags[x.id] ? "flag" : ""),
+      (k === m.i ? "here" : "") ].filter(Boolean).join(" ");
+    return `<button class="${cls} mono" data-jump="${k}" title="Question ${k+1}">${k+1}</button>`;
+  }).join("");
+
+  let body = "";
+  if(it.t === "tf"){
+    const t = tfById(it.id), g = m.answers[it.id];
+    body = `<p class="mocktype mono">True or false</p>
+      <h2 class="mockq">${esc(t.s)}</h2>
+      <div class="tfrow">
+        <button class="tfbtn${g === true ? " picked" : ""}" data-tf="true">True</button>
+        <button class="tfbtn${g === false ? " picked" : ""}" data-tf="false">False</button>
+      </div>`;
+  } else {
+    const q = mcqById(it.key, it.id), g = m.answers[it.id];
+    const opts = it.order.map((real, disp)=>{
+      const letter = String.fromCharCode(65+disp);
+      return `<button class="opt mockopt${g === real ? " picked" : ""}" data-pick="${real}">
+        <span class="letter mono">${letter}</span><span>${esc(q.options[real])}</span></button>`;
+    }).join("");
+    body = `<p class="mocktype mono">Multiple choice</p>
+      <h2 class="mockq">${esc(q.q)}</h2>
+      <div class="opts">${opts}</div>`;
+  }
+
+  return `<div class="wrap narrow">${header("Mock midterm")}
+  <div class="mockbar">
+    <span class="mono tiny">question ${m.i+1} of ${n} · ${done} answered</span>
+    <span id="clock" class="clock mono${left<=300000?" hot":""}${left<=60000?" crit":""}">${clockText(left)}</span>
+  </div>
+  <div class="meter thin"><div class="meterfill" style="width:${Math.round((done/n)*100)}%"></div></div>
+
+  <section class="mockcard">${body}</section>
+
+  <div class="mocknav">
+    <button class="btn ghost" id="mPrev"${m.i===0?" disabled":""}>Back</button>
+    <button class="btn ghost" id="mFlag">${m.flags[it.id] ? "Unflag" : "Flag for review"}</button>
+    <button class="btn" id="mNext"${m.i===n-1?" disabled":""}>Next</button>
+  </div>
+
+  <div class="gridwrap">
+    <p class="tiny mono">Jump to any question. Filled means answered, orange means flagged.</p>
+    <div class="grid30">${grid}</div>
+  </div>
+
+  <div class="submitrow">
+    <button class="btn solid" id="mSubmit">Submit paper</button>
+    <span class="tiny">${n-done} unanswered. Nothing is marked until you submit, and the paper submits itself when the clock runs out.</span>
+  </div></div>`;
+}
+
+function viewMockEnd(){
+  const rows = S.mockRows, r = S.mockResult;
+  const pct = Math.round((r.score/rows.length)*100);
+  const byKey = ORDER.map(key=>{
+    const set = rows.filter(x=>x.key === key);
+    const ok = set.filter(x=>x.ok).length;
+    const mod = BANK[key];
+    return `<tr><td>${mod ? mod.lecture : key}, ${mod ? esc(mod.title) : ""}</td>
+      <td class="mono">${ok} / ${set.length}</td></tr>`;
+  }).join("");
+
+  const review = rows.map(x=>{
+    const chip = TAGS[x.tag] ? `<span class="chip ${TAGS[x.tag].c}">${TAGS[x.tag].label}</span>` : "";
+    let detail;
+    if(x.type === "tf"){
+      const g = x.given === undefined ? "left blank" : (x.given ? "True" : "False");
+      detail = `<p class="rline"><span class="mono tiny">your answer</span> ${g}
+        · <span class="mono tiny">correct</span> ${x.correct ? "True" : "False"}</p>`;
+    } else {
+      const g = x.given === undefined ? "left blank" : esc(x.options[x.given]);
+      detail = `<p class="rline"><span class="mono tiny">your answer</span> ${g}</p>
+        <p class="rline"><span class="mono tiny">correct</span> ${esc(x.options[x.correct])}</p>`;
+    }
+    return `<article class="rcard ${x.ok ? "good" : "bad"}">
+      <div class="rtop"><span class="mono tiny">${x.n}. ${x.type === "tf" ? "True or false" : "Multiple choice"} · ${x.key}</span>
+        ${chip}<span class="verdict mono">${x.ok ? "correct" : (x.given === undefined ? "blank" : "wrong")}</span></div>
+      <p class="rprompt">${esc(x.prompt)}</p>
+      ${detail}
+      <p class="rwhy">${fmt(x.why)}</p>
+    </article>`;
+  }).join("");
+
+  const mins = Math.floor(r.seconds/60), secs = r.seconds%60;
+  const pace = (r.seconds/rows.length).toFixed(1);
+
+  return `<div class="wrap narrow">${header("Mock midterm · result")}
+  <section class="resulthead">
+    <h1>${r.score} out of ${rows.length}</h1>
+    <p class="big mono">${pct}%</p>
+    <p class="sub">True or false ${r.tf} of ${MOCK_TF} · multiple choice ${r.mcq} of ${MOCK_MCQ}
+      · time ${mins}m ${String(secs).padStart(2,"0")}s · ${pace}s per question${r.blank?` · ${r.blank} left blank`:""}</p>
+    ${r.auto ? `<p class="sub warn">The clock ran out and the paper submitted itself.</p>` : ""}
+    ${r.blank ? `<p class="sub warn">In the real paper a blank scores the same as a wrong answer. Always put something down.</p>` : ""}
+  </section>
+
+  <table class="restable"><tbody>${byKey}</tbody></table>
+
+  <div class="mocknav">
+    <button class="btn solid" data-act="mock">Another paper</button>
+    <button class="btn ghost" data-act="home">Back to the lectures</button>
+  </div>
+
+  <h2 class="revhead">Every question, with the reasoning</h2>
+  <div class="review">${review}</div>
+
+  <div class="mocknav">
+    <button class="btn solid" data-act="mock">Another paper</button>
+    <button class="btn ghost" data-act="home">Back to the lectures</button>
+  </div></div>`;
+}
+
+function mockHomeCard(){
+  const h = mockHistory();
+  const pending = loadMock();
+  const best = h.length ? Math.max(...h.map(x=>x.score)) : null;
+  const last = h.length ? h[0] : null;
+  return `<article class="card mockcardhome c-magenta">
+    <div class="cardtop">
+      <span class="chip c-magenta">Mock midterm</span>
+      <span class="mono tiny">${h.length} paper${h.length===1?"":"s"} sat</span>
+    </div>
+    <h3>The real format, under the real clock</h3>
+    <p class="sub">30 questions in 30 minutes. 10 true or false, then 20 multiple choice, drawn across all four lectures and their cases. No feedback until you submit.</p>
+    ${last ? `<p class="tiny mono">last ${last.score}/30 · best ${best}/30</p>` : `<p class="tiny mono">not attempted yet</p>`}
+    ${pending ? `<p class="weakline"><span class="chip c-red">a paper is still running</span></p>` : ""}
+    <div class="cardbtns">
+      ${pending ? `<button class="btn solid" id="mResume">Resume the paper</button>
+                   <button class="btn ghost" id="mDrop">Discard it</button>`
+                : `<button class="btn solid" data-act="mock">Start the mock midterm</button>`}
+    </div>
+  </article>`;
 }
 
 /* ------------------------------- home ----------------------------------- */
@@ -1923,7 +3307,7 @@ function viewHome(){
       </div>
     </div>
     ${resumeBar}
-    <div class="grid">${cards}</div>
+    <div class="grid">${mockHomeCard()}${cards}</div>
     ${resetBar}
   </div>`;
 }
@@ -2342,11 +3726,14 @@ function wire(){
       else if(a === "recap") openRecap(k);
       else if(a === "recall") openRecall(k);
       else if(a === "home"){ S.confirmReset = null; go("home"); }
+      else if(a === "mock") startMock();
     });
   });
-  document.querySelectorAll(".opt").forEach(b=>{
-    b.addEventListener("click", ()=>answer(parseInt(b.dataset.choice,10)));
-  });
+  if(S.view === "quiz"){
+    document.querySelectorAll(".opt").forEach(b=>{
+      b.addEventListener("click", ()=>answer(parseInt(b.dataset.choice,10)));
+    });
+  }
   document.querySelectorAll(".resetlink").forEach(b=>{
     b.addEventListener("click", ()=>{ S.confirmReset = b.dataset.key; render(); });
   });
@@ -2368,9 +3755,38 @@ function wire(){
     resetModule(S.confirmReset); S.confirmReset = null; render();
   });
   if(id("confirmNo")) id("confirmNo").addEventListener("click", ()=>{ S.confirmReset = null; render(); });
+
+  if(id("mResume")) id("mResume").addEventListener("click", resumeMock);
+  if(id("mDrop"))   id("mDrop").addEventListener("click", ()=>{ clearMock(); render(); });
+  if(id("mPrev"))   id("mPrev").addEventListener("click", ()=>mockGo(S.mock.i-1));
+  if(id("mNext"))   id("mNext").addEventListener("click", ()=>mockGo(S.mock.i+1));
+  if(id("mFlag"))   id("mFlag").addEventListener("click", mockFlag);
+  if(id("mSubmit")) id("mSubmit").addEventListener("click", ()=>submitMock(false));
+  document.querySelectorAll("[data-tf]").forEach(b=>{
+    b.addEventListener("click", ()=>mockSet(b.dataset.tf === "true"));
+  });
+  document.querySelectorAll("[data-pick]").forEach(b=>{
+    b.addEventListener("click", ()=>mockSet(parseInt(b.dataset.pick,10)));
+  });
+  document.querySelectorAll("[data-jump]").forEach(b=>{
+    b.addEventListener("click", ()=>mockGo(parseInt(b.dataset.jump,10)));
+  });
 }
 
 document.addEventListener("keydown", e=>{
+  if(S.view === "mock" && S.mock){
+    const it = S.mock.items[S.mock.i];
+    if(e.key === "ArrowRight"){ mockGo(S.mock.i+1); return; }
+    if(e.key === "ArrowLeft"){ mockGo(S.mock.i-1); return; }
+    if(it.t === "tf"){
+      if(e.key === "t" || e.key === "T" || e.key === "1"){ mockSet(true); return; }
+      if(e.key === "f" || e.key === "F" || e.key === "2"){ mockSet(false); return; }
+    } else {
+      const n = parseInt(e.key,10);
+      if(n >= 1 && n <= it.order.length){ mockSet(it.order[n-1]); return; }
+    }
+    return;
+  }
   if(S.view !== "quiz") return;
   if(!S.answered){
     const n = parseInt(e.key,10);

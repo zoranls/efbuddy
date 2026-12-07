@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing Midterm 2 Mindmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --base03:#002b36; --base02:#073642; --base01:#586e75; --base00:#657b83;
+  --base0:#839496; --base1:#93a1a1; --base2:#eee8d5; --base3:#fdf6e3;
+  --yellow:#b58900; --orange:#cb4b16; --red:#dc322f; --magenta:#d33682;
+  --violet:#6c71c4; --blue:#268bd2; --cyan:#2aa198; --green:#859900;
+  --bg:var(--base3); --panel:#fffcf2; --ink:var(--base02); --muted:var(--base00);
+  --line:#e3dcc6;
+}
+body.dark{
+  color-scheme:dark;
+  --bg:var(--base03); --panel:#06303c; --ink:var(--base2); --muted:var(--base1);
+  --line:#124552;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:15px;line-height:1.5;overflow:hidden;}
+.mono{font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;}
+
+/* ------------------------------ chrome -------------------------------- */
+.bar{position:fixed;top:0;left:0;right:0;height:56px;z-index:30;display:flex;
+  align-items:center;gap:10px;padding:0 14px;background:var(--panel);
+  border-bottom:1px solid var(--line);}
+.title{font-weight:700;font-size:.95rem;white-space:nowrap;}
+.title span{color:var(--muted);font-weight:400;}
+.spacer{flex:1;}
+button,input{font:inherit;color:inherit;}
+.tb{background:var(--bg);border:1px solid var(--line);border-radius:8px;
+  padding:6px 11px;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:.12s;}
+.tb:hover{border-color:var(--cyan);color:var(--cyan);}
+.tb.on{background:color-mix(in srgb,var(--cyan) 18%,transparent);border-color:var(--cyan);color:var(--cyan);}
+#find{background:var(--bg);border:1px solid var(--line);border-radius:8px;
+  padding:6px 11px;font-size:.8rem;width:190px;outline:none;}
+#find:focus{border-color:var(--cyan);}
+.lecbtn{border-left-width:4px;}
+.l5{border-left-color:var(--blue);} .l6{border-left-color:var(--violet);}
+.l7{border-left-color:var(--green);} .l8{border-left-color:var(--orange);}
+
+/* ------------------------------ canvas -------------------------------- */
+#stage{position:fixed;inset:56px 0 0 0;cursor:grab;touch-action:none;}
+#stage.drag{cursor:grabbing;}
+svg{width:100%;height:100%;display:block;}
+.link{fill:none;stroke-width:1.6;opacity:.5;}
+.node{cursor:pointer;}
+.node rect{stroke-width:1.5;transition:filter .12s;}
+.node:hover rect{filter:brightness(1.06);}
+.node text{font-size:13px;dominant-baseline:middle;pointer-events:none;}
+.node .kindmark{font-size:9.5px;letter-spacing:.08em;}
+.node .badge{font-size:10px;}
+.node.sel rect{stroke-width:3;}
+.dim{opacity:.16;}
+.hit{stroke-width:3;}
+
+/* ------------------------------ detail -------------------------------- */
+#detail{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--panel);
+  border-top:1px solid var(--line);padding:13px 18px;max-height:34vh;overflow:auto;
+  transform:translateY(102%);transition:transform .18s;}
+#detail.show{transform:none;}
+#detail .path{font-size:.68rem;color:var(--muted);letter-spacing:.04em;margin-bottom:5px;}
+#detail h3{font-size:1.02rem;margin-bottom:5px;}
+#detail p{font-size:.9rem;color:var(--muted);max-width:76ch;}
+#detail .close{position:absolute;top:10px;right:14px;}
+#hint{position:fixed;left:14px;bottom:12px;z-index:20;font-size:.7rem;color:var(--muted);
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;
+  pointer-events:none;opacity:.9;}
+#empty{position:fixed;inset:56px 0 0 0;display:none;place-items:center;color:var(--muted);
+  font-size:.9rem;pointer-events:none;}
+@media(max-width:720px){
+  .hideSm{display:none;}
+  #find{width:120px;}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="title">Midterm 2 map <span class="hideSm">· lectures 5 to 8</span></div>
+  <input id="find" placeholder="search the map" autocomplete="off">
+  <button class="tb lecbtn l5" data-lec="0">L5</button>
+  <button class="tb lecbtn l6" data-lec="1">L6</button>
+  <button class="tb lecbtn l7" data-lec="2">L7</button>
+  <button class="tb lecbtn l8" data-lec="3">L8</button>
+  <div class="spacer"></div>
+  <button class="tb hideSm" id="bTraps">Traps only</button>
+  <button class="tb hideSm" id="bAll">Expand all</button>
+  <button class="tb" id="bFold">Collapse</button>
+  <button class="tb" id="bFit">Fit</button>
+  <button class="tb" id="bTheme">Dark</button>
+</div>
+<div id="stage"><svg id="svg"><g id="cam"></g></svg></div>
+<div id="empty">Nothing matches that search</div>
+<div id="detail"><button class="tb close" id="dClose">close</button>
+  <div class="path mono" id="dPath"></div><h3 id="dTitle"></h3><p id="dNote"></p></div>
+<div id="hint" class="mono">click to open a branch · drag to move · scroll to zoom</div>
+<script>
+/* n(label, kind, children, note) */
+const n = (l,k,c,note) => ({l,k,c:c||null,note:note||null});
+
+const TREE = n("Midterm 2","root",[
+
+/* ============================ LECTURE 5 ============================ */
+n("L5 · Segmentation, Targeting, Positioning","lec",[
+  n("Customer driven marketing strategy","topic",[
+    n("Four steps, in order","flow",[
+      n("1 Segmentation","step",null,"Divide the market into smaller groups with distinct needs, characteristics or behaviours"),
+      n("2 Targeting","step",null,"Evaluate each segment's attractiveness and select one or more to enter"),
+      n("3 Differentiation","step",null,"Make the market offering actually create superior customer value"),
+      n("4 Positioning","step",null,"Make the offering occupy a clear, distinctive, desirable place in target minds")
+    ]),
+    n("Segmenting is not selecting","trap",null,"Segmentation only divides. Choosing whom to serve is targeting. The two definitions are swapped constantly")
+  ]),
+  n("Segmentation bases","topic",[
+    n("Geographic","def",[
+      n("Nations, regions, states, counties","item"),
+      n("Cities, neighbourhoods","item"),
+      n("Population density, urban, suburban, rural","item"),
+      n("Climate","item")
+    ]),
+    n("Demographic","def",[
+      n("Age and life cycle stage","item"),
+      n("Gender","item"),
+      n("Income","item"),
+      n("Occupation, education","item"),
+      n("Religion, generation, nationality","item"),
+      n("Why it dominates","note",null,"Consumer needs and wants vary closely with demographic variables, and they are the easiest variables to measure")
+    ]),
+    n("Psychographic","def",[
+      n("Social class","item"),
+      n("Lifestyle","item"),
+      n("Personality characteristics","item")
+    ]),
+    n("Behavioural","def",[
+      n("Occasions","item"),
+      n("Benefits sought","item",null,"Benefit segmentation. Group by the benefit wanted, not by how much is used"),
+      n("User status","item",null,"Nonuser, ex user, potential, first time, regular"),
+      n("Usage rate","item",null,"Light, medium, heavy"),
+      n("Loyalty status","item")
+    ]),
+    n("Business markets","def",[
+      n("Demographics, industry, size, location","item"),
+      n("Operating variables","item"),
+      n("Purchasing approaches","item"),
+      n("Situational factors","item"),
+      n("Personal characteristics","item")
+    ]),
+    n("International markets","def",[
+      n("Geographic location","item"),
+      n("Economic factors","item"),
+      n("Political and legal factors","item"),
+      n("Cultural factors","item"),
+      n("Intermarket, cross market segmentation","item",null,"Segments of consumers with similar needs and behaviour even though they live in different countries")
+    ])
+  ]),
+  n("Effective segmentation, the five tests","topic",[
+    n("Measurable","crit",null,"Size, purchasing power and profiles can be measured"),
+    n("Accessible","crit",null,"Can be effectively reached and served"),
+    n("Substantial","crit",null,"Large or profitable enough to serve"),
+    n("Differentiable","crit",null,"Conceptually distinguishable, and respond differently to different mix elements"),
+    n("Actionable","crit",null,"Effective programmes can actually be designed for it"),
+    n("Profitable is not on the list","trap",null,"Substantial covers size. The fifth word is actionable")
+  ]),
+  n("Targeting","topic",[
+    n("Evaluating a segment, three criteria","flow",[
+      n("Segment size and growth","step"),
+      n("Structural attractiveness","step",null,"Competitors, substitutes, buyer power, supplier power"),
+      n("Company objectives and resources","step",null,"Can veto an otherwise attractive segment")
+    ]),
+    n("Undifferentiated, mass","strat",null,"Ignore segment differences, one offer for the whole market"),
+    n("Differentiated, segmented","strat",null,"Target several segments, design separate offers for each. More sales, higher costs"),
+    n("Concentrated, niche","strat",null,"Large share of one or a few segments. How a small firm wins against resources it cannot match"),
+    n("Micromarketing","strat",[
+      n("Local marketing","item",null,"Tailored to local customer groups, cities, neighbourhoods, stores"),
+      n("Individual marketing","item",null,"One to one, mass customisation")
+    ]),
+    n("Choosing the strategy","crit",[
+      n("Company resources","item"),
+      n("Product variability","item"),
+      n("Product life cycle stage","item"),
+      n("Market variability","item"),
+      n("Competitors marketing strategies","item")
+    ]),
+    n("Micromarketing is local plus individual","trap",null,"Niche is another word for concentrated, one level up, not part of micromarketing")
+  ]),
+  n("Differentiation and positioning","topic",[
+    n("Product position","def",null,"The place the product occupies in consumers minds relative to competing products"),
+    n("Perceptual map","def",null,"Shows consumer perceptions of brands against the dimensions that matter"),
+    n("Positioning process","flow",[
+      n("1 Identify possible value differences and competitive advantages","step"),
+      n("2 Choose the right competitive advantages","step"),
+      n("3 Select an overall positioning strategy","step"),
+      n("4 Develop a positioning statement","step"),
+      n("5 Communicate and deliver the position","step")
+    ]),
+    n("A difference worth promoting, seven tests","crit",[
+      n("Important","item"),n("Distinctive","item"),n("Superior","item"),
+      n("Communicable","item"),n("Pre emptive","item"),n("Affordable","item"),n("Profitable","item")
+    ]),
+    n("Where differentiation comes from","def",[
+      n("Product","item"),n("Services","item"),n("Channels","item"),n("People","item"),n("Image","item")
+    ]),
+    n("Value propositions","strat",[
+      n("More for more","item",null,"More benefit, higher price. Premium"),
+      n("More for the same","item",null,"Comparable quality, lower price than the premium rival"),
+      n("The same for less","item",null,"Same brands, discounted. A value proposition built on price"),
+      n("Less for much less","item",null,"Lower performance at a much lower price. Meets a real need"),
+      n("More for less","item",null,"Wins in the short run, hard to sustain over the long run"),
+      n("Losing propositions","item",null,"Less for more, less for the same, the same for more")
+    ]),
+    n("Positioning statement","def",null,"To (target and need) our (brand) is (concept) that (point of difference)")
+  ]),
+  n("CASE · Virgin America","case",[
+    n("Targeting","item",null,"Concentrated, tech literate design conscious travellers on limited routes"),
+    n("Position","item",null,"More for the same, a better flying experience at a comparable fare"),
+    n("Why it was bought","item",null,"A clear position does not survive absorption into a mass carrier")
+  ])
+]),
+
+/* ============================ LECTURE 6 ============================ */
+n("L6 · New Products and the Product Life Cycle","lec",[
+  n("Two ways to get new products","topic",[
+    n("Acquisition","def",null,"Buy a whole company, a patent or a licence"),
+    n("New product development","def",null,"Originals, improvements, modifications and new brands developed in house")
+  ]),
+  n("The eight stage NPD process","topic",[
+    n("1 Idea generation","flow",[
+      n("Internal sources","item",null,"Formal R and D, employees, intrapreneurial programmes"),
+      n("Customers","item",null,"Observing, listening, crowdsourcing"),
+      n("Competitors","item"),
+      n("Distributors and suppliers","item"),
+      n("Crowdsourcing","item",null,"Invite a broad community into the innovation process")
+    ]),
+    n("2 Idea screening","flow",null,"Spot good ideas and drop poor ones as early as possible, because costs rise steeply after this gate"),
+    n("3 Concept development and testing","flow",[
+      n("Product idea","item",null,"An idea for a possible product the company could offer"),
+      n("Product concept","item",null,"A detailed version of the idea stated in meaningful consumer terms"),
+      n("Product image","item",null,"The way consumers perceive an actual or potential product"),
+      n("Concept testing","item",null,"Test the concept with a group of target consumers"),
+      n("Idea, concept, image","trap",null,"Idea is the company's, concept is the described version, image is the perception")
+    ]),
+    n("4 Marketing strategy development","flow",[
+      n("Part one","item",null,"Target market, planned value proposition, sales, share and profit goals for the first years"),
+      n("Part two","item",null,"Price, distribution and marketing budget for the first year"),
+      n("Part three","item",null,"Long run sales and profit goals and the marketing mix strategy")
+    ]),
+    n("5 Business analysis","flow",null,"Review sales, cost and profit projections against company objectives. The last cheap gate"),
+    n("6 Product development","flow",null,"The concept becomes a physical product. Investment rises sharply here"),
+    n("7 Test marketing","flow",null,"Product and full programme introduced into realistic market settings"),
+    n("8 Commercialisation","flow",null,"Introducing the new product to the market. When and where to launch"),
+    n("The order is the question","trap",null,"Screening is second, concept third, business analysis fifth, development sixth, test marketing seventh")
+  ]),
+  n("Managing NPD","topic",[
+    n("Customer centered","def",null,"Focus on finding new ways to solve customer problems and create satisfying experiences"),
+    n("Team based","def",null,"Departments work closely together, overlapping steps to save time and increase effectiveness"),
+    n("Sequential","def",null,"Each department completes its stage before passing on. Orderly but slow"),
+    n("Systematic","def",null,"An innovation management system to collect, review, evaluate and manage ideas")
+  ]),
+  n("Product life cycle","topic",[
+    n("Product development","stage",null,"Sales zero, investment costs mounting. The curve starts here, not at launch"),
+    n("Introduction","stage",[
+      n("Sales","item",null,"Low"),
+      n("Profits","item",null,"Negative"),
+      n("Customers","item",null,"Innovators"),
+      n("Objective","item",null,"Create product awareness and trial")
+    ]),
+    n("Growth","stage",[
+      n("Sales","item",null,"Rapidly rising"),
+      n("Profits","item",null,"Rising, then peaking before sales do"),
+      n("Customers","item",null,"Early adopters"),
+      n("Objective","item",null,"Maximise market share")
+    ]),
+    n("Maturity","stage",[
+      n("Sales","item",null,"Peak"),
+      n("Profits","item",null,"High then declining"),
+      n("Objective","item",null,"Maximise profit while defending share"),
+      n("Modifying the market","item",null,"New users, new segments, increase usage"),
+      n("Modifying the product","item",null,"Quality, features, style"),
+      n("Modifying the mix","item",null,"Price, distribution, advertising, promotion"),
+      n("Longest stage","item",null,"Normally lasts longer than the others and poses the strongest challenges")
+    ]),
+    n("Decline","stage",[
+      n("Options","item",null,"Maintain, harvest, or drop"),
+      n("Objective","item",null,"Reduce expenditure and milk the brand")
+    ]),
+    n("Profit peaks before sales","trap",null,"Competition and price pressure arrive while sales are still climbing")
+  ]),
+  n("Special shapes","topic",[
+    n("Style","def",null,"A basic and distinctive mode of expression. Can return"),
+    n("Fashion","def",null,"A currently accepted or popular style in a given field"),
+    n("Fad","def",null,"A temporary period of unusually high sales driven by consumer enthusiasm")
+  ]),
+  n("CASE · Bose","case",[
+    n("Position","item",null,"More for more, sound engineering over price"),
+    n("NPD style","item",null,"Long research horizons, funded by premium margin"),
+    n("The link","item",null,"The Lecture 5 position is what pays for the Lecture 6 development spending")
+  ])
+]),
+
+/* ============================ LECTURE 7 ============================ */
+n("L7 · Products, Services and Brands","lec",[
+  n("Three levels of product","topic",[
+    n("Core customer value","def",null,"What is the buyer really buying. The problem solving benefit"),
+    n("Actual product","def",null,"Features, design, quality level, brand name, packaging"),
+    n("Augmented product","def",null,"Delivery and credit, installation, after sale service, warranty"),
+    n("Why it matters","note",null,"The core is rarely the moat. Switching cost and defensible margin usually live in the augmented layer")
+  ]),
+  n("Classifying products","topic",[
+    n("Consumer products","def",[
+      n("Convenience","item",null,"Bought frequently, immediately, minimum comparison and buying effort"),
+      n("Shopping","item",null,"Bought less frequently, compared on suitability, quality, price and style"),
+      n("Speciality","item",null,"Unique characteristics or brand identification, buyers will make a special effort"),
+      n("Unsought","item",null,"Consumer does not know about it, or knows but does not think of buying it")
+    ]),
+    n("Industrial products","def",[
+      n("Materials and parts","item"),
+      n("Capital items","item",null,"Installations and accessory equipment"),
+      n("Supplies and services","item")
+    ]),
+    n("Other marketables","def",[
+      n("Organisations, persons, places, ideas","item"),
+      n("Social marketing","item",null,"Using commercial marketing concepts to improve individual and societal wellbeing"),
+      n("Social marketing is not social media marketing","trap")
+    ])
+  ]),
+  n("Individual product decisions","topic",[
+    n("Product attributes","def",[
+      n("Quality","item",null,"Performance quality and conformance quality"),
+      n("Features","item"),
+      n("Style and design","item",null,"Style is appearance only. Design goes to the heart of usefulness")
+    ]),
+    n("Branding","def"),
+    n("Packaging","def"),
+    n("Labelling and logos","def"),
+    n("Product support services","def")
+  ]),
+  n("Line and mix decisions","topic",[
+    n("Product line","def",null,"A group of products closely related in function, customer, outlet or price range"),
+    n("Line filling","item",null,"Adding more items within the present range of the line"),
+    n("Line stretching","item",null,"Lengthening the line beyond its current range, down, up, or both ways"),
+    n("Product mix width","item",null,"Number of different product lines"),
+    n("Product mix length","item",null,"Total number of items across all lines"),
+    n("Product mix depth","item",null,"Number of versions of each product"),
+    n("Product mix consistency","item",null,"How closely related the lines are in end use, production or distribution"),
+    n("Filling against stretching","trap",null,"Filling is inside the current range, stretching goes beyond it")
+  ]),
+  n("Services","topic",[
+    n("Intangibility","def",null,"Cannot be seen, tasted, felt, heard or smelled before purchase"),
+    n("Inseparability","def",null,"Cannot be separated from their providers"),
+    n("Variability","def",null,"Quality depends on who provides them and when, where and how"),
+    n("Perishability","def",null,"Cannot be stored for later sale or use"),
+    n("Service profit chain","flow",[
+      n("Internal service quality","step"),
+      n("Satisfied and productive employees","step"),
+      n("Greater service value","step"),
+      n("Satisfied and loyal customers","step"),
+      n("Healthy service profits and growth","step")
+    ]),
+    n("Internal marketing","def",null,"Orienting and motivating customer contact employees and support staff"),
+    n("Interactive marketing","def",null,"Service quality depends heavily on the quality of the buyer seller interaction"),
+    n("Three service tasks","crit",[
+      n("Service differentiation","item"),
+      n("Service quality","item"),
+      n("Service productivity","item")
+    ]),
+    n("Variability against perishability","trap",null,"Variability is inconsistent quality. Perishability is cannot be stored")
+  ]),
+  n("Branding","topic",[
+    n("Brand equity","def",null,"The differential effect that knowing the brand name has on customer response to the product"),
+    n("Brand value","def",null,"The total financial value of a brand. What sits inside goodwill on an acquisition"),
+    n("Equity is response, value is money","trap"),
+    n("Brand positioning levels","flow",[
+      n("Attributes","step",null,"Lowest level. Easily copied, and customers care what attributes do for them"),
+      n("Benefits","step"),
+      n("Beliefs and values","step",null,"Strongest brands live here")
+    ]),
+    n("Brand name selection","crit",[
+      n("Suggest benefits and qualities","item"),
+      n("Easy to pronounce, recognise and remember","item"),
+      n("Distinctive","item"),
+      n("Extendable","item"),
+      n("Translate easily into other languages","item"),
+      n("Capable of registration and legal protection","item")
+    ]),
+    n("Brand sponsorship","strat",[
+      n("Manufacturer brand","item"),
+      n("Private brand, store brand","item"),
+      n("Licensing","item"),
+      n("Co branding","item")
+    ]),
+    n("Brand development","strat",[
+      n("Line extension","item",null,"Existing brand name, existing category. New flavour, form, colour, size"),
+      n("Brand extension","item",null,"Existing brand name, NEW category"),
+      n("Multibrands","item",null,"New brand names in the same category"),
+      n("New brands","item",null,"New brand name in a new category"),
+      n("Line against brand extension","trap",null,"The question is always whether the category changes")
+    ])
+  ]),
+  n("CASE · Four Seasons","case",[
+    n("The problem","item",null,"Service variability cannot be standardised fully in advance"),
+    n("The answer","item",null,"Empowered employees, internal marketing, the service profit chain in practice")
+  ])
+]),
+
+/* ============================ LECTURE 8 ============================ */
+n("L8 · Pricing","lec",[
+  n("What price is","topic",[
+    n("Definition","def",null,"The amount of money charged, or the sum of all the values customers exchange for the benefits"),
+    n("The only revenue element","note",null,"Every other element of the mix represents a cost. Asked directly"),
+    n("Price ceiling","def",null,"Consumer perceptions of value. Above it, no demand"),
+    n("Price floor","def",null,"Product costs. Below it, no profit"),
+    n("In between","def",null,"Competitors strategies and prices, plus other internal and external factors"),
+    n("Floor and ceiling","trap",null,"Costs at the bottom, perceived value at the top. The pair is swapped on purpose")
+  ]),
+  n("The three major strategies","topic",[
+    n("Customer value based","strat",[
+      n("Definition","item",null,"Uses buyers perceptions of worth, not the seller cost, as the key"),
+      n("Sequence","item",null,"Customers, value, target price, costs allowed, product design"),
+      n("Good value pricing","item",null,"The right combination of quality and good service at a fair price"),
+      n("EDLP","item",null,"Constant everyday low price, few or no temporary discounts"),
+      n("High low","item",null,"Higher everyday prices, frequent promotions on selected items"),
+      n("Value added pricing","item",null,"Attach features and services to support a HIGHER price, not cut price to match"),
+      n("Pricing power","item",null,"Power to escape price competition and justify higher margins")
+    ]),
+    n("Cost based","strat",[
+      n("Definition","item",null,"Costs of producing, distributing and selling, plus a fair rate of return for effort and risk"),
+      n("Sequence","item",null,"Product, costs, price, convince buyers of value"),
+      n("Fixed costs","item",null,"Do not vary with output. Rent, heat, interest, executive salaries"),
+      n("Variable costs","item",null,"Vary directly with output. Packaging, raw materials"),
+      n("Total costs","item",null,"Fixed plus variable at a given level of production"),
+      n("Cost plus, markup","item",null,"Standard markup on cost. Simplest method"),
+      n("Break even and target return","item",null,"Break even volume is where total revenue and total cost lines intersect"),
+      n("Why it survives","item",null,"Cost certainty, simplicity, and when all firms use it price competition is minimised"),
+      n("Why it fails","item",null,"It ignores demand, and with it competitor prices"),
+      n("Experience curve","item",null,"Average cost falls with accumulated production experience")
+    ]),
+    n("Competition based","strat",[
+      n("Definition","item",null,"Based on competitors strategies, costs, prices and market offerings"),
+      n("The real question","item",null,"How does our offer compare on customer value against the nearest competitor")
+    ]),
+    n("Value based is the reverse of cost based","trap",null,"Same four stages, opposite direction")
+  ]),
+  n("Other internal and external factors","topic",[
+    n("Target costing","def",null,"Start from an ideal selling price based on consumer value, then target the costs that fit"),
+    n("Target costing against cost plus","trap",null,"Target costing fixes price first. Cost plus fixes cost first"),
+    n("Market types","flow",[
+      n("Pure competition","step",null,"Many buyers and sellers, a uniform commodity. No pricing freedom"),
+      n("Monopolistic competition","step",null,"Many sellers trading over a range of prices, differentiated offers"),
+      n("Oligopolistic competition","step",null,"Few sellers, each sensitive to the others"),
+      n("Pure monopoly","step",null,"A single seller")
+    ]),
+    n("Price elasticity","def",null,"Percent change in quantity demanded over percent change in price"),
+    n("The rule","note",null,"The less elastic the demand, the more it pays to raise the price"),
+    n("Less price sensitive when","crit",[
+      n("The product is unique","item"),
+      n("High quality or prestige","item"),
+      n("Substitutes are hard to find","item"),
+      n("Total expenditure is low relative to income","item")
+    ]),
+    n("External factors","crit",[
+      n("Market and demand","item"),
+      n("Competitors strategies and prices","item"),
+      n("Economic conditions","item"),
+      n("Reseller response","item"),
+      n("Government and social concerns","item")
+    ])
+  ]),
+  n("New product pricing","topic",[
+    n("Market skimming","strat",null,"High initial price, lowered in layers over time. Needs quality and image to support it"),
+    n("Market penetration","strat",null,"Low price to win a large number of buyers and a large market share"),
+    n("Skim is high, penetrate is low","trap")
+  ]),
+  n("Product mix pricing, the five","topic",[
+    n("Product line pricing","strat",null,"Price steps between products in a line"),
+    n("Optional product pricing","strat",null,"Accessories the buyer may decline. A sunroof"),
+    n("Captive product pricing","strat",null,"Must be used with the main product. A printer cartridge"),
+    n("By product pricing","strat",null,"Price a by product so the main product price can be more competitive"),
+    n("Product bundle pricing","strat",null,"Several products combined at a reduced price"),
+    n("Optional against captive","trap",null,"Ask whether the main product still works without it")
+  ]),
+  n("Price adjustment, the seven","topic",[
+    n("Discount and allowance","strat",null,"Reward a buyer response. Volume, early payment, promoting the product"),
+    n("Segmented pricing","strat",[
+      n("Definition","item",null,"Two or more prices where the difference is NOT based on cost differences"),
+      n("Customer segment","item"),n("Product form","item"),n("Location based","item"),n("Time based","item"),
+      n("Four conditions","item",null,"Segmentable, different degrees of demand, cost below the extra revenue, legal")
+    ]),
+    n("Psychological pricing","strat",null,"The psychology of prices, not simply the economics. Reference prices"),
+    n("Promotional pricing","strat",null,"Temporarily below list, sometimes below cost, to lift short run sales"),
+    n("Geographical pricing","strat"),
+    n("Dynamic pricing","strat",null,"Adjusting continually to individual customers and situations"),
+    n("International pricing","strat"),
+    n("Promotional, segmented, discount","trap",null,"Promotional is temporary and for all. Segmented is ongoing by who, what, where, when. A discount rewards a behaviour")
+  ]),
+  n("Price changes","topic",[
+    n("Initiating cuts","item",null,"Excess capacity, or a drive for increased market share"),
+    n("Initiating increases","item",null,"Cost inflation, or increased demand"),
+    n("Responding","flow",[
+      n("Has a competitor cut its price","step"),
+      n("Will it affect our share and profit","step"),
+      n("Can and should effective action be taken","step"),
+      n("Choose a response","step")
+    ]),
+    n("The four responses","crit",[
+      n("Reduce price","item"),
+      n("Raise perceived value","item"),
+      n("Improve quality and increase price","item"),
+      n("Launch a low price fighter brand","item"),
+      n("Three do not match the cut","trap",null,"Two of them move in the opposite direction")
+    ])
+  ]),
+  n("CASE · MSC Cruises","case",[
+    n("Position","item",null,"Fourth largest, about 5 percent share, one brand, ships repositioned as mobile destinations"),
+    n("Ticket revenue","item",null,"Only 70 to 75 percent. The rest is drinks, excursions, casino, shops, spa, dining"),
+    n("Margin","item",null,"About 10 percent industry operating margin on revenue approaching 40 billion dollars"),
+    n("Fixed costs","item",null,"Ships at 500 million to 1 billion, depreciation, and interest because MSC is privately owned"),
+    n("Why dynamic pricing","item",null,"High fixed cost, near zero marginal cost per cabin, perishable inventory, seasonal demand"),
+    n("Discounting cleanly","item",null,"Deals by country or selected agencies, segmented rather than a public cut"),
+    n("The weakness","item",null,"A first time passenger expecting everything included is unsettled by the final bill")
+  ])
+])
+]);
+
+/* ===================== prepare: ids, parents, hues ====================== */
+const HUE = {0:"--blue", 1:"--violet", 2:"--green", 3:"--orange"};
+const KINDC = {trap:"--red", case:"--magenta", note:"--yellow"};
+const MARK = {def:"def", trap:"trap", case:"case", strat:"strat",
+              crit:"crit", flow:"order", stage:"stage", step:"", item:"", note:"note",
+              topic:"", lec:"", root:""};
+
+let NODES = [], NEXT = 0;
+(function prep(node, parent, hue, depth){
+  node.id = NEXT++;
+  node.p = parent;
+  node.depth = depth;
+  node.hue = hue;
+  node.open = depth < 2;
+  NODES.push(node);
+  if(node.c) node.c.forEach((k,i)=>{
+    const h = depth === 0 ? HUE[i] : hue;
+    prep(k, node, h, depth+1);
+  });
+})(TREE, null, "--cyan", 0);
+
+const DESC = node => node.c ? node.c.reduce((n,k)=>n + 1 + DESC(k), 0) : 0;
+NODES.forEach(x=>{ x.n = DESC(x); });
+
+/* ============================== state =================================== */
+let view = {x:120, y:0, k:1};
+let sel = null, query = "", lecFilter = new Set(), trapsOnly = false;
+let hits = new Set(), onPath = new Set();
+
+const svg = document.getElementById("svg");
+const cam = document.getElementById("cam");
+const stage = document.getElementById("stage");
+const cv = document.createElement("canvas").getContext("2d");
+
+function measure(t, weight){
+  cv.font = (weight||500) + " 13px 'Source Sans 3', system-ui, sans-serif";
+  return cv.measureText(t).width;
+}
+/* the kind mark is 9.5px mono with .08em tracking, so it needs its own
+   measurement or the label starts too early and sits on top of it */
+function measureMark(t){
+  cv.font = "500 9.5px 'JetBrains Mono', ui-monospace, monospace";
+  return cv.measureText(t).width + t.length * 0.76;
+}
+const CAP = 300;
+function boxW(node){
+  const mark = MARK[node.k] ? measureMark(MARK[node.k].toUpperCase()) + 9 : 0;
+  return Math.min(CAP, measure(node.l, node.k === "lec" ? 700 : 500)) + 26 + mark
+         + ((node.c && !node.open) ? 24 : 0);
+}
+function label(node){
+  const w = measure(node.l, node.k === "lec" ? 700 : 500);
+  if(w <= CAP) return node.l;
+  let s = node.l;
+  while(s.length > 4 && measure(s + "…", 500) > CAP) s = s.slice(0,-1);
+  return s + "…";
+}
+
+/* --------------------------- search handling ---------------------------- */
+function runSearch(){
+  hits = new Set(); onPath = new Set();
+  const q = query.trim().toLowerCase();
+  if(!q && !trapsOnly) return;
+  NODES.forEach(x=>{
+    const textHit = q ? ((x.l + " " + (x.note||"")).toLowerCase().includes(q)) : true;
+    const trapHit = trapsOnly ? (x.k === "trap") : true;
+    if(textHit && trapHit && x.depth > 0){
+      hits.add(x.id);
+      let p = x.p;
+      while(p){ onPath.add(p.id); p.open = true; p = p.p; }
+    }
+  });
+}
+
+/* ------------------------ which nodes are visible ----------------------- */
+function visible(){
+  const out = [];
+  (function walk(x){
+    if(x.depth === 1 && lecFilter.size && !lecFilter.has(x.id)) return;
+    out.push(x);
+    if(x.open && x.c) x.c.forEach(walk);
+  })(TREE);
+  const filtering = !!(query.trim() || trapsOnly);
+  if(!filtering) return out;
+  return out.filter(x=>x.depth === 0 || hits.has(x.id) || onPath.has(x.id));
+}
+
+/* ------------------------------- layout --------------------------------- */
+const ROW = 30, GAPX = 46;
+function layout(){
+  const vis = visible();
+  const inView = new Set(vis.map(x=>x.id));
+  const colW = {};
+  vis.forEach(x=>{ colW[x.depth] = Math.max(colW[x.depth]||0, boxW(x)); });
+  const colX = {}; let acc = 0;
+  Object.keys(colW).map(Number).sort((a,b)=>a-b).forEach(d=>{ colX[d] = acc; acc += colW[d] + GAPX; });
+
+  let slot = 0;
+  (function place(x){
+    const kids = (x.open && x.c) ? x.c.filter(k=>inView.has(k.id)) : [];
+    x.X = colX[x.depth] || 0;
+    if(!kids.length){ x.Y = slot * ROW; slot++; return; }
+    kids.forEach(place);
+    x.Y = (kids[0].Y + kids[kids.length-1].Y) / 2;
+  })(TREE);
+  return vis;
+}
+
+/* ------------------------------- drawing -------------------------------- */
+function colourOf(x){
+  if(KINDC[x.k]) return KINDC[x.k];
+  if(x.k === "root") return "--cyan";
+  return x.hue;
+}
+function draw(){
+  const vis = layout();
+  document.getElementById("empty").style.display = (vis.length <= 1 && (query||trapsOnly)) ? "grid" : "none";
+  const inView = new Set(vis.map(x=>x.id));
+  const parts = [];
+
+  vis.forEach(x=>{
+    if(!x.p || !inView.has(x.p.id)) return;
+    const p = x.p, x1 = p.X + boxW(p), y1 = p.Y, x2 = x.X, y2 = x.Y, mx = (x1+x2)/2;
+    const dim = (query.trim()||trapsOnly) && !hits.has(x.id) && !onPath.has(x.id) ? " dim" : "";
+    parts.push(`<path class="link${dim}" d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}"
+      stroke="var(${colourOf(x)})"/>`);
+  });
+
+  vis.forEach(x=>{
+    const w = boxW(x), c = colourOf(x);
+    const isHit = hits.has(x.id);
+    const dim = (query.trim()||trapsOnly) && !isHit && !onPath.has(x.id) ? " dim" : "";
+    const closed = x.c && !x.open;
+    const fill = x.k === "lec" ? 16 : (x.k === "root" ? 20 : (KINDC[x.k] ? 11 : 7));
+    const mark = MARK[x.k];
+    let tx = x.X + 13;
+    let markSvg = "";
+    if(mark){
+      markSvg = `<text class="kindmark mono" x="${tx}" y="${x.Y}" fill="var(${c})" opacity=".72">${mark.toUpperCase()}</text>`;
+      tx += measureMark(mark.toUpperCase()) + 9;
+    }
+    parts.push(`<g class="node${dim}${sel===x.id?" sel":""}" data-id="${x.id}">
+      <rect x="${x.X}" y="${x.Y-13}" width="${w}" height="26" rx="7"
+        fill="color-mix(in srgb, var(${c}) ${isHit?26:fill}%, var(--panel))"
+        stroke="var(${c})" class="${isHit?"hit":""}"/>
+      ${markSvg}
+      <text x="${tx}" y="${x.Y}" fill="var(--ink)"
+        style="font-weight:${x.k==="lec"||x.k==="root"?700:500}">${esc(label(x))}</text>
+      ${closed ? `<text class="badge mono" x="${x.X+w-10}" y="${x.Y}" text-anchor="end"
+        fill="var(${c})" opacity=".8">${x.n}</text>` : ""}
+    </g>`);
+  });
+
+  cam.innerHTML = parts.join("");
+  cam.setAttribute("transform", `translate(${view.x} ${view.y}) scale(${view.k})`);
+  cam.querySelectorAll(".node").forEach(g=>{
+    g.addEventListener("click", ev=>{ ev.stopPropagation(); hit(parseInt(g.dataset.id,10)); });
+  });
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* ------------------------------ interaction ----------------------------- */
+function hit(id){
+  const x = NODES[id];
+  sel = id;
+  if(x.c) x.open = !x.open;
+  showDetail(x);
+  draw();
+}
+function showDetail(x){
+  const names = []; let p = x.p;
+  while(p && p.depth > 0){ names.unshift(p.l); p = p.p; }
+  document.getElementById("dPath").textContent = names.join("  ›  ") || "the whole map";
+  document.getElementById("dTitle").textContent = x.l;
+  const extra = x.c ? `${x.n} item${x.n===1?"":"s"} inside, ${x.open?"now open":"click again to open"}.` : "";
+  document.getElementById("dNote").textContent = x.note ? x.note + (extra ? "  " + extra : "") : extra;
+  document.getElementById("detail").classList.add("show");
+}
+document.getElementById("dClose").onclick = ()=>document.getElementById("detail").classList.remove("show");
+stage.addEventListener("click", ()=>{
+  if(drag && drag.moved) return;
+  sel = null; document.getElementById("detail").classList.remove("show"); draw();
+});
+
+/* The pointer is captured only once a real drag starts. Capturing on
+   pointerdown would retarget the click and swallow every node tap. */
+let drag = null;
+stage.addEventListener("pointerdown", e=>{
+  drag = {x:e.clientX, y:e.clientY, vx:view.x, vy:view.y, moved:false, id:e.pointerId};
+});
+stage.addEventListener("pointermove", e=>{
+  if(!drag) return;
+  const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+  if(!drag.moved && Math.abs(dx)+Math.abs(dy) > 4){
+    drag.moved = true;
+    stage.classList.add("drag");
+    try{ stage.setPointerCapture(drag.id); }catch(err){}
+  }
+  if(!drag.moved) return;
+  view.x = drag.vx + dx; view.y = drag.vy + dy;
+  cam.setAttribute("transform", `translate(${view.x} ${view.y}) scale(${view.k})`);
+});
+function endDrag(){
+  if(drag && drag.moved){ try{ stage.releasePointerCapture(drag.id); }catch(err){} }
+  drag = null; stage.classList.remove("drag");
+}
+stage.addEventListener("pointerup", endDrag);
+stage.addEventListener("pointercancel", endDrag);
+stage.addEventListener("wheel", e=>{
+  e.preventDefault();
+  const r = stage.getBoundingClientRect();
+  const mx = e.clientX-r.left, my = e.clientY-r.top;
+  const k = Math.min(2.4, Math.max(0.22, view.k * (e.deltaY < 0 ? 1.12 : 1/1.12)));
+  view.x = mx - (mx - view.x) * (k/view.k);
+  view.y = my - (my - view.y) * (k/view.k);
+  view.k = k;
+  cam.setAttribute("transform", `translate(${view.x} ${view.y}) scale(${view.k})`);
+}, {passive:false});
+
+function fit(){
+  const vis = layout();
+  if(!vis.length) return;
+  const x0 = Math.min(...vis.map(v=>v.X)), x1 = Math.max(...vis.map(v=>v.X + boxW(v)));
+  const y0 = Math.min(...vis.map(v=>v.Y)) - 20, y1 = Math.max(...vis.map(v=>v.Y)) + 20;
+  const r = stage.getBoundingClientRect();
+  const k = Math.min(2.4, Math.max(0.18, Math.min((r.width-60)/(x1-x0), (r.height-60)/(y1-y0))));
+  view.k = k;
+  view.x = 30 - x0*k + Math.max(0, (r.width-60-(x1-x0)*k)/2);
+  view.y = 30 - y0*k + Math.max(0, (r.height-60-(y1-y0)*k)/2);
+  draw();
+}
+
+/* ------------------------------- controls ------------------------------- */
+const $ = id => document.getElementById(id);
+$("find").addEventListener("input", e=>{ query = e.target.value; runSearch(); fit(); });
+$("bAll").onclick = ()=>{ NODES.forEach(x=>x.open = true); fit(); };
+$("bFold").onclick = ()=>{ NODES.forEach(x=>x.open = x.depth < 1); sel=null; fit(); };
+$("bFit").onclick = fit;
+$("bTraps").onclick = function(){
+  trapsOnly = !trapsOnly;
+  this.classList.toggle("on", trapsOnly);
+  if(trapsOnly) NODES.forEach(x=>{ if(x.depth < 2) x.open = true; });
+  runSearch(); fit();
+};
+$("bTheme").onclick = function(){
+  const d = document.body.classList.toggle("dark");
+  this.textContent = d ? "Light" : "Dark";
+  try{ localStorage.setItem("pm_mm_theme", d ? "dark" : "light"); }catch(e){}
+  draw();
+};
+document.querySelectorAll("[data-lec]").forEach(b=>{
+  b.onclick = ()=>{
+    const lec = TREE.c[parseInt(b.dataset.lec,10)];
+    if(lecFilter.has(lec.id)) lecFilter.delete(lec.id); else lecFilter.add(lec.id);
+    document.querySelectorAll("[data-lec]").forEach(o=>{
+      o.classList.toggle("on", lecFilter.has(TREE.c[parseInt(o.dataset.lec,10)].id));
+    });
+    if(lecFilter.size === 1){
+      const only = TREE.c.find(k=>lecFilter.has(k.id));
+      only.open = true; if(only.c) only.c.forEach(t=>t.open = true);
+    }
+    fit();
+  };
+});
+document.addEventListener("keydown", e=>{
+  if(e.target.tagName === "INPUT") { if(e.key === "Escape"){ e.target.value=""; query=""; runSearch(); draw(); } return; }
+  if(e.key === "f" || e.key === "F"){ e.preventDefault(); $("find").focus(); }
+  if(e.key === "0") fit();
+  if(e.key === "Escape"){ sel=null; $("detail").classList.remove("show"); draw(); }
+});
+
+try{ if(localStorage.getItem("pm_mm_theme") === "dark"){
+  document.body.classList.add("dark"); $("bTheme").textContent = "Light"; } }catch(e){}
+window.addEventListener("resize", ()=>draw());
+setTimeout(()=>{ document.getElementById("hint").style.opacity = "0";
+  document.getElementById("hint").style.transition = "opacity .6s"; }, 6000);
+fit();
+</script>
+</body>
+</html>

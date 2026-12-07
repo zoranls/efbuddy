@@ -989,15 +989,16 @@
         .lead-sub.swap { opacity: 0; filter: blur(6px); transform: translateY(3px); }
         @media (prefers-reduced-motion: reduce) { .lead-sub { transition: none; } }
 
-        /* Marketing II Script joins the active row: second child, so the Past row shifts down one slot. */
+        /* Active row has three buttons, then the divider (child 4), then the Past row. */
         .button-group > .btn:nth-child(1) { animation-delay: calc(var(--o) + 0.65s); }
         .button-group > .btn:nth-child(2) { animation-delay: calc(var(--o) + 0.72s); }
-        .button-group > .divider { animation-delay: calc(var(--o) + 0.8s); }
-        .button-group > .btn:nth-child(4) { animation-delay: calc(var(--o) + 0.87s); }
-        .button-group > .btn:nth-child(5) { animation-delay: calc(var(--o) + 0.94s); }
-        .button-group > .btn:nth-child(6) { animation-delay: calc(var(--o) + 1.01s); }
-        .button-group > .btn:nth-child(7) { animation-delay: calc(var(--o) + 1.08s); }
-        .button-group > .btn:nth-child(8) { animation-delay: calc(var(--o) + 1.15s); }
+        .button-group > .btn:nth-child(3) { animation-delay: calc(var(--o) + 0.79s); }
+        .button-group > .divider { animation-delay: calc(var(--o) + 0.86s); }
+        .button-group > .btn:nth-child(5) { animation-delay: calc(var(--o) + 0.93s); }
+        .button-group > .btn:nth-child(6) { animation-delay: calc(var(--o) + 1.0s); }
+        .button-group > .btn:nth-child(7) { animation-delay: calc(var(--o) + 1.07s); }
+        .button-group > .btn:nth-child(8) { animation-delay: calc(var(--o) + 1.14s); }
+        .button-group > .btn:nth-child(9) { animation-delay: calc(var(--o) + 1.21s); }
 
         /* Liquid glass tooltip. */
         .glass-tip {
@@ -1042,6 +1043,7 @@
         <div class="button-group">
             <a href="marketing-2.html" class="btn btn-law">Marketing II</a>
             <a href="marketing-2-script.html" class="btn btn-law" data-tip="Check it out">Marketing II Script</a>
+            <a href="marketing-2-map.html" class="btn btn-law">Marketing II Map</a>
             <div class="divider" aria-hidden="true"><span>Past</span></div>
             <a href="math.html" class="btn btn-law btn-done" title="Midterm done">Math I</a>
             <a href="operations-management.html" class="btn btn-law btn-done" title="Midterm done">Operations Management I</a>
