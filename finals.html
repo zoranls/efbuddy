@@ -83,6 +83,8 @@ main { position: relative; z-index: 2; }
 .tile b.flip { animation: flip .26s cubic-bezier(.2, .8, .2, 1); }
 @keyframes flip { from { opacity: .3; transform: translateY(-16%) scale(.96); filter: blur(5px); } to { opacity: 1; transform: none; filter: blur(0); } }
 .tile span { display: block; position: relative; margin-top: .8em; font-size: clamp(.55rem, 2.1vw, .78rem); letter-spacing: .26em; text-transform: uppercase; opacity: .68; }
+.tile .ms { position: absolute; left: 0; right: 0; bottom: clamp(3px, 1vw, 8px); display: block; text-align: center; pointer-events: none;
+    font-size: clamp(.5rem, 1.7vw, .66rem); line-height: 1; letter-spacing: .1em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: hsl(var(--hue) 100% 88%); opacity: .8; }
 .lock { position: relative; margin: 0; font-size: clamp(1.15rem, 4.6vw, 2.1rem); font-weight: 900; letter-spacing: .5em; text-indent: .5em; color: #fff;
     transform: translateZ(100px); text-shadow: 0 0 36px hsl(var(--hue) 100% 55% / .9); animation: lockp 2.4s ease-in-out infinite; }
 @keyframes lockp { 50% { opacity: .55; text-shadow: 0 0 10px hsl(var(--hue) 100% 55% / .4); } }
@@ -180,7 +182,7 @@ footer p { margin: 0 0 8px; }
             <div class="tile" style="--d:0s"><b id="t-d">00</b><span>Days</span></div>
             <div class="tile" style="--d:.4s"><b id="t-h">00</b><span>Hours</span></div>
             <div class="tile" style="--d:.8s"><b id="t-m">00</b><span>Mins</span></div>
-            <div class="tile" style="--d:1.2s"><b id="t-s">00</b><span>Secs</span></div>
+            <div class="tile" style="--d:1.2s"><b id="t-s">00</b><span>Secs</span><small class="ms" id="t-ms" aria-hidden="true">000 ms</small></div>
         </div>
         <p class="lock" id="h-lock">LOCK IN</p>
         <p class="meta" id="h-meta"></p>
@@ -343,6 +345,14 @@ footer p { margin: 0 0 8px; }
         [].forEach.call(cal.children, function (c) { if (c.classList.contains('cell')) c.classList.toggle('today', c.getAttribute('data-k') === key); });
     }
     tick(); setInterval(tick, 1000);
+
+    /* milliseconds, drawn every frame, derived from the same target as the seconds */
+    var msEl = t('t-ms');
+    (function msLoop() {
+        var rem = lastNext && lastNext !== 'done' ? at(lastNext.d1) - Date.now() : 0, v = rem > 0 ? rem % 1000 : 0, str = (v < 10 ? '00' : v < 100 ? '0' : '') + v + ' ms';
+        if (msEl.textContent !== str) msEl.textContent = str;
+        requestAnimationFrame(msLoop);
+    })();
 
     /* 3D tilt: pointer, touch drag and device orientation, eased */
     var rig = t('rig'), tx = 0, ty = 0, cx = 0, cy = 0;
