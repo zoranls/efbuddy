@@ -1029,7 +1029,32 @@
         @media (prefers-reduced-motion: reduce) { .glass-tip { transition: none; } }
         /* Fixed two line heading: the course name always sits on its own line, so a long name never re-wraps and moves the page. */
         .lead { white-space: nowrap; font-size: clamp(0.9rem, 4.6vw, 1.4rem); }
-    </style>
+    
+        /* Always visible FINALS shortcut */
+        .container::after { content: ""; display: block; height: 78px; }
+        .finals-fab {
+            position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; max-width: calc(100vw - 32px);
+            bottom: max(16px, calc(env(safe-area-inset-bottom) + 10px)); z-index: 50;
+            display: flex; align-items: center; gap: 12px; padding: 13px 22px 13px 18px; border-radius: 999px;
+            text-decoration: none; color: #fff; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.22em;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.06) 55%, rgba(255,255,255,0.12) 100%),
+                radial-gradient(130% 170% at 50% 140%, rgba(255, 86, 56, 0.62) 0%, transparent 70%);
+            -webkit-backdrop-filter: blur(18px) saturate(210%) brightness(1.1); backdrop-filter: blur(18px) saturate(210%) brightness(1.1);
+            border: 1px solid rgba(255, 190, 170, 0.45);
+            box-shadow: inset 0 2px 1px rgba(255,255,255,0.6), inset 0 -6px 14px rgba(255,255,255,0.08), 0 14px 34px rgba(0,0,0,0.5), 0 0 34px rgba(255, 80, 50, 0.38);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+            animation: fab-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--o) + 1.7s);
+            transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
+        }
+        .finals-fab:hover, .finals-fab:focus-visible { transform: translateY(-3px) scale(1.04); box-shadow: inset 0 2px 1px rgba(255,255,255,0.6), 0 18px 40px rgba(0,0,0,0.55), 0 0 48px rgba(255, 80, 50, 0.6); }
+        .finals-fab:active { transform: scale(0.97); }
+        .ff-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff5a3c; box-shadow: 0 0 0 0 rgba(255, 90, 60, 0.7); animation: ff-pulse 1.6s ease-out infinite; }
+        .ff-days { padding-left: 12px; border-left: 1px solid rgba(255,255,255,0.35); letter-spacing: 0.04em; font-weight: 700; font-variant-numeric: tabular-nums; }
+        @keyframes ff-pulse { 70% { box-shadow: 0 0 0 10px rgba(255, 90, 60, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 90, 60, 0); } }
+        @keyframes fab-in { from { opacity: 0; transform: translateY(24px) scale(0.9); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+        @media (prefers-reduced-motion: reduce) { .finals-fab, .ff-dot { animation: none; } }
+</style>
 </head>
 <body>
 
@@ -1246,6 +1271,18 @@
                 setTimeout(function () { location.href = href; }, 300);
             }
         });
+    })();
+    </script>
+    <a class="finals-fab" href="finals.html" aria-label="Finals countdown"><span class="ff-dot" aria-hidden="true"></span><span>FINALS</span><span class="ff-days" id="ff-days"></span></a>
+
+    <script>
+    (function () {
+        var el = document.getElementById('ff-days'), t0 = new Date('2027-01-18T08:00:00+01:00').getTime();
+        function up() {
+            var ms = t0 - Date.now(), d = Math.floor(ms / 86400000);
+            el.textContent = ms <= 0 ? 'NOW' : d >= 1 ? d + (d === 1 ? ' day' : ' days') : Math.max(1, Math.floor(ms / 3600000)) + ' h';
+        }
+        up(); setInterval(up, 60000);
     })();
     </script>
 </body>
